@@ -41,7 +41,7 @@ header h1{font-size:22px;font-weight:800;margin:0;flex:1}
 .icon-btn{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);color:var(--ink);font-size:20px;display:grid;place-items:center;cursor:pointer;font-family:inherit}
 .card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px}
 .hero{text-align:center;padding:18px}
-.hero svg{width:min(230px,62vw);height:auto;display:block;margin:6px auto 8px}
+.hero>svg{width:min(230px,62vw);height:auto;display:block;margin:6px auto 8px}
 .ring,.water{transition:stroke-dasharray .7s ease,transform .8s ease,stroke-opacity .2s}
 .tot{font-size:clamp(36px,10vw,48px);font-weight:800;line-height:1.05;margin:0}
 .sub{color:var(--soft);margin:2px 0 0}
@@ -195,6 +195,35 @@ li .dot{margin-left:2px}
 .bvrow b{text-align:right;white-space:nowrap}
 .bvrow span{display:flex;align-items:center;gap:6px;font-weight:700}
 .linkbtn{display:block;width:100%;margin-top:12px}
+.herobtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.chipbtn.hot{border-color:#FF8A3D;color:#E8642A}
+.chipbtn svg{flex:none}
+.xtr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.xtr:first-child{border-top:0}.xtr span{flex:1;font-weight:700}
+.xtr button{width:40px;height:40px;border:0;background:transparent;color:var(--soft);font-size:18px;border-radius:10px;cursor:pointer}
+.big-streak{display:flex;align-items:center;gap:16px}
+.big-streak .fl{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:#FFE9DC;color:#E8642A;flex:none}
+.big-streak b{display:block;font-size:40px;line-height:1}
+.big-streak small{color:var(--soft);font-weight:700}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.badge{background:var(--card);border-radius:18px;padding:12px 8px;text-align:center}
+.badge .ic{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink)}
+.badge b{display:block;font-size:14px;line-height:1.2}
+.badge small{display:block;font-size:12px;color:var(--soft);margin-top:4px;line-height:1.3}
+.badge.off .ic{background:var(--track);color:var(--soft)}
+.badge.off b{color:var(--soft)}
+.badge .pr{height:6px;border-radius:4px;background:var(--track);margin:8px 6px 0;overflow:hidden}.badge .pr i{display:block;height:100%;background:var(--acc)}
+.party{position:fixed;inset:0;z-index:28;display:none;align-items:center;justify-content:center;background:rgba(5,20,40,.72);overflow:hidden;padding:24px}
+.party.on{display:flex}
+.party .box{position:relative;z-index:2;background:var(--card);border-radius:28px;padding:26px 22px 20px;text-align:center;max-width:360px;width:100%;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.party h2{font-size:30px;margin:8px 0 6px}
+.party p{color:var(--soft);margin:0 0 6px}
+.party .stk{display:inline-flex;align-items:center;gap:6px;color:#E8642A;font-weight:800;margin:6px 0 14px}
+.party i.dr{position:absolute;top:-40px;width:14px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#4DD0E1;opacity:.9;animation:rain linear forwards;z-index:1}
+@keyframes rain{to{transform:translateY(115vh) rotate(20deg)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.party svg.full{width:120px;height:120px}
 .credit{text-align:center;color:var(--soft);font-size:13px;margin:4px 0 0}
 .credit b{color:var(--ink)}
 .splash small{display:block;color:#A9C3DB;font-weight:600;font-size:14px;margin-top:4px;animation:up .6s ease 1.8s both}
@@ -256,6 +285,7 @@ li .dot{margin-left:2px}
 <p class="pace" id="pace"></p>
 <p class="day" id="dayTxt"></p>
 <p class="clima" id="climaTxt" hidden></p>
+<div class="herobtns"><button class="chipbtn hot" id="streakBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.2 3.1 4.9 4.6 7.4A7 7 0 1 1 5 13c0-2.6 1.4-4.4 3-5.6-.1 1.9.5 3.3 1.8 4C9.7 7.8 10.6 4.6 12 2z"/></svg><span id="streakTxt">Empezá tu racha</span></button><button class="chipbtn" id="trainBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Entrené hoy</button></div>
 </section>
 
 <section class="card">
@@ -332,7 +362,7 @@ li .dot{margin-left:2px}
 <p class="hint" id="setEmail" style="margin:0 0 10px"></p>
 <button class="btn ghost" id="logout" style="width:100%">Cerrar sesión</button></div>
 <div class="f" style="margin:22px 0 0;border-top:1px solid var(--line);padding-top:16px"><span class="lab">Acerca de</span>
-<p class="hint" style="margin:0">AguaConter, versión 1.4. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p></div>
+<p class="hint" style="margin:0">AguaConter, versión 1.5. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p></div>
 </div>
 </div>
 
@@ -466,6 +496,41 @@ li .dot{margin-left:2px}
 </div>
 </div>
 
+<div class="screen" id="logrosScr" role="dialog" aria-modal="true" aria-labelledby="lTit">
+<div class="ob-in">
+<div class="ob-top"><button class="icon-btn" id="lBack" aria-label="Volver">&#x2190;</button><h2 id="lTit" style="margin:0;flex:1;font-size:22px">Rachas y logros</h2></div>
+<section class="card"><div class="big-streak"><div class="fl"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.2 3.1 4.9 4.6 7.4A7 7 0 1 1 5 13c0-2.6 1.4-4.4 3-5.6-.1 1.9.5 3.3 1.8 4C9.7 7.8 10.6 4.6 12 2z"/></svg></div><div><b id="lCur">0</b><small id="lCurTxt">días seguidos cumpliendo tu meta</small></div></div>
+<p class="sub" id="lBest" style="margin:12px 0 0"></p></section>
+<h2 style="margin:6px 2px 12px" id="lCount">Logros</h2>
+<div class="badges" id="badges"></div>
+<p class="hint" style="margin-top:14px">La racha cuenta los días seguidos en que llegaste a tu meta. Hoy no la corta mientras el día no termine.</p>
+</div>
+</div>
+
+<div class="over" id="trainOver">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="trTit">
+<h2 id="trTit"><span>Entrené hoy</span><button class="icon-btn" id="trClose" aria-label="Cerrar">&#x2715;</button></h2>
+<p class="hint" style="margin:-4px 0 14px">Sumá un entrenamiento que no estaba en tu rutina. Tu meta sube solo por hoy.</p>
+<div id="trList" style="margin-bottom:12px"></div>
+<div class="two"><div class="f"><label for="trMin">Tiempo</label><select id="trMin"></select></div>
+<div class="f"><label for="trInt">Intensidad</label><select id="trInt"></select></div></div>
+<p class="note" id="trPrev" style="margin:0 0 14px"></p>
+<p class="err" id="trErr"></p>
+<button class="btn acc wide" id="trSave">Sumar entrenamiento</button>
+</div>
+</div>
+
+<div class="party" id="party" role="dialog" aria-modal="true" aria-labelledby="pTit">
+<div class="box">
+<svg class="full" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="46" fill="none" stroke="#4DD0E1" stroke-width="8"/><path d="M0,-28 C12,-12 20,-2 20,9 A20,20 0 0 1 -20,9 C-20,-2 -12,-12 0,-28 Z" fill="#4DD0E1"/><path d="M-9,1 l6,6 l12,-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 id="pTit">¡Meta cumplida!</h2>
+<p id="pSub"></p>
+<div class="stk" id="pStk" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.2 3.1 4.9 4.6 7.4A7 7 0 1 1 5 13c0-2.6 1.4-4.4 3-5.6-.1 1.9.5 3.3 1.8 4C9.7 7.8 10.6 4.6 12 2z"/></svg><span id="pStkTxt"></span></div>
+<p id="pLog" style="font-weight:700;color:var(--ink)" hidden></p>
+<button class="btn acc wide" id="pOk" style="margin-top:10px">Seguir</button>
+</div>
+</div>
+
 <div class="screen" id="hist" role="dialog" aria-modal="true" aria-labelledby="hTit">
 <div class="ob-in">
 <div class="ob-top"><button class="icon-btn" id="hBack" aria-label="Volver">&#x2190;</button><h2 id="hTit" style="margin:0;flex:1;font-size:22px">Historial</h2></div>
@@ -547,7 +612,9 @@ W=w;Wkey=key;lsSet('ac-clima',JSON.stringify({key:key,w:w}));return true;
 const isOn=p=>p&&(p.entrena===true||p.entrena==='si');
 const minsOn=(p,dow)=>isOn(p)&&!med(p)?(Number(p.rutina[dow])||0):0;
 const extraOn=(p,dow)=>Math.round(minsOn(p,dow)/30)*(Number(p.intensidad&&p.intensidad[dow])||350);
-const metaFor=(d,p)=>{p=p||P;return p?(med(p)?baseOf(p):Math.max(500,baseOf(p)+climaOf(p,keyOf(d))+extraOn(p,d.getDay()))):2000};
+let ENT={};
+const extraDia=(p,k)=>med(p)?0:(ENT[k]||[]).reduce((t,e)=>t+Math.round(e.min/30)*e.int,0);
+const metaFor=(d,p)=>{p=p||P;if(!p)return 2000;if(med(p))return baseOf(p);const k=keyOf(d);return Math.max(500,baseOf(p)+climaOf(p,k)+extraOn(p,d.getDay())+extraDia(p,k))};
 
 function errEs(e){
 const c=(e&&(e.code||''))+'',m=(e&&e.message||'')+'';
@@ -565,7 +632,7 @@ return 'Algo salió mal. Probá de nuevo.';
 const busy=(b,on)=>b.setAttribute('aria-busy',on?'true':'false');
 let tt=null,lastAdd=null;
 function toast(t,undo){$('toastTxt').textContent=t;$('undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
-function show(which){$('app').hidden=which!=='app';$('auth').classList.toggle('on',which==='auth');$('ob').classList.toggle('on',which==='ob');if(which!=='app')$('hist').classList.remove('on')}
+function show(which){$('app').hidden=which!=='app';$('auth').classList.toggle('on',which==='auth');$('ob').classList.toggle('on',which==='ob');if(which!=='app'){$('hist').classList.remove('on');$('logrosScr').classList.remove('on')}}
 
 let bev=lsGet('ac-bebida')||'agua';if(!BK[bev])bev='agua';
 function renderBev(){
@@ -598,7 +665,10 @@ if(f>0&&f<1){if(tot>=esp-100){pc.textContent='Vas al día con tu meta';pc.classL
 const dow=now.getDay(),m=minsOn(P,dow);
 const ct=$('climaTxt'),tk=today();
 if(!med(P)&&P.clima_modo==='auto'&&W[tk]!=null){const a=climaOf(P,tk);ct.hidden=false;ct.innerHTML='Hoy en <b>'+esc(P.ciudad||'tu zona')+'</b>: '+Math.round(W[tk])+' °C de sensación térmica'+(a>0?' · tu meta sube '+fmt(a)+' por el calor':a<0?' · tu meta baja '+fmt(-a)+' por el frío':' · sin ajuste por clima')+'.'}else ct.hidden=true;
-$('dayTxt').textContent=P.limite_medico&&P.meta_medica?'Meta indicada por tu médico.':m?'Hoy entrenás '+dur(m)+': tu meta sube '+fmt(extraOn(P,dow))+'.':'Hoy es día de descanso.';
+const xs=ENT[tk]||[],xm=xs.reduce((t,e)=>t+e.min,0);
+$('dayTxt').textContent=med(P)?'Meta indicada por tu médico.':(m?'Hoy entrenás '+dur(m)+': tu meta sube '+fmt(extraOn(P,dow))+'.':(xm?'':'Hoy es día de descanso.'))+(xm?(m?' ':'')+'Sumaste '+dur(xm)+' de entrenamiento extra: +'+fmt(extraDia(P,tk))+'.':'');
+$('trainBtn').hidden=med(P);
+renderStreak();
 $('list').innerHTML=L.length?L.slice().sort((a,b)=>b.t-a.t).map(x=>{const t=new Date(x.t),b=BK[x.b]||BK.agua;
 const det=x.b==='agua'?'':'<small>'+b.n+(x.h!==x.ml?' · suma '+fmt(x.h):'')+'</small>';
 return '<li><span class="t">'+pad(t.getHours())+':'+pad(t.getMinutes())+'</span><span class="dot" style="background:'+b.c+'"></span><span class="ml">'+fmt(x.ml)+det+'</span><button data-del="'+esc(x.id)+'" aria-label="Borrar '+fmt(x.ml)+' de '+b.n+'">&#x2715;</button></li>'}).join('')
@@ -623,6 +693,13 @@ if(pr.error||rg.error)throw (pr.error||rg.error);
 P=pr.data;logs={};
 (rg.data||[]).forEach(r=>{const t=new Date(r.tomado_en).getTime(),k=keyOf(new Date(t));(logs[k]=logs[k]||[]).push({id:r.id,ml:r.ml,h:r.hidrata,b:r.bebida,t:t})});
 if(P){rec=Object.assign({},DEF_REC,P.recordatorios||{});if(TZ&&P.tz!==TZ){P.tz=TZ;sb.from('perfiles').update({tz:TZ}).eq('user_id',user.id).then(()=>{})}}
+const desde=new Date(n.getFullYear(),n.getMonth(),n.getDate()-400);
+const [en,rs]=await Promise.all([
+sb.from('entrenos').select('id,dia,minutos,intensidad').eq('user_id',user.id).gte('dia',keyOf(desde)),
+sb.rpc('resumen_diario',{p_tz:TZ||'America/Argentina/Buenos_Aires'})
+]);
+ENT={};(en.data||[]).forEach(e=>{(ENT[e.dia]=ENT[e.dia]||[]).push({id:e.id,min:e.minutos,int:e.intensidad})});
+if(!rs.error&&rs.data)RES=rs.data;
 }
 
 async function enter(){
@@ -630,25 +707,29 @@ show('none');
 try{await loadData()}catch(e){toast(errEs(e))}
 if(!P)openOb(0);
 else if((P.form_v||1)<FORM_V)openOb(0,true);
-else{show('app');renderBev();renderRec();render();check();syncPush();afterEnter();loadClima().then(ok=>{if(ok){render();check()}})}
+else{show('app');renderBev();renderRec();render();check();syncPush();afterEnter();checkLogros(true);loadClima().then(ok=>{if(ok){render();check();checkLogros(true)}})}
 }
 
 async function add(ml,bk){
 bk=BK[bk]?bk:bev;
 const k=today(),b=BK[bk],h=Math.round(ml*b.p/100),tmp='tmp'+Date.now(),e={id:tmp,ml:ml,h:h,b:bk,t:Date.now()};
+const antes=sum(logs[k]),metaHoy=metaFor(new Date());
 (logs[k]=logs[k]||[]).push(e);setUltimo(Date.now());render();hideBanner();
+const festeja=antes<metaHoy&&antes+h>=metaHoy&&lsGet('ac-fest-'+user.id+'-'+k)!=='1';
 try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
 toast('Sumaste '+fmt(ml)+(bk==='agua'?'':' de '+b.n.toLowerCase()),true);lastAdd={k:k,id:tmp};HM={};
 const {data,error}=await sb.from('registros').insert({ml:ml,hidrata:h,bebida:bk,tomado_en:new Date(e.t).toISOString()}).select('id').single();
 if(error){logs[k]=logs[k].filter(x=>x!==e);render();toast('No se pudo guardar. '+errEs(error));return}
 e.id=data.id;if(lastAdd&&lastAdd.id===tmp)lastAdd.id=data.id;
-if(e.del)del(k,data.id);
+if(e.del){del(k,data.id);return}
+const nuevos=checkLogros(false);refreshRes();
+if(festeja){lsSet('ac-fest-'+user.id+'-'+k,'1');fiesta(nuevos)}else if(nuevos.length)toast('Nuevo logro: '+nuevos[0].t+(nuevos.length>1?' y '+(nuevos.length-1)+' más':''));
 }
 async function del(k,id){
 const e=(logs[k]||[]).find(x=>String(x.id)===String(id));if(!e)return;
 if(String(id).startsWith('tmp')){e.del=true;logs[k]=logs[k].filter(x=>x!==e);render();return}
 logs[k]=logs[k].filter(x=>x!==e);render();HM={};
-const {error}=await sb.from('registros').delete().eq('id',id);
+const {error}=await sb.from('registros').delete().eq('id',id);if(!error)refreshRes();
 if(error){logs[k].push(e);render();toast('No se pudo borrar. '+errEs(error))}
 }
 document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',()=>add(Number(b.dataset.ml))));
@@ -764,6 +845,115 @@ function afterEnter(){
 if(pendAdd){const ml=pendAdd;pendAdd=0;add(ml,'agua')}
 if(location.hash==='#historial')openHist();
 }
+
+// ---- Rachas y logros ----
+let RES={dias:{},bebidas:0,total:0};
+async function refreshRes(){const r=await sb.rpc('resumen_diario',{p_tz:TZ||'America/Argentina/Buenos_Aires'});if(!r.error&&r.data){RES=r.data;renderStreak();const n=checkLogros(false);if(n.length&&!$('party').classList.contains('on'))toast('Nuevo logro: '+n[0].t)}}
+function diasTot(){const d=Object.assign({},RES.dias||{});const k=today();d[k]=Math.max(Number(d[k]||0),sum(logs[k]));Object.keys(logs).forEach(x=>{if(x!==k)d[x]=sum(logs[x])});return d}
+function stats(){
+const d=diasTot(),keys=Object.keys(d).filter(k=>d[k]>0).sort();
+const st={cur:0,best:0,met:0,total:Number(RES.total||0),beb:Number(RES.bebidas||0),hot:false,train:false,first:keys.length>0};
+const tk=today();st.total=Math.max(st.total,Object.values(d).reduce((a,b)=>a+Number(b||0),0));
+if(!keys.length)return st;
+const [y,mo,da]=keys[0].split('-').map(Number);let dt=new Date(y,mo-1,da);const end=new Date();let run=0;
+const metOn=x=>{const k=keyOf(x),v=Number(d[k]||0);return v>0&&v>=metaFor(x)};
+while(keyOf(dt)<=tk){
+const k=keyOf(dt),ok=metOn(dt);
+if(ok){run++;st.met++;if(run>st.best)st.best=run;
+if(W[k]!=null&&W[k]>=30)st.hot=true;
+if(minsOn(P,dt.getDay())>0||(ENT[k]||[]).length)st.train=true}
+else if(k!==tk)run=0;
+dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)}
+// racha actual: termina hoy (si ya cumpliste) o ayer
+let c=0,x=new Date();if(!metOn(x))x=new Date(x.getFullYear(),x.getMonth(),x.getDate()-1);
+while(metOn(x)){c++;x=new Date(x.getFullYear(),x.getMonth(),x.getDate()-1)}
+st.cur=c;return st;
+}
+const IC={
+drop:'<path d="M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11z"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+flame:'<path d="M12 2c.6 3.2 3.1 4.9 4.6 7.4A7 7 0 1 1 5 13c0-2.6 1.4-4.4 3-5.6-.1 1.9.5 3.3 1.8 4C9.7 7.8 10.6 4.6 12 2z"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM5 5H3v1a4 4 0 0 0 4 4M19 5h2v1a4 4 0 0 1-4 4M12 14v3M8 21h8l-1-4H9z"/>',
+sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+cup:'<path d="M5 4h14l-1.6 16.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z"/>'};
+const LOG=[
+{id:'primer_trago',t:'Primer trago',d:'Registraste tu primera bebida.',i:'drop',v:s=>s.first?1:0,max:1},
+{id:'primera_meta',t:'¡Lo lograste!',d:'Cumpliste tu meta por primera vez.',i:'check',v:s=>s.met,max:1},
+{id:'racha3',t:'Constancia',d:'3 días seguidos con la meta cumplida.',i:'flame',v:s=>s.best,max:3},
+{id:'racha7',t:'Semana perfecta',d:'7 días seguidos con la meta cumplida.',i:'flame',v:s=>s.best,max:7},
+{id:'racha30',t:'Imparable',d:'30 días seguidos con la meta cumplida.',i:'trophy',v:s=>s.best,max:30},
+{id:'metas10',t:'10 metas',d:'Cumpliste tu meta 10 días.',i:'star',v:s=>s.met,max:10},
+{id:'metas50',t:'50 metas',d:'Cumpliste tu meta 50 días.',i:'star',v:s=>s.met,max:50},
+{id:'litros100',t:'100 litros',d:'Sumaste 100 litros desde que empezaste.',i:'cup',v:s=>Math.floor(s.total/1000),max:100},
+{id:'explorador',t:'Explorador',d:'Registraste 5 bebidas distintas.',i:'drop',v:s=>s.beb,max:5},
+{id:'calor',t:'Contra el calor',d:'Cumpliste tu meta un día de 30 °C o más.',i:'sun',v:s=>s.hot?1:0,max:1},
+{id:'deportista',t:'Deportista hidratado',d:'Cumpliste tu meta un día de entrenamiento.',i:'bolt',v:s=>s.train?1:0,max:1}];
+function checkLogros(silent){
+if(!P)return [];
+const st=stats(),have=Object.assign({},P.logros||{}),nuevos=[];
+const firstRun=!Object.keys(have).length;
+LOG.forEach(l=>{if(!have[l.id]&&l.v(st)>=l.max){have[l.id]=today();nuevos.push(l)}});
+if(!nuevos.length)return [];
+P.logros=have;sb.from('perfiles').update({logros:have}).eq('user_id',user.id).then(()=>{});
+if($('logrosScr').classList.contains('on'))renderLogros();
+if(!silent)return nuevos;
+if(!firstRun)toast('Nuevo logro: '+nuevos[0].t+(nuevos.length>1?' y '+(nuevos.length-1)+' más':''));
+return [];
+}
+function renderStreak(){
+if(!P)return;const st=stats();
+$('streakTxt').textContent=st.cur?(st.cur===1?'Racha: 1 día':'Racha: '+st.cur+' días'):'Empezá tu racha';
+}
+function renderLogros(){
+const st=stats(),have=P.logros||{};
+$('lCur').textContent=st.cur;$('lCurTxt').textContent=st.cur===1?'día seguido cumpliendo tu meta':'días seguidos cumpliendo tu meta';
+$('lBest').textContent='Tu mejor racha: '+st.best+(st.best===1?' día':' días')+' · Metas cumplidas: '+st.met;
+const n=LOG.filter(l=>have[l.id]).length;$('lCount').textContent='Logros · '+n+' de '+LOG.length;
+$('badges').innerHTML=LOG.map(l=>{const on=!!have[l.id],v=Math.min(l.max,l.v(st));
+return '<div class="badge'+(on?'':' off')+'"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+IC[l.i]+'</svg></div><b>'+l.t+'</b><small>'+(on?'Desbloqueado':l.d)+'</small>'+(!on&&l.max>1?'<div class="pr" role="progressbar" aria-valuemin="0" aria-valuemax="'+l.max+'" aria-valuenow="'+v+'"><i style="width:'+Math.round(v/l.max*100)+'%"></i></div>':'')+'</div>'}).join('');
+}
+$('streakBtn').addEventListener('click',()=>{renderLogros();$('logrosScr').classList.add('on');$('logrosScr').scrollTop=0});
+$('lBack').addEventListener('click',()=>$('logrosScr').classList.remove('on'));
+
+// ---- Festejo ----
+function fiesta(nuevos){
+const tot=sum(logs[today()]),st=stats();
+$('pSub').textContent='Hoy tomaste '+fmt(tot)+'. ¡Bien ahí!';
+$('pStk').hidden=st.cur<2;$('pStkTxt').textContent='Llevás '+st.cur+' días seguidos';
+$('pLog').hidden=!nuevos.length;$('pLog').textContent=nuevos.length?'Nuevo logro: '+nuevos.map(n=>n.t).join(', '):'';
+const p=$('party');p.querySelectorAll('i.dr').forEach(x=>x.remove());
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+for(let i=0;i<28;i++){const d=document.createElement('i');d.className='dr';d.style.left=(Math.random()*100)+'%';d.style.animationDuration=(1.6+Math.random()*1.8)+'s';d.style.animationDelay=(Math.random()*.9)+'s';d.style.transform='scale('+(.6+Math.random()*.8)+')';if(i%3===0)d.style.background='#29B6F6';p.appendChild(d)}}
+try{navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}catch(e){}
+p.classList.add('on');$('pOk').focus();
+}
+$('pOk').addEventListener('click',()=>$('party').classList.remove('on'));
+
+// ---- Entrené hoy ----
+const TMIN=[15,30,45,60,75,90,120,150,180];
+$('trMin').innerHTML=TMIN.map(m=>'<option value="'+m+'"'+(m===60?' selected':'')+'>'+dur(m)+'</option>').join('');
+$('trInt').innerHTML=INT.map(x=>'<option value="'+x.v+'"'+(x.v===350?' selected':'')+'>'+x.n+'</option>').join('');
+function trPrev(){const m=Number($('trMin').value),i=Number($('trInt').value);$('trPrev').textContent='Tu meta de hoy sube '+fmt(Math.round(m/30)*i)+'.'}
+function trList(){const xs=ENT[today()]||[];
+$('trList').innerHTML=xs.length?'<span class="lab">Ya sumaste hoy</span>'+xs.map(e=>{const it=INT.find(x=>x.v===e.int);return '<div class="xtr"><span>'+dur(e.min)+' · '+(it?it.n.toLowerCase():'')+' · +'+fmt(Math.round(e.min/30)*e.int)+'</span><button data-xe="'+esc(e.id)+'" aria-label="Quitar este entrenamiento">&#x2715;</button></div>'}).join(''):'';}
+$('trainBtn').addEventListener('click',()=>{$('toast').classList.remove('on');$('trErr').textContent='';trPrev();trList();$('trainOver').classList.add('on')});
+$('trClose').addEventListener('click',()=>$('trainOver').classList.remove('on'));
+$('trainOver').addEventListener('click',e=>{if(e.target===$('trainOver'))$('trainOver').classList.remove('on')});
+$('trMin').addEventListener('change',trPrev);$('trInt').addEventListener('change',trPrev);
+$('trSave').addEventListener('click',async()=>{
+const m=Number($('trMin').value),i=Number($('trInt').value),k=today();$('trErr').textContent='';
+busy($('trSave'),true);
+const {data,error}=await sb.from('entrenos').insert({dia:k,minutos:m,intensidad:i}).select('id').single();
+busy($('trSave'),false);
+if(error){$('trErr').textContent='No se pudo guardar. '+errEs(error);return}
+(ENT[k]=ENT[k]||[]).push({id:data.id,min:m,int:i});HM={};
+$('trainOver').classList.remove('on');render();check();toast('Entrenamiento sumado: +'+fmt(Math.round(m/30)*i)+' a tu meta');
+});
+$('trList').addEventListener('click',async e=>{const b=e.target.closest('[data-xe]');if(!b)return;const k=today(),id=b.dataset.xe;
+const prev=ENT[k]||[];ENT[k]=prev.filter(x=>String(x.id)!==id);trList();render();HM={};
+const {error}=await sb.from('entrenos').delete().eq('id',id);if(error){ENT[k]=prev;trList();render();toast('No se pudo quitar. '+errEs(error))}});
 
 let mode='in';
 function setMode(m){
@@ -984,7 +1174,7 @@ $('setEmail').textContent=user?user.email:'';
 $('rOn').checked=rec.on;$('rCada').value=String(rec.cada);$('rDesde').value=String(rec.desde);$('rHasta').value=String(rec.hasta);
 $('pushTest').hidden=!rec.on;
 $('pushHint').textContent=isIOS&&!standalone()?'En iPhone, los avisos con la app cerrada funcionan si la instalás (Compartir → Agregar a inicio) y la abrís desde el ícono.':'Te avisamos aunque tengas la app cerrada, solo si te falta agua para tu meta.';
-$('sErr').textContent='';$('sMsg').textContent='';$('over').classList.add('on');
+$('sErr').textContent='';$('sMsg').textContent='';$('toast').classList.remove('on');$('over').classList.add('on');
 }
 const closeSet=()=>$('over').classList.remove('on');
 $('openSet').addEventListener('click',openSet);
@@ -1072,7 +1262,7 @@ function route(){
 if(!splashDone||!authReady)return;
 if(recovering){show('auth');authView('new');return}
 if(user){lsSet('ac-login','1');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(!started){started=true;enter()}}
-else{started=false;P=null;logs={};HM={};recEdit=false;show('auth');authView('main');setMode('in');authNote()}
+else{started=false;P=null;logs={};HM={};ENT={};RES={dias:{},bebidas:0,total:0};recEdit=false;$('logrosScr').classList.remove('on');$('party').classList.remove('on');show('auth');authView('main');setMode('in');authNote()}
 }
 sb.auth.onAuthStateChange((ev,session)=>{
 setTimeout(()=>{

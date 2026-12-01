@@ -19,7 +19,7 @@ function ajusteClima(tmax: number | null | undefined, aireLibre: boolean): numbe
   const a = tmax < 15 ? -200 : tmax < 25 ? 0 : tmax < 30 ? 300 : tmax < 35 ? 600 : 900;
   return a > 0 && aireLibre ? r50(a * 1.5) : a;
 }
-function metaDelDia(p: any, dow: number, tmax: number | null): number {
+function metaDelDia(p: any, dow: number, tmax: number | null, extraHoy = 0): number {
   if (p.limite_medico && p.meta_medica) return p.meta_medica;
   const f = p.edad <= 30 ? 40 : p.edad <= 55 ? 35 : 30;
   const ref = p.sexo === "mujer" ? 2000 : p.sexo === "hombre" ? 2500 : 2250;
@@ -27,7 +27,7 @@ function metaDelDia(p: any, dow: number, tmax: number | null): number {
   const clima = p.clima_modo === "auto" ? ajusteClima(tmax, p.aire_libre) : Number(p.clima) || 0;
   const min = p.entrena ? Number(p.rutina?.[dow]) || 0 : 0;
   const extra = Math.round(min / 30) * (Number(p.intensidad?.[dow]) || 350);
-  return Math.max(500, base + clima + extra);
+  return Math.max(500, base + clima + extra + extraHoy);
 }
 
 const cacheClima = new Map<string, number | null>();
@@ -57,7 +57,7 @@ function local(tz: string, now: Date) {
   const offset = asUTC - Math.floor(now.getTime() / 1000) * 1000;
   const midnight = Date.UTC(+parts.year, +parts.month - 1, +parts.day) - offset;
   const dow = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day)).getUTCDay();
-  return { hour: +parts.hour + +parts.minute / 60, dow, midnight };
+  return { hour: +parts.hour + +parts.minute / 60, dow, midnight, ymd: `${parts.year}-${parts.month}-${parts.day}` };
 }
 
 const fmt = (n: number) => Math.round(n).toLocaleString("es-AR");
@@ -119,7 +119,9 @@ Deno.serve(async (req) => {
         .eq("user_id", p.user_id).gte("tomado_en", new Date(L.midnight).toISOString());
       const total = (regs || []).reduce((t, r) => t + r.hidrata, 0);
       const tmax = p.clima_modo === "auto" && p.lat != null && p.lon != null ? await tempMax(Number(p.lat), Number(p.lon)) : null;
-      const meta = metaDelDia(p, L.dow, tmax);
+      const { data: ents } = await sb.from("entrenos").select("minutos,intensidad").eq("user_id", p.user_id).eq("dia", L.ymd);
+      const extraHoy = p.limite_medico && p.meta_medica ? 0 : (ents || []).reduce((t, e) => t + Math.round(e.minutos / 30) * e.intensidad, 0);
+      const meta = metaDelDia(p, L.dow, tmax, extraHoy);
       if (total >= meta) continue;
       const ultimoTrago = Math.max(0, ...(regs || []).map((r) => new Date(r.tomado_en).getTime()));
       const ultimoAviso = p.ultimo_aviso ? new Date(p.ultimo_aviso).getTime() : 0;
