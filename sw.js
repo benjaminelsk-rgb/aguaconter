@@ -1,8 +1,9 @@
-const CACHE = 'aguaconter-v8';
+const CACHE = 'aguaconter-v9';
 const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
+  'privacidad.html',
   'vendor/supabase.js',
   'icons/icon-192.png',
   'icons/icon-512.png',

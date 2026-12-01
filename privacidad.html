@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2B4E">
+<title>Privacidad y términos · AguaConter</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('ac-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EAF6FD,#0B2440);--card:light-dark(#FFFFFF,#123A63);--ink:light-dark(#0D2B4E,#EAF6FD);--soft:light-dark(#4F6B86,#A9C3DB);--acc:light-dark(#0288D1,#4DD0E1);--line:light-dark(#D3E9F6,#1E4A75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Nunito,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.top img{border-radius:10px}
+.top a{margin-left:auto;color:var(--acc);font-weight:800;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.1;margin:0 0 6px}
+.fecha{color:var(--soft);margin:0 0 22px}
+section{background:var(--card);border-radius:20px;padding:18px 20px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 8px}
+p{margin:0 0 10px}p:last-child{margin-bottom:0}
+ul{margin:0 0 10px;padding-left:20px}li{margin:4px 0}
+a{color:var(--acc)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.nav a{background:var(--card);border-radius:99px;padding:8px 14px;font-weight:700;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><img src="icons/icon-192.png" width="36" height="36" alt=""><b>AguaConter</b><a href="./">Volver a la app</a></div>
+<h1>Privacidad y términos de uso</h1>
+<p class="fecha">Última actualización: 1 de diciembre de 2026</p>
+<div class="nav"><a href="#privacidad">Privacidad</a><a href="#derechos">Tus derechos</a><a href="#terminos">Términos de uso</a><a href="#contacto">Contacto</a></div>
+
+<section id="privacidad">
+<h2>Quién está detrás de AguaConter</h2>
+<p>AguaConter es una app gratuita creada por Benjamin Elaskar para ayudarte a llevar la cuenta del agua que tomás. No tiene publicidad, no vende tus datos y no los comparte para que otros te hagan publicidad.</p>
+</section>
+
+<section>
+<h2>Qué datos guardamos</h2>
+<ul>
+<li><b>Tu cuenta:</b> tu email y tu contraseña. La contraseña se guarda cifrada y nadie puede leerla, ni siquiera nosotros. Si entrás con Google, recibimos tu email de Google.</li>
+<li><b>Tus respuestas del formulario:</b> nombre (opcional), sexo, edad, peso, actividad diaria, horario de levantarte y acostarte, rutina de entrenamiento y, si las contestás, si un médico te indicó limitar el líquido (y cuánto) y si estás embarazada o dando el pecho.</li>
+<li><b>Tu ubicación aproximada,</b> solo si elegís el clima automático: el nombre de tu ciudad y unas coordenadas redondeadas (con una precisión de alrededor de 1 km).</li>
+<li><b>Lo que registrás:</b> cada bebida (cantidad, tipo y hora), los entrenamientos extra, la meta de cada día, tus recipientes, tus logros y tus ajustes de recordatorios.</li>
+<li><b>Para los avisos:</b> si activás los recordatorios, guardamos el identificador que tu navegador nos da para poder mandarte notificaciones, y tu zona horaria.</li>
+</ul>
+<p>Algunos de estos datos son de salud y la ley los considera sensibles. Los das de forma voluntaria y nadie puede obligarte a darlos: podés elegir "Prefiero no decir" en el sexo y no contestar las preguntas de salud. Si no los das, la meta se calcula igual, solo que es menos precisa.</p>
+</section>
+
+<section>
+<h2>Para qué los usamos</h2>
+<ul>
+<li>Calcular tu meta diaria de agua y ajustarla según tu entrenamiento y el clima.</li>
+<li>Mostrarte tu progreso, tu historial, tus rachas y tus logros.</li>
+<li>Mandarte los recordatorios que activaste.</li>
+<li>Recuperar el acceso a tu cuenta si te olvidás la contraseña.</li>
+</ul>
+<p>No usamos tus datos para nada más.</p>
+</section>
+
+<section>
+<h2>Dónde se guardan y quién los procesa</h2>
+<ul>
+<li><b>Supabase</b> guarda tu cuenta y tus datos en servidores ubicados en São Paulo, Brasil. Cada persona solo puede ver y modificar sus propios datos, y la conexión siempre viaja cifrada.</li>
+<li><b>GitHub Pages</b> aloja la app (las pantallas, no tus datos).</li>
+<li><b>Open-Meteo</b> recibe tus coordenadas aproximadas para darnos el pronóstico del día, si usás el clima automático.</li>
+<li><b>BigDataCloud</b> recibe tus coordenadas aproximadas una sola vez, cuando tocás "Usar mi ubicación", para mostrar el nombre de tu ciudad.</li>
+<li><b>Los servicios de notificaciones</b> de tu navegador o celular (por ejemplo, Apple o Google) transmiten los recordatorios. Solo reciben el texto del aviso.</li>
+<li><b>Google</b>, si elegís entrar con tu cuenta de Google.</li>
+<li><b>Un servicio de envío de emails</b>, para mandarte el enlace de recuperar contraseña.</li>
+</ul>
+<p>En tu celular también queda una copia de tus datos recientes y de tus preferencias, para que la app funcione sin conexión. Se borra al cerrar sesión o al eliminar la cuenta.</p>
+</section>
+
+<section id="derechos">
+<h2>Tus derechos</h2>
+<p>Según la Ley 25.326 de Protección de los Datos Personales de Argentina, tenés derecho a acceder a tus datos, rectificarlos, actualizarlos y pedir que se eliminen. Podés hacerlo vos desde la app, en Ajustes:</p>
+<ul>
+<li><b>Ver y descargar tus datos:</b> "Descargar mis datos".</li>
+<li><b>Corregirlos:</b> "Editar mis datos y rutina", o borrando registros.</li>
+<li><b>Eliminarlos:</b> "Eliminar mi cuenta" borra tu cuenta y todos tus datos de forma inmediata y definitiva.</li>
+</ul>
+<p>Si sentís que no se respetaron tus derechos, podés hacer una denuncia ante la Agencia de Acceso a la Información Pública (AAIP), que es el organismo de control de la ley.</p>
+</section>
+
+<section>
+<h2>Cuánto tiempo guardamos los datos</h2>
+<p>Mientras tengas tu cuenta. Cuando la eliminás, se borra todo en el momento y no se puede recuperar.</p>
+</section>
+
+<section>
+<h2>Menores de edad</h2>
+<p>Si sos menor de edad, usá AguaConter con el acompañamiento de una persona adulta responsable.</p>
+</section>
+
+<section id="terminos">
+<h2>Términos de uso</h2>
+<ul>
+<li>AguaConter es gratis y se ofrece tal como está, sin garantías de que funcione siempre ni sin errores.</li>
+<li><b>No es un consejo médico.</b> La meta de agua es una estimación general a partir de tus datos. No reemplaza la indicación de un profesional de la salud. Si tenés una condición de salud, estás embarazada o un médico te indicó cuánto líquido tomar, seguí sus indicaciones.</li>
+<li>Sos responsable de cuidar el acceso a tu cuenta y de usar la app de forma correcta.</li>
+<li>Podemos cambiar, mejorar o dejar de ofrecer la app. Si cambia algo importante de esta política, lo vas a ver en esta página con la fecha actualizada.</li>
+</ul>
+</section>
+
+<section id="contacto">
+<h2>Contacto</h2>
+<p>Para consultas sobre tus datos o la app, escribinos a través de la página del proyecto: <a href="https://github.com/benjaminelsk-rgb/aguaconter/issues">github.com/benjaminelsk-rgb/aguaconter</a>.</p>
+</section>
+</div>
+</body>
+</html>

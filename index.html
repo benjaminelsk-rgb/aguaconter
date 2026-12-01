@@ -241,6 +241,15 @@ header.top h1{font-size:21px;font-weight:800;margin:0;flex:1}
 .otro{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 14px;border-radius:14px;border:0;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-align:left}
 .otro svg{flex:none;color:var(--acc)}
 li .pend{display:inline-flex;align-items:center;gap:4px;color:#E8642A;font-weight:700}
+.btn.danger{background:light-dark(#C62828,#E57373);color:#fff}
+.btn.danger-ghost{background:transparent;color:var(--err);border:2px solid currentColor}
+.delbox{background:light-dark(#FDECEC,#3A1C24);border-radius:16px;padding:14px;margin-top:12px}
+.delbox p{margin:0 0 10px;font-size:14px}
+.or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;font-weight:700;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.legal{font-size:13px;color:var(--soft);text-align:center;margin:14px 0 0}
+.legal a,.hint a{color:var(--acc);font-weight:700}
 .credit{text-align:center;color:var(--soft);font-size:13px;margin:4px 0 0}
 .credit b{color:var(--ink)}
 .splash small{display:block;color:#A9C3DB;font-weight:600;font-size:14px;margin-top:4px;animation:up .6s ease 1.8s both}
@@ -400,9 +409,22 @@ li .pend{display:inline-flex;align-items:center;gap:4px;color:#E8642A;font-weigh
 <p class="hint" id="setEmail" style="margin:0 0 12px"></p>
 <button class="btn ghost" id="logout" style="width:100%">Cerrar sesión</button></section>
 
+<section class="card"><h2>Tus datos</h2>
+<p class="hint" style="margin:0 0 12px">Podés descargar todo lo que AguaConter guarda de vos, o eliminar tu cuenta para siempre.</p>
+<span class="lab" style="font-size:14px">Descargar mis datos</span><div class="row"><button class="btn ghost" id="dlCsv" style="flex:1;padding:0 8px">Planilla (CSV)</button><button class="btn ghost" id="dlJson" style="flex:1;padding:0 8px">Completo (JSON)</button></div>
+<p class="err" id="dlErr"></p>
+<button class="btn danger-ghost" id="delOpen" style="width:100%;margin-top:12px">Eliminar mi cuenta</button>
+<div class="delbox" id="delBox" hidden>
+<p><b>Esto no se puede deshacer.</b> Se borran tu cuenta, tu perfil, todo tu historial, tus rachas y tus logros.</p>
+<label for="delTxt" class="hint" style="display:block;margin:0 0 6px">Para confirmar, escribí ELIMINAR</label>
+<input id="delTxt" type="text" autocomplete="off" autocapitalize="characters">
+<p class="err" id="delErr"></p>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="delCancel" style="flex:1">Cancelar</button><button class="btn danger" id="delGo" style="flex:1">Eliminar</button></div>
+</div></section>
+
 <section class="card"><h2>Acerca de</h2>
-<p class="hint" style="margin:0">AguaConter, versión 1.6. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p>
-<p class="hint">Tus datos se guardan en tu cuenta y solo los ves vos.</p></section>
+<p class="hint" style="margin:0">AguaConter, versión 1.7. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p>
+<p class="hint">Tus datos se guardan en tu cuenta y solo los ves vos. <a href="privacidad.html">Política de privacidad y términos de uso</a>.</p></section>
 <p class="credit">AguaConter · Creada por <b>Benjamin Elaskar</b></p>
 </main>
 </div>
@@ -446,6 +468,10 @@ li .pend{display:inline-flex;align-items:center;gap:4px;color:#E8642A;font-weigh
 <button class="btn acc wide" id="aBtn" type="submit" style="margin-top:8px">Entrar</button>
 </form>
 <div style="text-align:center;margin-top:8px"><button class="link" id="aForgot">Olvidé mi contraseña</button></div>
+<div id="gBox" hidden><div class="or">o</div>
+<button class="gbtn" id="gBtn" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar con Google</button>
+<p class="hint" id="gHint" hidden style="text-align:center"></p></div>
+<p class="legal">Al usar AguaConter aceptás la <a href="privacidad.html">Política de privacidad y los Términos de uso</a>.</p>
 </div>
 
 <div id="aReset" hidden>
@@ -831,7 +857,7 @@ let metaTimer=null;
 function guardarMetaHoy(){
 if(!P||!user||!navigator.onLine)return;const k=today(),m=metaFor(new Date(),P);
 if(MD[k]===m)return;clearTimeout(metaTimer);
-metaTimer=setTimeout(async()=>{const {error}=await sb.from('metas_dia').upsert({user_id:user.id,dia:k,meta:m,actualizado:new Date().toISOString()});if(!error){MD[k]=m;saveCache()}},1200);
+const uid=user.id;metaTimer=setTimeout(async()=>{if(!user||user.id!==uid)return;const {error}=await sb.from('metas_dia').upsert({user_id:uid,dia:k,meta:m,actualizado:new Date().toISOString()});if(!error){MD[k]=m;saveCache()}},1200);
 }
 async function completarMetas(){
 if(!P||!user||!navigator.onLine)return;const tk=today(),rows=[];
@@ -1323,7 +1349,7 @@ return 'No se pudieron activar los avisos. '+errEs(e);
 
 function fillSettings(){
 $('setMeta').textContent=P?(med(P)?'Meta indicada por tu médico: '+fmt(P.meta_medica)+'.':'Base '+fmt(baseOf(P))+' por día. Hoy: '+fmt(metaFor(new Date()))+'.'+(P.clima_modo==='auto'?' Clima automático'+(P.ciudad?' ('+P.ciudad+')':'')+'.':'')):'';
-$('setEmail').textContent=user?user.email:'';
+$('setEmail').textContent=user?user.email:'';$('delBox').hidden=true;$('delOpen').hidden=false;$('dlErr').textContent='';
 $('rOn').checked=rec.on;$('rCada').value=String(rec.cada);$('rDesde').value=String(rec.desde);$('rHasta').value=String(rec.hasta);
 $('pushTest').hidden=!rec.on;
 $('pushHint').textContent=isIOS&&!standalone()?'En iPhone, los avisos con la app cerrada funcionan si la instalás (Compartir → Agregar a inicio) y la abrís desde el ícono.':'Te avisamos aunque tengas la app cerrada, solo si te falta agua para tu meta.';
@@ -1354,6 +1380,54 @@ $('sMsg').textContent=data&&data.enviados?'Listo, te mandamos un aviso de prueba
 catch(e){$('sErr').textContent=pushMsg(e)}
 busy($('pushTest'),false);
 });
+function limpiarLocal(uid){['ac-cola-','ac-cache-','ac-ultimo-'].forEach(p=>{try{localStorage.removeItem(p+uid)}catch(e){}});try{Object.keys(localStorage).filter(k=>k.startsWith('ac-fest-'+uid)).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+$('delOpen').addEventListener('click',()=>{$('delBox').hidden=false;$('delOpen').hidden=true;$('delTxt').value='';$('delErr').textContent='';$('delTxt').focus()});
+$('delCancel').addEventListener('click',()=>{$('delBox').hidden=true;$('delOpen').hidden=false});
+$('delTxt').addEventListener('input',()=>$('delErr').textContent='');
+$('delGo').addEventListener('click',async()=>{
+if($('delTxt').value.trim().toUpperCase()!=='ELIMINAR'){$('delErr').textContent='Escribí ELIMINAR para confirmar.';return}
+if(!navigator.onLine){$('delErr').textContent='Necesitás conexión para eliminar tu cuenta.';return}
+busy($('delGo'),true);const uid=user.id;
+await unsubscribe();
+const {error}=await sb.rpc('eliminar_mi_cuenta');
+if(error){busy($('delGo'),false);$('delErr').textContent='No se pudo eliminar. '+errEs(error);return}
+limpiarLocal(uid);await sb.auth.signOut({scope:'local'}).catch(()=>{});
+busy($('delGo'),false);$('delBox').hidden=true;$('delOpen').hidden=false;
+setTimeout(()=>{$('aMsg').textContent='Tu cuenta y todos tus datos se eliminaron.'},50);
+});
+async function todosMisDatos(){
+const regs=[];for(let i=0;i<50;i++){const {data,error}=await sb.from('registros').select('ml,hidrata,bebida,tomado_en').eq('user_id',user.id).order('tomado_en').range(i*1000,i*1000+999);if(error)throw error;regs.push(...data);if(data.length<1000)break}
+const [pr,en,md]=await Promise.all([sb.from('perfiles').select('*').eq('user_id',user.id).maybeSingle(),sb.from('entrenos').select('dia,minutos,intensidad,creado').eq('user_id',user.id).order('dia'),sb.from('metas_dia').select('dia,meta').eq('user_id',user.id).order('dia')]);
+if(pr.error||en.error||md.error)throw (pr.error||en.error||md.error);
+return {cuenta:{email:user.email,creada:user.created_at},perfil:pr.data,registros:regs,entrenamientos_extra:en.data,metas_por_dia:md.data,exportado:new Date().toISOString()};
+}
+function bajar(nombre,tipo,texto){const b=new Blob([texto],{type:tipo}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+async function descargar(fmt2,btn){
+$('dlErr').textContent='';if(!navigator.onLine){$('dlErr').textContent='Necesitás conexión para descargar tus datos.';return}
+busy(btn,true);
+try{const d=await todosMisDatos(),f=today();
+if(fmt2==='json')bajar('aguaconter-mis-datos-'+f+'.json','application/json',JSON.stringify(d,null,2));
+else{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[['fecha','hora','bebida','ml','ml_que_hidrata']].concat(d.registros.map(r=>{const t=new Date(r.tomado_en);return [keyOf(t),pad(t.getHours())+':'+pad(t.getMinutes()),(BK[r.bebida]||{n:r.bebida}).n,r.ml,r.hidrata]}));
+bajar('aguaconter-registros-'+f+'.csv','text/csv;charset=utf-8','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'))}
+toast('Descarga lista')}catch(e){$('dlErr').textContent='No se pudo descargar. '+errEs(e)}
+busy(btn,false);
+}
+$('dlCsv').addEventListener('click',()=>descargar('csv',$('dlCsv')));
+$('dlJson').addEventListener('click',()=>descargar('json',$('dlJson')));
+
+// ---- Entrar con Google (aparece si está activado en Supabase) ----
+fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(j=>{if(j&&j.external&&j.external.google){$('gBox').hidden=false;if(isIOS&&standalone()){$('gHint').hidden=false;$('gHint').textContent='En iPhone, con la app instalada, Google puede abrir una ventana aparte. Si no vuelve sola, entrá con email.'}}}).catch(()=>{});
+$('gBtn').addEventListener('click',async()=>{busy($('gBtn'),true);const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:here(),queryParams:{prompt:'select_account'}}});if(error){busy($('gBtn'),false);$('aErr').textContent=errEs(error)}});
+
+// ---- Reiniciar al volver a abrir la app desde el ícono ----
+let ocultaDesde=0;
+function hayAlgoAbierto(){return $('ob').classList.contains('on')||$('otroOver').classList.contains('on')||$('trainOver').classList.contains('on')||!$('recForm').hidden||!$('delBox').hidden||$('party').classList.contains('on')||getCola().length>0&&navigator.onLine===false}
+document.addEventListener('visibilitychange',()=>{
+if(document.hidden){ocultaDesde=Date.now();return}
+if(standalone()&&ocultaDesde&&Date.now()-ocultaDesde>10000&&!hayAlgoAbierto()){location.reload()}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted&&standalone()&&!hayAlgoAbierto())location.reload()});
+
 $('logout').addEventListener('click',async()=>{busy($('logout'),true);await unsubscribe();await sb.auth.signOut();busy($('logout'),false)});
 
 const ultimo=()=>Number(lsGet('ac-ultimo-'+(user&&user.id))||0);
@@ -1410,7 +1484,7 @@ function route(){
 if(!splashDone||!authReady)return;
 if(recovering){show('auth');authView('new');return}
 if(user){lsSet('ac-login','1');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(!started){started=true;enter()}}
-else{started=false;P=null;logs={};HM={};ENT={};RES={dias:{},bebidas:0,total:0};recEdit=false;$('party').classList.remove('on');MD={};curTab='hoy';show('auth');authView('main');setMode('in');authNote()}
+else{clearTimeout(metaTimer);started=false;P=null;logs={};HM={};ENT={};RES={dias:{},bebidas:0,total:0};recEdit=false;$('party').classList.remove('on');MD={};curTab='hoy';show('auth');authView('main');setMode('in');authNote()}
 }
 sb.auth.onAuthStateChange((ev,session)=>{
 setTimeout(()=>{

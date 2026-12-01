@@ -62,6 +62,27 @@ function local(tz: string, now: Date) {
 
 const fmt = (n: number) => Math.round(n).toLocaleString("es-AR");
 
+// Días seguidos (hasta ayer) con la meta cumplida
+async function rachaDe(sb: any, p: any, tz: string, L: ReturnType<typeof local>): Promise<number> {
+  const desde = new Date(L.midnight - 60 * 86400000).toISOString();
+  const [{ data: regs }, { data: metas }] = await Promise.all([
+    sb.from("registros").select("hidrata,tomado_en").eq("user_id", p.user_id).gte("tomado_en", desde).lt("tomado_en", new Date(L.midnight).toISOString()),
+    sb.from("metas_dia").select("dia,meta").eq("user_id", p.user_id).gte("dia", local(tz, new Date(L.midnight - 60 * 86400000)).ymd),
+  ]);
+  const tot: Record<string, number> = {};
+  for (const r of regs || []) { const k = local(tz, new Date(r.tomado_en)).ymd; tot[k] = (tot[k] || 0) + r.hidrata; }
+  const md: Record<string, number> = {};
+  for (const m of metas || []) md[m.dia] = m.meta;
+  let n = 0;
+  for (let i = 1; i <= 60; i++) {
+    const d = local(tz, new Date(L.midnight - i * 86400000 + 12 * 3600000));
+    const v = tot[d.ymd] || 0;
+    const m = md[d.ymd] ?? metaDelDia(p, d.dow, null, 0);
+    if (v > 0 && v >= m) n++; else break;
+  }
+  return n;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
 
@@ -123,6 +144,22 @@ Deno.serve(async (req) => {
       const extraHoy = p.limite_medico && p.meta_medica ? 0 : (ents || []).reduce((t, e) => t + Math.round(e.minutos / 30) * e.intensidad, 0);
       const meta = metaDelDia(p, L.dow, tmax, extraHoy);
       if (total >= meta) continue;
+      // Aviso de racha: en la última hora y media del horario, una vez por día
+      const fin = rec.hasta ?? 22;
+      if (p.aviso_racha !== L.ymd && L.hour >= fin - 1.5) {
+        const racha = await rachaDe(sb, p, p.tz || "America/Argentina/Buenos_Aires", L);
+        if (racha >= 2) {
+          const r = await enviar(p.user_id, {
+            title: `No pierdas tu racha de ${racha} días`,
+            body: `Te faltan ${fmt(meta - total)} ml para llegar a tu meta de hoy.`,
+            tag: "racha",
+          });
+          await sb.from("perfiles").update({ aviso_racha: L.ymd, ...(r.enviados > 0 ? { ultimo_aviso: now.toISOString() } : {}) }).eq("user_id", p.user_id);
+          if (r.enviados > 0) { avisos++; continue; }
+        } else {
+          await sb.from("perfiles").update({ aviso_racha: L.ymd }).eq("user_id", p.user_id);
+        }
+      }
       const ultimoTrago = Math.max(0, ...(regs || []).map((r) => new Date(r.tomado_en).getTime()));
       const ultimoAviso = p.ultimo_aviso ? new Date(p.ultimo_aviso).getTime() : 0;
       const inicio = L.midnight + (rec.desde ?? 8) * 3600000;
