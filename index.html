@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2B4E">
+<meta name="description" content="AguaConter: contá el agua que tomás, gratis.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AguaConter">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>AguaConter</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: amable, simple, de uso diario en el celular
+   IDEA: el ícono de AguaConter es el medidor: primero se cierra el anillo, después se llena la gota
+   PICTURE: el logo grande y animado arriba; al abrir, una gota cae en el anillo
+   COLOUR and TYPE: celeste agua y azul profundo; turquesa de noche; Nunito redondeada
+   LAYOUT: una columna de celular, máx. 460px, tarjetas apiladas, botones grandes al alcance del pulgar */
+:root{color-scheme:light dark;
+--bg:light-dark(#EAF6FD,#0B2440);--card:light-dark(#FFFFFF,#123A63);--ink:light-dark(#0D2B4E,#EAF6FD);
+--soft:light-dark(#4F6B86,#A9C3DB);--acc:light-dark(#0288D1,#4DD0E1);--acc-ink:light-dark(#FFFFFF,#0B2440);
+--track:light-dark(#B3E5FC,#1E4A75);--drop:light-dark(#B3E5FC,#FFFFFF);--line:light-dark(#D3E9F6,#1E4A75);--ok:light-dark(#0F7B54,#6EE7B7);--err:light-dark(#C62828,#FF8A80)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.app{max-width:460px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;padding:4px 0 12px}
+header h1{font-size:22px;font-weight:800;margin:0;flex:1}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);color:var(--ink);font-size:20px;display:grid;place-items:center;cursor:pointer;font-family:inherit}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px}
+.hero{text-align:center;padding:18px}
+.hero svg{width:min(230px,62vw);height:auto;display:block;margin:6px auto 8px}
+.ring,.water{transition:stroke-dasharray .7s ease,transform .8s ease,stroke-opacity .2s}
+.tot{font-size:clamp(36px,10vw,48px);font-weight:800;line-height:1.05;margin:0}
+.sub{color:var(--soft);margin:2px 0 0}
+.pill{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:99px;background:var(--bg);font-weight:700;font-size:15px}
+.pill.ok{color:var(--ok)}
+.day{font-size:14px;color:var(--soft);margin:8px 0 0}
+h2{font-size:17px;font-weight:800;margin:0 0 12px}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.q{min-height:68px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:16px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.q small{font-weight:600;font-size:13px;color:var(--soft)}
+.q:active,.btn:active{transform:scale(.97)}
+.q.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.q.main small{color:var(--acc-ink)}
+.custom{display:flex;gap:8px;margin-top:10px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;height:48px;padding:0 12px;width:100%}
+.btn{height:48px;border-radius:14px;border:0;background:var(--ink);color:var(--card);font:inherit;font-weight:800;padding:0 18px;cursor:pointer;white-space:nowrap}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.wide{width:100%;height:54px;font-size:17px}
+.btn[aria-busy=true]{opacity:.6;pointer-events:none}
+.link{background:none;border:0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;padding:10px 4px;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.err{color:var(--err);font-size:14px;margin:6px 0 0;font-weight:700}
+.msg{color:var(--ok);font-size:14px;margin:6px 0 0;font-weight:700}
+.err:empty,.msg:empty{display:none}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li .t{color:var(--soft);width:52px;font-variant-numeric:tabular-nums}
+li .ml{flex:1;font-weight:800}
+li button{width:44px;height:44px;border:0;background:transparent;color:var(--soft);font-size:18px;border-radius:10px;cursor:pointer}
+.empty{color:var(--soft)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:160px}
+.col{display:flex;flex-direction:column;align-items:center;height:100%;gap:4px}
+.bw{flex:1;width:100%;max-width:30px;position:relative;display:flex;align-items:flex-end}
+.bar{width:100%;border-radius:8px 8px 4px 4px;background:var(--track);min-height:4px;transition:height .6s}
+.bar.ok{background:var(--acc)}
+.gm{position:absolute;left:-3px;right:-3px;border-top:2px dashed var(--soft);opacity:.6}
+.col .v{font-size:12px;color:var(--soft);white-space:nowrap;min-height:18px}
+.col .d{font-size:13px;font-weight:800}
+.col.today .d{color:var(--acc)}
+.legend{font-size:13px;color:var(--soft);margin:10px 0 0}
+.banner{display:none;align-items:center;gap:8px;background:var(--acc);color:var(--acc-ink);border-radius:18px;padding:10px 12px;margin-bottom:14px;font-weight:700;flex-wrap:wrap}
+.banner.on{display:flex}.banner span{flex:1 1 140px}
+.banner button{background:var(--acc-ink);color:var(--acc);border:0;border-radius:10px;height:44px;padding:0 12px;font:inherit;font-weight:800;cursor:pointer}
+.banner button.l{background:transparent;color:var(--acc-ink);border:2px solid var(--acc-ink)}
+.install{display:flex;align-items:center;gap:12px}
+.install p{margin:0;flex:1;font-size:14px;color:var(--soft)}.install b{color:var(--ink);display:block;font-size:16px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:var(--ink);color:var(--card);border-radius:16px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;transition:transform .3s;width:max-content;max-width:calc(100% - 32px);z-index:25;font-weight:700;min-height:52px}
+.toast.on{transform:translate(-50%,0)}
+.toast button{background:transparent;color:var(--card);border:2px solid var(--card);border-radius:10px;height:44px;padding:0 12px;font:inherit;font-weight:800;cursor:pointer}
+.over{position:fixed;inset:0;background:rgba(5,20,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.over.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.sheet h2{font-size:20px;display:flex;align-items:center}.sheet h2 span{flex:1}
+.f{margin:0 0 18px}.f>label,.lab{display:block;font-weight:800;margin-bottom:8px;font-size:15px}
+.row{display:flex;gap:8px;align-items:center}.row>label{flex:none}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.sw{display:flex;align-items:center;gap:10px;font-weight:800;cursor:pointer;min-height:44px}
+.sw input{width:24px;height:24px;accent-color:var(--acc)}
+.foot{text-align:center;color:var(--soft);font-size:13px;margin-top:8px}
+.screen{position:fixed;inset:0;background:var(--bg);z-index:15;overflow:auto;display:none}
+.screen.on{display:block}
+.ob-in{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+.ob-top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.bars{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bars i{height:6px;border-radius:9px;background:var(--track)}.bars i.on{background:var(--acc)}
+.step{flex:1;animation:in .35s ease}
+.step h2,.auth h2{font-size:clamp(26px,7vw,32px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.step>p,.auth .lead{color:var(--soft);margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:48px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.chips button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+.chips.col1 button{width:100%}
+.chips button small{display:block;font-weight:600;font-size:13px;opacity:.85}
+.unit{position:relative}.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--soft);font-weight:700;pointer-events:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rut{background:var(--card);border-radius:18px;padding:6px 14px;margin-top:16px}
+.rut .r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.rut .r:first-child{border-top:0}
+.rut .r b{width:90px}.rut select{height:44px}
+.res{background:var(--card);border-radius:22px;padding:18px;text-align:center;margin-bottom:14px}
+.res .big{font-size:clamp(40px,12vw,54px);font-weight:800;line-height:1;margin:4px 0}
+.res table{width:100%;border-collapse:collapse;margin-top:6px;text-align:left}
+.res td{padding:8px 0;border-top:1px solid var(--line)}
+.res td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.res td small{color:var(--soft);display:block;font-size:13px}
+.ob-nav{display:flex;gap:10px;margin-top:18px}
+.auth .logo{display:flex;align-items:center;gap:10px;margin:8px 0 28px;font-weight:800;font-size:22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:16px;padding:4px;margin-bottom:20px}
+.tabs button{height:44px;border:0;border-radius:12px;background:transparent;color:var(--soft);font:inherit;font-weight:800;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--acc-ink)}
+.pw{position:relative}.pw input{padding-right:64px}
+.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);height:40px;border:0;background:transparent;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;padding:0 10px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.splash{position:fixed;inset:0;background:#0D2B4E;z-index:30;display:grid;place-items:center;transition:opacity .45s}
+.splash.out{opacity:0;pointer-events:none}
+.splash svg{width:min(220px,56vw);overflow:visible}
+.splash p{color:#fff;font-weight:800;font-size:30px;margin:14px 0 0;text-align:center;animation:up .6s ease 1.55s both}
+.sp-drop{animation:fall .75s cubic-bezier(.55,0,1,.45) .15s both}
+.sp-rip{animation:rip .7s ease-out .9s both}
+.sp-ring{stroke-dasharray:289;stroke-dashoffset:289;animation:ringf .9s ease-in-out .95s forwards}
+.sp-water{animation:fillw .9s ease-in-out 1.35s both}
+@keyframes fall{from{transform:translateY(-170px) scale(.55);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
+@keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@keyframes ringf{to{stroke-dashoffset:0}}
+@keyframes fillw{from{transform:translateY(31px)}to{transform:translateY(2px)}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true">
+<div>
+<svg viewBox="-60 -60 120 120">
+<defs><clipPath id="sc"><path d="M0,-28 C12,-12 20,-2 20,9 A20,20 0 0 1 -20,9 C-20,-2 -12,-12 0,-28 Z"/></clipPath></defs>
+<circle r="46" fill="none" stroke="#1E4A75" stroke-width="8"/>
+<circle class="sp-ring" r="46" fill="none" stroke="#4DD0E1" stroke-width="8" stroke-linecap="round" transform="rotate(-90)"/>
+<circle class="sp-rip" r="30" fill="none" stroke="#4DD0E1" stroke-width="2"/>
+<g class="sp-drop">
+<path d="M0,-28 C12,-12 20,-2 20,9 A20,20 0 0 1 -20,9 C-20,-2 -12,-12 0,-28 Z" fill="#fff"/>
+<g clip-path="url(#sc)"><path class="sp-water" d="M-24,0 Q-12,-5 0,0 Q12,5 24,0 L24,70 L-24,70 Z" fill="#4DD0E1"/></g>
+</g>
+</svg>
+<p>AguaConter</p>
+</div>
+</div>
+
+<div class="app" id="app" hidden>
+<header>
+<img src="icons/icon-192.png" width="40" height="40" alt="" style="border-radius:11px">
+<h1>AguaConter</h1>
+<button class="icon-btn" id="openSet" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+</header>
+
+<div class="banner" id="banner" role="status"><span>Hora de tomar agua</span><button id="bAdd">+250 ml</button><button class="l" id="bLater">Más tarde</button></div>
+
+<section class="card hero">
+<p class="sub" id="hola">Hoy</p>
+<svg viewBox="-60 -60 120 120" role="img" aria-label="Progreso del día">
+<defs><clipPath id="dc"><path d="M0,-28 C12,-12 20,-2 20,9 A20,20 0 0 1 -20,9 C-20,-2 -12,-12 0,-28 Z"/></clipPath></defs>
+<circle r="46" fill="none" stroke="var(--track)" stroke-width="8"/>
+<circle class="ring" id="ring" r="46" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 289" stroke-opacity="0" transform="rotate(-90)"/>
+<path d="M0,-28 C12,-12 20,-2 20,9 A20,20 0 0 1 -20,9 C-20,-2 -12,-12 0,-28 Z" fill="var(--drop)"/>
+<g clip-path="url(#dc)"><path class="water" id="water" d="M-24,0 Q-12,-5 0,0 Q12,5 24,0 L24,70 L-24,70 Z" fill="var(--acc)" style="transform:translate(0px,31px)"/></g>
+</svg>
+<p class="tot" id="tot">0 ml</p>
+<p class="sub" id="metaTxt">de 2.000 ml</p>
+<span class="pill" id="status">Completando el anillo</span>
+<p class="day" id="dayTxt"></p>
+</section>
+
+<section class="card">
+<h2>Sumar agua</h2>
+<div class="quick">
+<button class="q main" data-ml="250">+ Vaso<small>250 ml</small></button>
+<button class="q" data-ml="500">+ Botella<small>500 ml</small></button>
+</div>
+<form class="custom" id="cForm" novalidate>
+<div class="unit" style="flex:1"><input id="cMl" type="number" inputmode="numeric" min="10" max="3000" step="10" placeholder="Otra cantidad" aria-label="Otra cantidad en mililitros"><span>ml</span></div>
+<button class="btn" type="submit">Sumar</button>
+</form>
+<p class="err" id="cErr" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>Lo que tomaste hoy</h2>
+<ul id="list"></ul>
+</section>
+
+<section class="card">
+<h2>Últimos 7 días</h2>
+<div class="week" id="week"></div>
+<p class="legend" id="weekLegend"></p>
+</section>
+
+<section class="card install" id="installCard" hidden>
+<p><b>Instalá AguaConter</b><span id="installTxt">Tenela en tu pantalla de inicio como cualquier app.</span></p>
+<button class="btn acc" id="installBtn">Instalar</button>
+</section>
+
+<p class="foot">Tus datos se guardan en tu cuenta y solo los ves vos.</p>
+</div>
+
+<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="undo">Deshacer</button></div>
+
+<div class="over" id="over">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+<h2 id="setTitle"><span>Ajustes</span><button class="icon-btn" id="closeSet" aria-label="Cerrar">&#x2715;</button></h2>
+<div class="f"><span class="lab">Tu meta</span>
+<p class="hint" id="setMeta" style="margin:0 0 10px"></p>
+<button class="btn ghost" id="editPerfil" style="width:100%">Editar mis datos y rutina</button></div>
+<div class="f"><label class="sw"><input type="checkbox" id="rOn"> Recordatorios para tomar agua</label>
+<div class="row"><label for="rCada" style="font-weight:700;white-space:nowrap">Cada</label>
+<select id="rCada"><option value="1">1 hora</option><option value="1.5">1 hora y media</option><option value="2">2 horas</option><option value="3">3 horas</option></select></div>
+<div class="row" style="margin-top:8px"><label for="rDesde" style="font-weight:700">De</label><select id="rDesde"></select><label for="rHasta" style="font-weight:700">a</label><select id="rHasta"></select></div>
+<p class="hint">Por ahora el aviso aparece mientras la app está abierta.</p>
+<p class="err" id="sErr"></p></div>
+<button class="btn acc wide" id="sSave">Guardar</button>
+<div class="f" style="margin:22px 0 0;border-top:1px solid var(--line);padding-top:16px"><span class="lab">Tu cuenta</span>
+<p class="hint" id="setEmail" style="margin:0 0 10px"></p>
+<button class="btn ghost" id="logout" style="width:100%">Cerrar sesión</button></div>
+</div>
+</div>
+
+<div class="screen auth" id="auth">
+<div class="ob-in">
+<div class="logo"><img src="icons/icon-192.png" width="44" height="44" alt="" style="border-radius:12px">AguaConter</div>
+
+<div id="aMain">
+<h2 id="aTit">Hola de nuevo</h2>
+<p class="lead" id="aLead">Entrá para ver tu progreso.</p>
+<div class="tabs" role="tablist"><button role="tab" id="tIn" aria-selected="true">Iniciar sesión</button><button role="tab" id="tUp" aria-selected="false">Crear cuenta</button></div>
+<form id="aForm" novalidate>
+<div class="f"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com"></div>
+<div class="f"><label for="aPass">Contraseña</label><div class="pw"><input id="aPass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"><button type="button" class="eye" data-for="aPass">Ver</button></div></div>
+<div class="f" id="aPass2Box" hidden><label for="aPass2">Repetí la contraseña</label><div class="pw"><input id="aPass2" type="password" autocomplete="new-password"><button type="button" class="eye" data-for="aPass2">Ver</button></div></div>
+<p class="err" id="aErr" aria-live="polite"></p><p class="msg" id="aMsg" aria-live="polite"></p>
+<button class="btn acc wide" id="aBtn" type="submit" style="margin-top:8px">Entrar</button>
+</form>
+<div style="text-align:center;margin-top:8px"><button class="link" id="aForgot">Olvidé mi contraseña</button></div>
+</div>
+
+<div id="aReset" hidden>
+<h2>Recuperar contraseña</h2>
+<p class="lead">Te mandamos un email con un enlace para crear una contraseña nueva.</p>
+<form id="rForm" novalidate>
+<div class="f"><label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com"></div>
+<p class="err" id="rErr"></p><p class="msg" id="rMsg"></p>
+<button class="btn acc wide" id="rBtn" type="submit">Enviar enlace</button>
+</form>
+<div style="text-align:center;margin-top:8px"><button class="link" id="rBack">Volver a iniciar sesión</button></div>
+</div>
+
+<div id="aNew" hidden>
+<h2>Nueva contraseña</h2>
+<p class="lead">Elegí una contraseña nueva para tu cuenta.</p>
+<form id="nForm" novalidate>
+<div class="f"><label for="nPass">Contraseña nueva</label><div class="pw"><input id="nPass" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres"><button type="button" class="eye" data-for="nPass">Ver</button></div></div>
+<p class="err" id="nErr"></p>
+<button class="btn acc wide" id="nBtn" type="submit">Guardar contraseña</button>
+</form>
+</div>
+</div>
+</div>
+
+<div class="screen" id="ob" role="dialog" aria-modal="true" aria-label="Calcular tu meta de agua">
+<div class="ob-in">
+<div class="ob-top"><button class="icon-btn" id="obBack" aria-label="Volver">&#x2190;</button><div class="bars" id="obBars"><i></i><i></i><i></i><i></i><i></i></div></div>
+<section class="step" data-s="0">
+<h2>Calculemos cuánta agua necesitás</h2>
+<p>Son cuatro preguntas cortas. Con tus respuestas armamos una meta para cada día de la semana.</p>
+<div class="f"><label for="oNombre">¿Cómo te llamás? (opcional)</label><input id="oNombre" type="text" autocomplete="given-name" maxlength="30" placeholder="Vicki"></div>
+</section>
+<section class="step" data-s="1" hidden>
+<h2>Sobre vos</h2>
+<p>Tu peso y tu edad son lo que más influye en la cantidad de agua.</p>
+<div class="f"><span class="lab">Sexo</span><div class="chips" data-k="sexo"><button type="button" data-v="mujer">Mujer</button><button type="button" data-v="hombre">Hombre</button><button type="button" data-v="otro">Prefiero no decir</button></div></div>
+<div class="two">
+<div class="f"><label for="oEdad">Edad</label><div class="unit"><input id="oEdad" type="number" inputmode="numeric" min="12" max="100" placeholder="30"><span>años</span></div></div>
+<div class="f"><label for="oPeso">Peso</label><div class="unit"><input id="oPeso" type="number" inputmode="decimal" min="25" max="250" placeholder="65"><span>kg</span></div></div>
+</div>
+</section>
+<section class="step" data-s="2" hidden>
+<h2>Tu día a día</h2>
+<p>Sin contar el entrenamiento, ¿cómo es un día normal tuyo?</p>
+<div class="f"><span class="lab">Actividad diaria</span><div class="chips col1" data-k="actividad">
+<button type="button" data-v="0">Paso la mayor parte sentado/a<small>Oficina, estudio, casa</small></button>
+<button type="button" data-v="250">Me muevo bastante<small>Camino, estoy de pie, voy y vengo</small></button>
+<button type="button" data-v="500">Hago trabajo físico<small>Cargo peso, construcción, reparto</small></button></div></div>
+<div class="f"><span class="lab">¿Pasás mucho tiempo con calor o al sol?</span><div class="chips" data-k="calor"><button type="button" data-v="500">Sí</button><button type="button" data-v="0">No</button></div></div>
+</section>
+<section class="step" data-s="3" hidden>
+<h2>Tu entrenamiento</h2>
+<p>Los días que entrenás tu meta sube. Los días de descanso vuelve a la base.</p>
+<div class="f"><span class="lab">¿Entrenás o hacés deporte?</span><div class="chips" data-k="entrena"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button></div></div>
+<div id="rutBox" hidden><span class="lab">¿Cuánto entrenás cada día?</span><div class="rut" id="rut"></div></div>
+</section>
+<section class="step" data-s="4" hidden>
+<h2 id="resTit">Tu meta de agua</h2>
+<div class="res"><p class="sub" style="margin:0">Meta base por día</p><p class="big" id="resBase">2.200 ml</p><p class="sub" style="margin:0">Según tu peso, edad, sexo y actividad diaria.</p></div>
+<div class="res" style="text-align:left;padding:10px 18px"><table><tbody id="resDays"></tbody></table></div>
+<p class="hint">Es una estimación general a partir de tus datos y no reemplaza la indicación de un profesional de la salud. Podés cambiar tus datos cuando quieras desde Ajustes.</p>
+</section>
+<p class="err" id="obErr" aria-live="polite"></p>
+<div class="ob-nav"><button class="btn acc wide" id="obNext">Siguiente</button></div>
+</div>
+</div>
+
+<script src="vendor/supabase.js"></script>
+<script>
+{
+const SB_URL='https://nxmulcgcotfzukuevmjb.supabase.co';
+const SB_KEY='sb_publishable_vf2YNw2BFEmZVnx50z_2AA_8I2-IbiT';
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const C=289,$=id=>document.getElementById(id);
+const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],ORDER=[1,2,3,4,5,6,0];
+const DEF_REC={on:false,cada:2,desde:8,hasta:22};
+let user=null,P=null,logs={},rec=Object.assign({},DEF_REC),recovering=false,started=false;
+
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>keyOf(new Date());
+const nf=n=>Math.round(n).toLocaleString('es-AR');
+const fmt=n=>nf(n)+' ml';
+const sum=a=>(a||[]).reduce((t,x)=>t+x.ml,0);
+const r50=n=>Math.round(n/50)*50;
+const dur=m=>m<60?m+' min':(m%60?Math.floor(m/60)+' h '+(m%60)+' min':(m/60)+' h');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+function baseOf(p){
+const f=p.edad<=30?40:p.edad<=55?35:30;
+const ref=p.sexo==='mujer'?2000:p.sexo==='hombre'?2500:2250;
+return r50((Number(p.peso)*f+ref)/2+Number(p.actividad)+Number(p.calor));
+}
+const extraOf=min=>Math.round(min/30)*350;
+const minsOn=(p,d)=>p&&(p.entrena===true||p.entrena==='si')?(Number(p.rutina[d.getDay()])||0):0;
+const metaFor=(d,p)=>{p=p||P;return p?baseOf(p)+extraOf(minsOn(p,d)):2000};
+
+function errEs(e){
+const c=(e&&(e.code||''))+'',m=(e&&e.message||'')+'';
+if(/invalid_credentials|Invalid login/i.test(c+m))return 'El email o la contraseña no son correctos.';
+if(/email_not_confirmed|not confirmed/i.test(c+m))return 'Todavía no confirmaste tu email. Revisá tu bandeja de entrada (y el spam).';
+if(/user_already_exists|already registered/i.test(c+m))return 'Ya existe una cuenta con ese email. Probá iniciar sesión.';
+if(/weak_password|at least 6|Password should/i.test(c+m))return 'La contraseña es muy débil. Usá al menos 6 caracteres.';
+if(/same_password|different from the old/i.test(c+m))return 'La contraseña nueva tiene que ser distinta de la anterior.';
+if(/rate_limit|rate limit|429|security purposes/i.test(c+m))return 'Hiciste muchos intentos seguidos. Esperá unos minutos y probá de nuevo.';
+if(/email_address_invalid|invalid.*email|Unable to validate email/i.test(c+m))return 'Ese email no es válido.';
+if(/signup_disabled/i.test(c+m))return 'Por ahora no se pueden crear cuentas nuevas.';
+if(/fetch|network|Failed/i.test(m))return 'No hay conexión. Revisá internet y probá de nuevo.';
+return 'Algo salió mal. Probá de nuevo.';
+}
+const busy=(b,on)=>b.setAttribute('aria-busy',on?'true':'false');
+let tt=null,lastAdd=null;
+function toast(t,undo){$('toastTxt').textContent=t;$('undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+
+function show(which){
+$('app').hidden=which!=='app';
+$('auth').classList.toggle('on',which==='auth');
+$('ob').classList.toggle('on',which==='ob');
+}
+
+function render(){
+if(!P)return;
+const now=new Date(),L=logs[today()]||[],tot=sum(L),meta=metaFor(now),half=meta/2;
+const r=Math.min(tot,half)/half,d=Math.max(0,Math.min(1,(tot-half)/half));
+$('ring').setAttribute('stroke-dasharray',(C*r).toFixed(1)+' '+C);
+$('ring').setAttribute('stroke-opacity',r>0?1:0);
+$('water').style.transform='translate(0px,'+(31-59*d).toFixed(1)+'px)';
+$('tot').textContent=fmt(tot);$('metaTxt').textContent='de '+fmt(meta);
+const st=$('status');
+if(tot>=meta){st.textContent='Meta cumplida'+(tot>meta?' · '+fmt(tot-meta)+' extra':'');st.classList.add('ok')}
+else{st.textContent=(tot<half?'Completando el anillo':'Llenando la gota')+' · faltan '+fmt(meta-tot);st.classList.remove('ok')}
+$('hola').textContent=(P.nombre?'Hola, '+P.nombre+' · ':'')+now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+const m=minsOn(P,now);
+$('dayTxt').textContent=m?'Hoy entrenás '+dur(m)+': tu meta sube '+fmt(extraOf(m))+'.':'Hoy es día de descanso: meta base.';
+$('list').innerHTML=L.length?L.slice().sort((a,b)=>b.t-a.t).map(x=>{const t=new Date(x.t);
+return '<li><span class="t">'+pad(t.getHours())+':'+pad(t.getMinutes())+'</span><span class="ml">'+fmt(x.ml)+'</span><button data-del="'+esc(x.id)+'" aria-label="Borrar '+fmt(x.ml)+'">&#x2715;</button></li>'}).join('')
+:'<li class="empty">Todavía no sumaste agua hoy. Empezá con un vaso.</li>';
+const days=[];
+for(let i=6;i>=0;i--){const dd=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);days.push({d:dd,v:sum(logs[keyOf(dd)]),m:metaFor(dd)})}
+const max=Math.max(...days.map(x=>x.m*1.12),...days.map(x=>x.v));
+const ini=['do','lu','ma','mi','ju','vi','sá'];
+$('week').innerHTML=days.map((x,i)=>{
+const v=x.v>=1000?(x.v/1000).toLocaleString('es-AR',{maximumFractionDigits:1})+' L':x.v?nf(x.v):'';
+return '<div class="col'+(i===6?' today':'')+'"><span class="v">'+v+'</span><div class="bw"><div class="bar'+(x.v>=x.m?' ok':'')+'" style="height:'+(x.v/max*100).toFixed(1)+'%"></div><div class="gm" style="bottom:'+(x.m/max*100).toFixed(1)+'%"></div></div><span class="d">'+(i===6?'hoy':ini[x.d.getDay()])+'</span></div>'}).join('');
+$('weekLegend').textContent='Llegaste a tu meta '+days.filter(x=>x.v>=x.m).length+' de 7 días. La línea punteada marca la meta de cada día.';
+}
+
+async function loadData(){
+const n=new Date(),from=new Date(n.getFullYear(),n.getMonth(),n.getDate()-6);
+const [pr,rg]=await Promise.all([
+sb.from('perfiles').select('*').eq('user_id',user.id).maybeSingle(),
+sb.from('registros').select('id,ml,tomado_en').eq('user_id',user.id).gte('tomado_en',from.toISOString()).order('tomado_en')
+]);
+if(pr.error||rg.error)throw (pr.error||rg.error);
+P=pr.data;logs={};
+(rg.data||[]).forEach(r=>{const t=new Date(r.tomado_en).getTime(),k=keyOf(new Date(t));(logs[k]=logs[k]||[]).push({id:r.id,ml:r.ml,t:t})});
+if(P)rec=Object.assign({},DEF_REC,P.recordatorios||{});
+}
+
+async function enter(){
+show('none');
+try{await loadData()}catch(e){toast(errEs(e));}
+if(!P){openOb(0)}else{show('app');render();check()}
+}
+
+async function add(ml){
+const k=today(),tmp='tmp'+Date.now(),e={id:tmp,ml:ml,t:Date.now()};
+(logs[k]=logs[k]||[]).push(e);setUltimo(Date.now());render();hideBanner();
+try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
+toast('Sumaste '+fmt(ml),true);lastAdd={k:k,id:tmp};
+const {data,error}=await sb.from('registros').insert({ml:ml,tomado_en:new Date(e.t).toISOString()}).select('id').single();
+if(error){logs[k]=logs[k].filter(x=>x!==e);render();toast('No se pudo guardar. '+errEs(error));return}
+e.id=data.id;if(lastAdd&&lastAdd.id===tmp)lastAdd.id=data.id;
+if(e.del){del(k,data.id)}
+}
+async function del(k,id){
+const e=(logs[k]||[]).find(x=>String(x.id)===String(id));if(!e)return;
+if(String(id).startsWith('tmp')){e.del=true;logs[k]=logs[k].filter(x=>x!==e);render();return}
+logs[k]=logs[k].filter(x=>x!==e);render();
+const {error}=await sb.from('registros').delete().eq('id',id);
+if(error){logs[k].push(e);render();toast('No se pudo borrar. '+errEs(error))}
+}
+document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',()=>add(Number(b.dataset.ml))));
+$('cForm').addEventListener('submit',e=>{e.preventDefault();const v=Number($('cMl').value);
+if(!v||v<10||v>3000){$('cErr').textContent='Ingresá una cantidad entre 10 y 3.000 ml.';return}
+$('cErr').textContent='';$('cMl').value='';$('cMl').blur();add(Math.round(v))});
+$('cMl').addEventListener('input',()=>$('cErr').textContent='');
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)del(today(),b.dataset.del)});
+$('undo').addEventListener('click',()=>{if(lastAdd){del(lastAdd.k,lastAdd.id);lastAdd=null}$('toast').classList.remove('on')});
+
+let mode='in';
+function setMode(m){
+mode=m;$('tIn').setAttribute('aria-selected',String(m==='in'));$('tUp').setAttribute('aria-selected',String(m==='up'));
+$('aTit').textContent=m==='in'?'Hola de nuevo':'Creá tu cuenta';
+$('aLead').textContent=m==='in'?'Entrá para ver tu progreso.':'Es gratis. Tus datos quedan guardados y los ves desde cualquier dispositivo.';
+$('aBtn').textContent=m==='in'?'Entrar':'Crear cuenta';
+$('aPass2Box').hidden=m==='in';$('aForgot').hidden=m!=='in';
+$('aPass').setAttribute('autocomplete',m==='in'?'current-password':'new-password');
+$('aErr').textContent='';$('aMsg').textContent='';
+}
+function authView(v){$('aMain').hidden=v!=='main';$('aReset').hidden=v!=='reset';$('aNew').hidden=v!=='new'}
+$('tIn').addEventListener('click',()=>setMode('in'));
+$('tUp').addEventListener('click',()=>setMode('up'));
+document.querySelectorAll('.eye').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.for),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Ocultar':'Ver'}));
+['aEmail','aPass','aPass2'].forEach(id=>$(id).addEventListener('input',()=>{$('aErr').textContent=''}));
+const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const here=()=>location.origin+location.pathname;
+$('aForm').addEventListener('submit',async e=>{
+e.preventDefault();
+const em=$('aEmail').value.trim(),pw=$('aPass').value;
+$('aErr').textContent='';$('aMsg').textContent='';
+if(!validEmail(em)){$('aErr').textContent='Ingresá un email válido.';return}
+if(pw.length<6){$('aErr').textContent='La contraseña tiene que tener al menos 6 caracteres.';return}
+if(mode==='up'&&pw!==$('aPass2').value){$('aErr').textContent='Las contraseñas no coinciden.';return}
+busy($('aBtn'),true);
+try{
+if(mode==='in'){const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
+else{
+const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here()}});
+if(error)throw error;
+if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)throw {code:'user_already_exists'};
+if(!data.session){$('aMsg').textContent='¡Listo! Te mandamos un email para confirmar tu cuenta. Abrilo y después iniciá sesión.';setMode('in');$('aMsg').textContent='¡Listo! Te mandamos un email para confirmar tu cuenta. Abrilo y después iniciá sesión.'}
+}
+}catch(x){$('aErr').textContent=errEs(x)}
+busy($('aBtn'),false);
+});
+$('aForgot').addEventListener('click',()=>{$('rEmail').value=$('aEmail').value;$('rErr').textContent='';$('rMsg').textContent='';authView('reset')});
+$('rBack').addEventListener('click',()=>authView('main'));
+$('rForm').addEventListener('submit',async e=>{
+e.preventDefault();const em=$('rEmail').value.trim();$('rErr').textContent='';$('rMsg').textContent='';
+if(!validEmail(em)){$('rErr').textContent='Ingresá un email válido.';return}
+busy($('rBtn'),true);
+const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:here()});
+busy($('rBtn'),false);
+if(error)$('rErr').textContent=errEs(error);
+else $('rMsg').textContent='Si hay una cuenta con ese email, te llega un enlace en unos minutos. Revisá también el spam.';
+});
+$('nForm').addEventListener('submit',async e=>{
+e.preventDefault();const pw=$('nPass').value;$('nErr').textContent='';
+if(pw.length<6){$('nErr').textContent='La contraseña tiene que tener al menos 6 caracteres.';return}
+busy($('nBtn'),true);
+const {error}=await sb.auth.updateUser({password:pw});
+busy($('nBtn'),false);
+if(error){$('nErr').textContent=errEs(error);return}
+recovering=false;history.replaceState(null,'',here());toast('Contraseña actualizada');enter();
+});
+
+let D=null,step=0;
+const opts=[0,30,45,60,90,120];
+$('rut').innerHTML=ORDER.map(d=>'<div class="r"><b>'+DAYS[d]+'</b><select data-d="'+d+'" aria-label="Entrenamiento del '+DAYS[d]+'">'+opts.map(o=>'<option value="'+o+'">'+(o?dur(o):'No entreno')+'</option>').join('')+'</select></div>').join('');
+function openOb(s){
+D=P?{nombre:P.nombre||'',sexo:P.sexo,edad:P.edad,peso:Number(P.peso),actividad:String(P.actividad),calor:String(P.calor),entrena:P.entrena?'si':'no',rutina:P.rutina.map(Number)}
+:{nombre:'',sexo:'',edad:'',peso:'',actividad:'',calor:'',entrena:'',rutina:[0,0,0,0,0,0,0]};
+$('oNombre').value=D.nombre;$('oEdad').value=D.edad||'';$('oPeso').value=D.peso||'';
+document.querySelectorAll('#rut select').forEach(s=>s.value=String(D.rutina[s.dataset.d]||0));
+syncChips();$('over').classList.remove('on');show('ob');go(s||0);
+}
+function syncChips(){
+document.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k;c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(String(D[k])===b.dataset.v)))});
+$('rutBox').hidden=D.entrena!=='si';
+}
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D[c.dataset.k]=b.dataset.v;$('obErr').textContent='';syncChips()}));
+document.querySelectorAll('#rut select').forEach(s=>s.addEventListener('change',()=>{D.rutina[s.dataset.d]=Number(s.value);$('obErr').textContent=''}));
+['oNombre','oEdad','oPeso'].forEach(id=>$(id).addEventListener('input',()=>$('obErr').textContent=''));
+function go(s){
+step=s;document.querySelectorAll('.step').forEach(x=>x.hidden=Number(x.dataset.s)!==s);
+document.querySelectorAll('#obBars i').forEach((b,i)=>b.classList.toggle('on',i<=s));
+$('obBack').style.visibility=s>0||P?'visible':'hidden';
+$('obNext').textContent=s===4?'Empezar':'Siguiente';$('obErr').textContent='';
+if(s===4)showRes();
+$('ob').scrollTop=0;
+}
+function valid(){
+D.nombre=$('oNombre').value.trim().slice(0,30);
+if(step===1){
+D.edad=Number($('oEdad').value);D.peso=Number($('oPeso').value);
+if(!D.sexo)return 'Elegí una opción de sexo.';
+if(!D.edad||D.edad<12||D.edad>100)return 'Ingresá una edad entre 12 y 100 años.';
+if(!D.peso||D.peso<25||D.peso>250)return 'Ingresá un peso entre 25 y 250 kg.';
+}
+if(step===2){if(D.actividad==='')return 'Elegí cómo es tu actividad diaria.';if(D.calor==='')return 'Contanos si pasás mucho tiempo con calor.'}
+if(step===3){if(!D.entrena)return 'Contanos si entrenás.';if(D.entrena==='si'&&!D.rutina.some(x=>x>0))return 'Elegí al menos un día de entrenamiento, o marcá que no entrenás.'}
+return '';
+}
+function showRes(){
+const b=baseOf(D);
+$('resTit').textContent=D.nombre?D.nombre+', esta es tu meta':'Tu meta de agua';
+$('resBase').textContent=fmt(b);
+$('resDays').innerHTML=ORDER.map(d=>{const m=D.entrena==='si'?(D.rutina[d]||0):0;
+return '<tr><td>'+DAYS[d]+'<small>'+(m?'Entrenás '+dur(m)+' · +'+fmt(extraOf(m)):'Descanso')+'</small></td><td>'+fmt(b+extraOf(m))+'</td></tr>'}).join('');
+}
+$('obNext').addEventListener('click',async()=>{
+const er=valid();if(er){$('obErr').textContent=er;return}
+if(step<4){go(step+1);return}
+const row={user_id:user.id,nombre:D.nombre||null,sexo:D.sexo,edad:Math.round(D.edad),peso:Math.round(D.peso*10)/10,actividad:Number(D.actividad),calor:Number(D.calor),entrena:D.entrena==='si',rutina:D.rutina.map(Number),recordatorios:rec,actualizado:new Date().toISOString()};
+busy($('obNext'),true);
+const {data,error}=await sb.from('perfiles').upsert(row).select().single();
+busy($('obNext'),false);
+if(error){$('obErr').textContent='No se pudo guardar. '+errEs(error);return}
+P=data;show('app');render();check();
+});
+$('obBack').addEventListener('click',()=>{if(step>0)go(step-1);else if(P){show('app')}});
+
+const hrs=Array.from({length:24},(_,h)=>'<option value="'+h+'">'+pad(h)+':00</option>').join('');
+$('rDesde').innerHTML=hrs;$('rHasta').innerHTML=hrs;
+function openSet(){
+$('setMeta').textContent=P?'Base '+fmt(baseOf(P))+' por día. Hoy: '+fmt(metaFor(new Date()))+'.':'';
+$('setEmail').textContent=user?user.email:'';
+$('rOn').checked=rec.on;$('rCada').value=String(rec.cada);$('rDesde').value=String(rec.desde);$('rHasta').value=String(rec.hasta);
+$('sErr').textContent='';$('over').classList.add('on');
+}
+const closeSet=()=>$('over').classList.remove('on');
+$('openSet').addEventListener('click',openSet);
+$('closeSet').addEventListener('click',closeSet);
+$('editPerfil').addEventListener('click',()=>openOb(1));
+$('over').addEventListener('click',e=>{if(e.target===$('over'))closeSet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('over').classList.contains('on'))closeSet()});
+$('rOn').addEventListener('change',()=>{if($('rOn').checked){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}catch(e){}}});
+$('sSave').addEventListener('click',async()=>{
+const de=Number($('rDesde').value),ha=Number($('rHasta').value);
+if($('rOn').checked&&de>=ha){$('sErr').textContent='El horario de inicio tiene que ser anterior al de fin.';return}
+rec={on:$('rOn').checked,cada:Number($('rCada').value),desde:de,hasta:ha};
+if(rec.on&&!ultimo())setUltimo(Date.now());
+busy($('sSave'),true);
+const {error}=await sb.from('perfiles').update({recordatorios:rec,actualizado:new Date().toISOString()}).eq('user_id',user.id);
+busy($('sSave'),false);
+if(error){$('sErr').textContent='No se pudo guardar. '+errEs(error);return}
+P.recordatorios=rec;closeSet();check();toast('Ajustes guardados');
+});
+$('logout').addEventListener('click',async()=>{busy($('logout'),true);await sb.auth.signOut();busy($('logout'),false);closeSet()});
+
+const ultimo=()=>Number(lsGet('ac-ultimo-'+(user&&user.id))||0);
+const setUltimo=v=>lsSet('ac-ultimo-'+(user&&user.id),String(v));
+function hideBanner(){$('banner').classList.remove('on');document.title='AguaConter'}
+function check(){
+if(!P)return;
+const n=new Date(),h=n.getHours()+n.getMinutes()/60;
+if(!rec.on||h<rec.desde||h>=rec.hasta||sum(logs[today()])>=metaFor(n))return hideBanner();
+const desde=new Date(n.getFullYear(),n.getMonth(),n.getDate(),rec.desde).getTime();
+if(Date.now()-Math.max(ultimo(),desde)>=rec.cada*3600000&&!$('banner').classList.contains('on')){
+$('banner').classList.add('on');document.title='(1) Hora de tomar agua';
+try{if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('AguaConter',{body:'Hora de tomar agua',icon:'icons/icon-192.png',tag:'agua'}))}catch(e){}
+}
+}
+$('bAdd').addEventListener('click',()=>add(250));
+$('bLater').addEventListener('click',()=>{setUltimo(Date.now());hideBanner()});
+
+let lastDay=today();
+setInterval(()=>{if(today()!==lastDay){lastDay=today();if(user)loadData().then(render).catch(()=>{})}check()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&P)loadData().then(()=>{render();check()}).catch(()=>{})});
+
+let deferred=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone())$('installCard').hidden=false});
+if(isIOS&&!standalone()){$('installCard').hidden=false;$('installTxt').textContent='En Safari tocá Compartir y después "Agregar a inicio".';$('installBtn').hidden=true}
+$('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installCard').hidden=true});
+window.addEventListener('appinstalled',()=>$('installCard').hidden=true);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+let splashDone=false,authReady=false;
+function route(){
+if(!splashDone||!authReady)return;
+if(recovering){show('auth');authView('new');return}
+if(user){if(!started){started=true;enter()}}
+else{started=false;P=null;logs={};show('auth');authView('main');setMode('in')}
+}
+sb.auth.onAuthStateChange((ev,session)=>{
+setTimeout(()=>{
+if(ev==='PASSWORD_RECOVERY')recovering=true;
+const nu=session?session.user:null;
+if(ev==='SIGNED_OUT'||!nu){user=null;started=false}
+else if(!user||user.id!==nu.id){user=nu;started=false}
+else user=nu;
+if(ev==='INITIAL_SESSION'||ev==='SIGNED_IN'||ev==='SIGNED_OUT'||ev==='PASSWORD_RECOVERY'){authReady=true;route()}
+},0);
+});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>{$('splash').remove();splashDone=true;route()},460)},reduce?500:2500);
+}
+</script>
+</body>
+</html>
