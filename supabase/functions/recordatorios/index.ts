@@ -14,14 +14,35 @@ const r50 = (n: number) => Math.round(n / 50) * 50;
 const EMB: Record<string, number> = { no: 0, embarazo: 300, lactancia: 700 };
 
 // Misma fórmula que la app (index.html)
-function metaDelDia(p: any, dow: number): number {
+function ajusteClima(tmax: number | null | undefined, aireLibre: boolean): number {
+  if (tmax == null || Number.isNaN(tmax)) return 0;
+  const a = tmax < 15 ? -200 : tmax < 25 ? 0 : tmax < 30 ? 300 : tmax < 35 ? 600 : 900;
+  return a > 0 && aireLibre ? r50(a * 1.5) : a;
+}
+function metaDelDia(p: any, dow: number, tmax: number | null): number {
   if (p.limite_medico && p.meta_medica) return p.meta_medica;
   const f = p.edad <= 30 ? 40 : p.edad <= 55 ? 35 : 30;
   const ref = p.sexo === "mujer" ? 2000 : p.sexo === "hombre" ? 2500 : 2250;
-  const base = r50((Number(p.peso) * f + ref) / 2 + p.actividad + p.clima + (EMB[p.embarazo] || 0)) + (p.ajuste || 0);
+  const base = r50((Number(p.peso) * f + ref) / 2 + p.actividad + (EMB[p.embarazo] || 0)) + (p.ajuste || 0);
+  const clima = p.clima_modo === "auto" ? ajusteClima(tmax, p.aire_libre) : Number(p.clima) || 0;
   const min = p.entrena ? Number(p.rutina?.[dow]) || 0 : 0;
   const extra = Math.round(min / 30) * (Number(p.intensidad?.[dow]) || 350);
-  return Math.max(500, base + extra);
+  return Math.max(500, base + clima + extra);
+}
+
+const cacheClima = new Map<string, number | null>();
+async function tempMax(lat: number, lon: number): Promise<number | null> {
+  const k = lat + "," + lon;
+  if (cacheClima.has(k)) return cacheClima.get(k)!;
+  let t: number | null = null;
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=apparent_temperature_max&timezone=auto&forecast_days=1`);
+    const j = await r.json();
+    const v = j?.daily?.apparent_temperature_max?.[0];
+    t = typeof v === "number" ? v : null;
+  } catch (_) { t = null; }
+  cacheClima.set(k, t);
+  return t;
 }
 
 // Hora local, día de la semana y medianoche local (en UTC) para una zona horaria
@@ -97,7 +118,8 @@ Deno.serve(async (req) => {
       const { data: regs } = await sb.from("registros").select("hidrata,tomado_en")
         .eq("user_id", p.user_id).gte("tomado_en", new Date(L.midnight).toISOString());
       const total = (regs || []).reduce((t, r) => t + r.hidrata, 0);
-      const meta = metaDelDia(p, L.dow);
+      const tmax = p.clima_modo === "auto" && p.lat != null && p.lon != null ? await tempMax(Number(p.lat), Number(p.lon)) : null;
+      const meta = metaDelDia(p, L.dow, tmax);
       if (total >= meta) continue;
       const ultimoTrago = Math.max(0, ...(regs || []).map((r) => new Date(r.tomado_en).getTime()));
       const ultimoAviso = p.ultimo_aviso ? new Date(p.ultimo_aviso).getTime() : 0;
@@ -105,7 +127,7 @@ Deno.serve(async (req) => {
       const base = Math.max(ultimoTrago, ultimoAviso, inicio);
       if (now.getTime() - base < (rec.cada ?? 2) * 3600000 - 60000) continue;
       const r = await enviar(p.user_id, {
-        title: "Hora de tomar agua",
+        title: tmax != null && tmax >= 30 ? "Hace calor: tomá agua" : "Hora de tomar agua",
         body: `Llevás ${fmt(total)} de ${fmt(meta)} ml. Te faltan ${fmt(meta - total)} ml.`,
         tag: "agua",
       });

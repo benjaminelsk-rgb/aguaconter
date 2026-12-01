@@ -84,7 +84,7 @@ li button{width:44px;height:44px;border:0;background:transparent;color:var(--sof
 .install{display:flex;align-items:center;gap:12px}
 .install p{margin:0;flex:1;font-size:14px;color:var(--soft)}.install b{color:var(--ink);display:block;font-size:16px}
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:var(--ink);color:var(--card);border-radius:16px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;transition:transform .3s;width:max-content;max-width:calc(100% - 32px);z-index:25;font-weight:700;min-height:52px}
-.toast.on{transform:translate(-50%,0)}
+.toast{visibility:hidden;transition:transform .3s,visibility .3s}.toast.on{transform:translate(-50%,0);visibility:visible}
 .toast button{background:transparent;color:var(--card);border:2px solid var(--card);border-radius:10px;height:44px;padding:0 12px;font:inherit;font-weight:800;cursor:pointer}
 .over{position:fixed;inset:0;background:rgba(5,20,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .over.on{display:flex}
@@ -147,6 +147,16 @@ li .dot{margin-left:2px}
 .rut .r b{grid-column:1/-1;width:auto!important}
 .rut .r .sel{display:contents}
 .note{background:var(--card);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--soft);margin:0 0 16px}
+.geo{display:flex;flex-direction:column;gap:8px}
+.res-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.res-list button{text-align:left;min-height:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;padding:8px 12px;cursor:pointer}
+.res-list button small{display:block;font-weight:600;color:var(--soft);font-size:13px}
+.place{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:10px 14px;font-weight:800;margin-top:10px}
+.place span{flex:1}
+.clima{font-size:14px;color:var(--soft);margin:6px 0 0}
+.clima b{color:var(--ink)}
+.scale{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.scale td{padding:4px 0;border-top:1px solid var(--line)}.scale td:last-child{text-align:right;font-weight:800;white-space:nowrap}
 .credit{text-align:center;color:var(--soft);font-size:13px;margin:4px 0 0}
 .credit b{color:var(--ink)}
 .splash small{display:block;color:#A9C3DB;font-weight:600;font-size:14px;margin-top:4px;animation:up .6s ease 1.8s both}
@@ -207,6 +217,7 @@ li .dot{margin-left:2px}
 <span class="pill" id="status">Completando el anillo</span>
 <p class="pace" id="pace"></p>
 <p class="day" id="dayTxt"></p>
+<p class="clima" id="climaTxt" hidden></p>
 </section>
 
 <section class="card">
@@ -266,7 +277,7 @@ li .dot{margin-left:2px}
 <p class="hint" id="setEmail" style="margin:0 0 10px"></p>
 <button class="btn ghost" id="logout" style="width:100%">Cerrar sesión</button></div>
 <div class="f" style="margin:22px 0 0;border-top:1px solid var(--line);padding-top:16px"><span class="lab">Acerca de</span>
-<p class="hint" style="margin:0">AguaConter, versión 1.1. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p></div>
+<p class="hint" style="margin:0">AguaConter, versión 1.2. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p></div>
 </div>
 </div>
 
@@ -349,7 +360,21 @@ li .dot{margin-left:2px}
 <button type="button" data-v="0">Paso la mayor parte sentado/a<small>Oficina, estudio, casa</small></button>
 <button type="button" data-v="250">Me muevo bastante<small>Camino, estoy de pie, voy y vengo</small></button>
 <button type="button" data-v="500">Hago trabajo físico<small>Cargo peso, construcción, reparto</small></button></div></div>
-<div class="f"><span class="lab">¿Cómo es el clima donde pasás el día?</span><div class="chips col1" data-k="clima">
+<div class="f"><span class="lab">El clima</span><div class="chips col1" data-k="climaModo">
+<button type="button" data-v="auto">Detectarlo automáticamente<small>Recomendado: tu meta sube o baja según el calor de cada día</small></button>
+<button type="button" data-v="manual">Prefiero elegirlo yo<small>Una opción fija, sin usar tu ubicación</small></button></div></div>
+<div class="f" id="autoBox" hidden>
+<div class="geo">
+<button type="button" class="btn ghost" id="geoBtn" style="width:100%">Usar mi ubicación</button>
+<form class="custom" id="citySearch" novalidate style="margin:0"><input id="cityQ" type="text" autocomplete="address-level2" placeholder="O buscá tu ciudad" aria-label="Buscá tu ciudad"><button class="btn" type="submit">Buscar</button></form>
+</div>
+<div class="res-list" id="cityRes"></div>
+<div class="place" id="placeBox" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="placeTxt"></span></div>
+<p class="hint">Solo guardamos tu ciudad de forma aproximada para consultar el pronóstico del día.</p>
+<div style="margin-top:14px"><span class="lab">¿Pasás muchas horas al aire libre o al sol?</span><div class="chips" data-k="aireLibre"><button type="button" data-v="no">No</button><button type="button" data-v="si">Sí</button></div>
+<p class="hint">Si es así, lo que sube tu meta por el calor se multiplica por 1,5.</p></div>
+</div>
+<div class="f" id="manBox" hidden><span class="lab">¿Cómo es el clima donde pasás el día?</span><div class="chips col1" data-k="clima">
 <button type="button" data-v="0">Templado o fresco<small>Con aire acondicionado o sin mucho calor</small></button>
 <button type="button" data-v="300">Caluroso<small>Verano, transpirás algo durante el día</small></button>
 <button type="button" data-v="600">Muy caluroso o al sol<small>Calor fuerte, humedad o trabajo al aire libre</small></button></div></div>
@@ -373,6 +398,9 @@ li .dot{margin-left:2px}
 <div class="res"><p class="sub" style="margin:0" id="resLab">Meta base por día</p><p class="big" id="resBase">2.200 ml</p><p class="sub" style="margin:0" id="resDesc">Según tus respuestas.</p>
 <div id="ajBox"><div class="stepper"><button type="button" id="ajMenos" aria-label="Bajar la meta 250 ml">&minus;</button><span id="ajTxt">Sin ajuste</span><button type="button" id="ajMas" aria-label="Subir la meta 250 ml">+</button></div>
 <p class="hint" style="margin-top:8px">Si sentís que es mucho o poco, ajustala de a 250 ml.</p></div></div>
+<div class="res" id="climaRes" style="text-align:left;padding:14px 18px" hidden><p class="sub" style="margin:0 0 4px;font-weight:700;color:var(--ink)">Ajuste por clima de cada día</p><p class="hint" id="climaHoy" style="margin:0 0 6px"></p>
+<table class="scale"><tbody><tr><td>Frío (menos de 15 °C)</td><td>−200 ml</td></tr><tr><td>Templado (15 a 24 °C)</td><td>0 ml</td></tr><tr><td>Cálido (25 a 29 °C)</td><td>+300 ml</td></tr><tr><td>Caluroso (30 a 34 °C)</td><td>+600 ml</td></tr><tr><td>Muy caluroso (35 °C o más)</td><td>+900 ml</td></tr></tbody></table>
+<p class="hint">Se usa la sensación térmica máxima del día.</p></div>
 <div class="res" id="resDaysBox" style="text-align:left;padding:10px 18px"><table><tbody id="resDays"></tbody></table></div>
 <p class="hint">Es una estimación general a partir de tus datos y no reemplaza la indicación de un profesional de la salud. Podés cambiar tus datos cuando quieras desde Ajustes.</p>
 </section>
@@ -388,7 +416,7 @@ li .dot{margin-left:2px}
 const SB_URL='https://nxmulcgcotfzukuevmjb.supabase.co';
 const SB_KEY='sb_publishable_vf2YNw2BFEmZVnx50z_2AA_8I2-IbiT';
 const VAPID='BDns0KZFkaQak2_0ZUoHqrHEaWQpN3VBteSr-_tFt7YiUP0lEhRpKgXJCoKX6-N0CtzdBYTYclSkFs4HAu9XEwI';
-const FORM_V=2;
+const FORM_V=3;
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const C=289,$=id=>document.getElementById(id);
 const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],ORDER=[1,2,3,4,5,6,0];
@@ -421,16 +449,33 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return null}})();
 
 const EMB={no:0,embarazo:300,lactancia:700};
+const med=p=>!!(p&&p.limite_medico&&p.meta_medica);
 function baseOf(p){
-if(p.limite_medico&&p.meta_medica)return Number(p.meta_medica);
+if(med(p))return Number(p.meta_medica);
 const f=p.edad<=30?40:p.edad<=55?35:30;
 const ref=p.sexo==='mujer'?2000:p.sexo==='hombre'?2500:2250;
-return r50((Number(p.peso)*f+ref)/2+Number(p.actividad)+Number(p.clima)+(EMB[p.embarazo]||0))+Number(p.ajuste||0);
+return r50((Number(p.peso)*f+ref)/2+Number(p.actividad)+(EMB[p.embarazo]||0))+Number(p.ajuste||0);
+}
+let W={},Wkey='';
+function ajClima(t,aire){if(t==null||isNaN(t))return 0;const a=t<15?-200:t<25?0:t<30?300:t<35?600:900;return a>0&&aire?r50(a*1.5):a}
+const climaOf=(p,k)=>med(p)?0:p.clima_modo==='auto'?ajClima(W[k],p.aire_libre):Number(p.clima)||0;
+async function loadClima(p,force){
+p=p||P;if(!p||p.clima_modo!=='auto'||p.lat==null)return false;
+const key=p.lat+','+p.lon+','+today();
+if(!force&&Wkey===key)return false;
+const c=lsGet('ac-clima');
+if(!force&&c){try{const j=JSON.parse(c);if(j.key===key){W=j.w;Wkey=key;return true}}catch(e){}}
+try{
+const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lon+'&daily=apparent_temperature_max&timezone=auto&past_days=6&forecast_days=1');
+const j=await r.json(),w={};
+(j.daily&&j.daily.time||[]).forEach((d,i)=>{const v=j.daily.apparent_temperature_max[i];if(typeof v==='number')w[d]=v});
+W=w;Wkey=key;lsSet('ac-clima',JSON.stringify({key:key,w:w}));return true;
+}catch(e){return false}
 }
 const isOn=p=>p&&(p.entrena===true||p.entrena==='si');
-const minsOn=(p,dow)=>isOn(p)&&!(p.limite_medico&&p.meta_medica)?(Number(p.rutina[dow])||0):0;
+const minsOn=(p,dow)=>isOn(p)&&!med(p)?(Number(p.rutina[dow])||0):0;
 const extraOn=(p,dow)=>Math.round(minsOn(p,dow)/30)*(Number(p.intensidad&&p.intensidad[dow])||350);
-const metaFor=(d,p)=>{p=p||P;return p?Math.max(500,baseOf(p)+extraOn(p,d.getDay())):2000};
+const metaFor=(d,p)=>{p=p||P;return p?(med(p)?baseOf(p):Math.max(500,baseOf(p)+climaOf(p,keyOf(d))+extraOn(p,d.getDay()))):2000};
 
 function errEs(e){
 const c=(e&&(e.code||''))+'',m=(e&&e.message||'')+'';
@@ -479,7 +524,9 @@ const f=Math.max(0,Math.min(1,(h-a)/(b-a))),esp=r50(meta*f);
 if(f>0&&f<1){if(tot>=esp-100){pc.textContent='Vas al día con tu meta';pc.classList.add('ok')}else{pc.textContent='A esta hora convendría llevar unos '+fmt(esp);pc.classList.add('low')}}
 }
 const dow=now.getDay(),m=minsOn(P,dow);
-$('dayTxt').textContent=P.limite_medico&&P.meta_medica?'Meta indicada por tu médico.':m?'Hoy entrenás '+dur(m)+': tu meta sube '+fmt(extraOn(P,dow))+'.':'Hoy es día de descanso: meta base.';
+const ct=$('climaTxt'),tk=today();
+if(!med(P)&&P.clima_modo==='auto'&&W[tk]!=null){const a=climaOf(P,tk);ct.hidden=false;ct.innerHTML='Hoy en <b>'+esc(P.ciudad||'tu zona')+'</b>: '+Math.round(W[tk])+' °C de sensación térmica'+(a>0?' · tu meta sube '+fmt(a)+' por el calor':a<0?' · tu meta baja '+fmt(-a)+' por el frío':' · sin ajuste por clima')+'.'}else ct.hidden=true;
+$('dayTxt').textContent=P.limite_medico&&P.meta_medica?'Meta indicada por tu médico.':m?'Hoy entrenás '+dur(m)+': tu meta sube '+fmt(extraOn(P,dow))+'.':'Hoy es día de descanso.';
 $('list').innerHTML=L.length?L.slice().sort((a,b)=>b.t-a.t).map(x=>{const t=new Date(x.t),b=BK[x.b]||BK.agua;
 const det=x.b==='agua'?'':'<small>'+b.n+(x.h!==x.ml?' · suma '+fmt(x.h):'')+'</small>';
 return '<li><span class="t">'+pad(t.getHours())+':'+pad(t.getMinutes())+'</span><span class="dot" style="background:'+b.c+'"></span><span class="ml">'+fmt(x.ml)+det+'</span><button data-del="'+esc(x.id)+'" aria-label="Borrar '+fmt(x.ml)+' de '+b.n+'">&#x2715;</button></li>'}).join('')
@@ -511,7 +558,7 @@ show('none');
 try{await loadData()}catch(e){toast(errEs(e))}
 if(!P)openOb(0);
 else if((P.form_v||1)<FORM_V)openOb(0,true);
-else{show('app');renderBev();render();check();syncPush()}
+else{show('app');renderBev();render();check();syncPush();loadClima().then(ok=>{if(ok){render();check()}})}
 }
 
 async function add(ml){
@@ -603,9 +650,11 @@ $('oDesp').innerHTML=hrs;$('oDuer').innerHTML=hrs;$('rDesde').innerHTML=hrs;$('r
 $('rut').innerHTML=ORDER.map(d=>'<div class="r"><b>'+DAYS[d]+'</b><div class="sel"><select data-d="'+d+'" aria-label="Tiempo de entrenamiento del '+DAYS[d]+'">'+opts.map(o=>'<option value="'+o+'">'+(o?dur(o):'No entreno')+'</option>').join('')+'</select><select data-i="'+d+'" aria-label="Intensidad del '+DAYS[d]+'">'+INT.map(x=>'<option value="'+x.v+'">'+x.n+'</option>').join('')+'</select></div></div>').join('');
 function syncRut(){document.querySelectorAll('#rut select[data-i]').forEach(s=>{const m=D.rutina[s.dataset.i]||0;s.hidden=!m;s.value=String(D.intensidad[s.dataset.i]||350)})}
 function openOb(s,upd){
-D=P?{nombre:P.nombre||'',sexo:P.sexo,edad:P.edad,peso:Number(P.peso),limite:P.limite_medico?'si':'no',medica:P.meta_medica||'',embarazo:P.embarazo||'no',actividad:String(P.actividad),clima:String(P.clima),despierta:P.despierta??8,duerme:P.duerme??23,entrena:P.entrena?'si':'no',rutina:P.rutina.map(Number),intensidad:(P.intensidad||[350,350,350,350,350,350,350]).map(Number),ajuste:Number(P.ajuste||0)}
-:{nombre:'',sexo:'',edad:'',peso:'',limite:'',medica:'',embarazo:'no',actividad:'',clima:'',despierta:8,duerme:23,entrena:'',rutina:[0,0,0,0,0,0,0],intensidad:[350,350,350,350,350,350,350],ajuste:0};
-if(upd&&(P.form_v||1)<FORM_V){D.limite='';D.clima='';}
+D=P?{nombre:P.nombre||'',sexo:P.sexo,edad:P.edad,peso:Number(P.peso),limite:P.limite_medico?'si':'no',medica:P.meta_medica||'',embarazo:P.embarazo||'no',actividad:String(P.actividad),clima:String(P.clima),despierta:P.despierta??8,duerme:P.duerme??23,entrena:P.entrena?'si':'no',rutina:P.rutina.map(Number),intensidad:(P.intensidad||[350,350,350,350,350,350,350]).map(Number),ajuste:Number(P.ajuste||0),climaModo:P.clima_modo||'manual',lat:P.lat,lon:P.lon,ciudad:P.ciudad||'',aireLibre:P.aire_libre?'si':'no'}
+:{nombre:'',sexo:'',edad:'',peso:'',limite:'',medica:'',embarazo:'no',actividad:'',clima:'',despierta:8,duerme:23,entrena:'',rutina:[0,0,0,0,0,0,0],intensidad:[350,350,350,350,350,350,350],ajuste:0,climaModo:'',lat:null,lon:null,ciudad:'',aireLibre:'no'};
+if(upd&&(P.form_v||1)<2){D.limite='';D.clima=''}
+if(upd&&(P.form_v||1)<3){D.climaModo=''}
+$('cityRes').innerHTML='';$('cityQ').value='';
 $('obUpd').hidden=!upd;
 $('oNombre').value=D.nombre;$('oEdad').value=D.edad||'';$('oPeso').value=D.peso||'';$('oMedica').value=D.medica||'';
 $('oDesp').value=String(D.despierta);$('oDuer').value=String(D.duerme);
@@ -617,6 +666,8 @@ document.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k;c.querySelec
 $('rutBox').hidden=D.entrena!=='si';
 $('medBox').hidden=D.limite!=='si';
 $('embBox').hidden=D.sexo!=='mujer';
+$('autoBox').hidden=D.climaModo!=='auto';$('manBox').hidden=D.climaModo!=='manual';
+$('placeBox').hidden=D.lat==null;$('placeTxt').textContent=D.ciudad||'Tu ubicación';
 }
 document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D[c.dataset.k]=b.dataset.v;$('obErr').textContent='';syncChips()}));
 document.querySelectorAll('#rut select[data-d]').forEach(s=>s.addEventListener('change',()=>{D.rutina[s.dataset.d]=Number(s.value);$('obErr').textContent='';syncRut()}));
@@ -647,7 +698,9 @@ if(D.limite==='si'){D.medica=Number($('oMedica').value);if(!D.medica||D.medica<5
 }
 if(step===3){
 if(D.actividad==='')return 'Elegí cómo es tu actividad diaria.';
-if(D.clima==='')return 'Elegí cómo es el clima donde pasás el día.';
+if(!D.climaModo)return 'Elegí cómo querés manejar el clima.';
+if(D.climaModo==='auto'&&D.lat==null)return 'Usá tu ubicación o buscá tu ciudad para consultar el clima.';
+if(D.climaModo==='manual'&&D.clima==='')return 'Elegí cómo es el clima donde pasás el día.';
 D.despierta=Number($('oDesp').value);D.duerme=Number($('oDuer').value);
 if(D.despierta===D.duerme)return 'La hora de levantarte y la de acostarte no pueden ser iguales.';
 }
@@ -656,21 +709,51 @@ return '';
 }
 function toRow(){
 const med=D.limite==='si';
-return {user_id:user.id,nombre:D.nombre||null,sexo:D.sexo,edad:Math.round(D.edad),peso:Math.round(D.peso*10)/10,actividad:Number(D.actividad),clima:Number(D.clima),
+return {user_id:user.id,nombre:D.nombre||null,sexo:D.sexo,edad:Math.round(D.edad),peso:Math.round(D.peso*10)/10,actividad:Number(D.actividad),clima:D.climaModo==='manual'?Number(D.clima):0,clima_modo:D.climaModo,lat:D.climaModo==='auto'?D.lat:null,lon:D.climaModo==='auto'?D.lon:null,ciudad:D.climaModo==='auto'?(D.ciudad||null):null,aire_libre:D.climaModo==='auto'&&D.aireLibre==='si',
 embarazo:D.sexo==='mujer'?D.embarazo:'no',limite_medico:med,meta_medica:med?Math.round(D.medica):null,
 entrena:D.entrena==='si',rutina:D.rutina.map(Number),intensidad:D.intensidad.map(Number),despierta:D.despierta,duerme:D.duerme,ajuste:med?0:D.ajuste,tz:TZ,form_v:FORM_V};
 }
 function showRes(){
-const p=toRow(),med=p.limite_medico,b=baseOf(p);
+const p=toRow(),md=p.limite_medico,b=baseOf(p),auto=!md&&p.clima_modo==='auto';
+const cl=md?0:auto?0:Number(p.clima)||0;
 $('resTit').textContent=D.nombre?D.nombre+', esta es tu meta':'Tu meta de agua';
-$('resLab').textContent=med?'Tu meta diaria':'Meta base por día';
-$('resBase').textContent=fmt(b);
-$('resDesc').textContent=med?'Es la cantidad que te indicó tu médico.':'Según tu peso, edad, salud, actividad y clima.';
-$('ajBox').hidden=med;$('resDaysBox').hidden=med;
+$('resLab').textContent=md?'Tu meta diaria':'Meta base por día';
+$('resBase').textContent=fmt(b+cl);
+$('resDesc').textContent=md?'Es la cantidad que te indicó tu médico.':auto?'Según tu peso, edad, salud y actividad. El clima la ajusta cada día.':'Según tu peso, edad, salud, actividad y clima.';
+$('climaRes').hidden=!auto;
+if(auto){$('climaHoy').textContent='Consultando el clima de hoy…';loadClima(p,true).then(()=>{const t=W[today()];if(t==null){$('climaHoy').textContent='No pudimos consultar el clima ahora. Lo intentamos de nuevo al abrir la app.';return}const a=ajClima(t,p.aire_libre);$('climaHoy').textContent='Hoy en '+(p.ciudad||'tu zona')+': '+Math.round(t)+' °C de sensación térmica → '+(a>0?'+':a<0?'−':'')+fmt(Math.abs(a))+'.'})}
+$('ajBox').hidden=md;$('resDaysBox').hidden=md;
 $('ajTxt').textContent=D.ajuste?(D.ajuste>0?'+':'−')+fmt(Math.abs(D.ajuste)):'Sin ajuste';
 $('resDays').innerHTML=ORDER.map(d=>{const m=minsOn(p,d),x=extraOn(p,d),it=INT.find(i=>i.v===p.intensidad[d]);
-return '<tr><td>'+DAYS[d]+'<small>'+(m?'Entrenás '+dur(m)+' · '+(it?it.n.toLowerCase():'')+' · +'+fmt(x):'Descanso')+'</small></td><td>'+fmt(b+x)+'</td></tr>'}).join('');
+return '<tr><td>'+DAYS[d]+'<small>'+(m?'Entrenás '+dur(m)+' · '+(it?it.n.toLowerCase():'')+' · +'+fmt(x):'Descanso')+'</small></td><td>'+fmt(b+cl+x)+(auto?'<small style="text-align:right">+ clima</small>':'')+'</td></tr>'}).join('');
 }
+async function nombreDe(lat,lon){
+try{const r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=es');const j=await r.json();
+const n=j.city||j.locality||'',pr=j.principalSubdivision||'';return (n&&pr&&n!==pr?n+', '+pr:n||pr||'Tu ubicación').slice(0,80)}catch(e){return 'Tu ubicación'}
+}
+function setPlace(lat,lon,name){D.lat=Math.round(lat*100)/100;D.lon=Math.round(lon*100)/100;D.ciudad=name;$('cityRes').innerHTML='';$('obErr').textContent='';syncChips()}
+$('geoBtn').addEventListener('click',()=>{
+if(!navigator.geolocation){$('obErr').textContent='Tu navegador no permite usar la ubicación. Buscá tu ciudad.';return}
+busy($('geoBtn'),true);$('geoBtn').textContent='Buscando tu ubicación…';
+navigator.geolocation.getCurrentPosition(async pos=>{
+const la=pos.coords.latitude,lo=pos.coords.longitude,n=await nombreDe(la,lo);
+setPlace(la,lo,n);busy($('geoBtn'),false);$('geoBtn').textContent='Usar mi ubicación';
+},err=>{busy($('geoBtn'),false);$('geoBtn').textContent='Usar mi ubicación';
+$('obErr').textContent=err&&err.code===1?'No diste permiso para usar tu ubicación. Podés buscar tu ciudad.':'No pudimos obtener tu ubicación. Buscá tu ciudad.'},{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
+});
+let found=[];
+$('citySearch').addEventListener('submit',async e=>{
+e.preventDefault();const q=$('cityQ').value.trim();$('obErr').textContent='';
+if(q.length<2){$('obErr').textContent='Escribí el nombre de tu ciudad.';return}
+$('cityRes').innerHTML='<p class="hint">Buscando…</p>';
+try{
+const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=6&language=es&format=json');
+const j=await r.json();found=j.results||[];
+$('cityRes').innerHTML=found.length?found.map((c,i)=>'<button type="button" data-c="'+i+'">'+esc(c.name)+'<small>'+esc([c.admin1,c.country].filter(Boolean).join(', '))+'</small></button>').join(''):'<p class="hint">No encontramos esa ciudad. Probá con otro nombre.</p>';
+}catch(x){$('cityRes').innerHTML='';$('obErr').textContent='No pudimos buscar. Revisá tu conexión.'}
+});
+$('cityRes').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=found[Number(b.dataset.c)];if(!c)return;
+const n=(c.admin1&&c.admin1!==c.name?c.name+', '+c.admin1:c.name).slice(0,80);setPlace(c.latitude,c.longitude,n)});
 $('ajMenos').addEventListener('click',()=>{D.ajuste=Math.max(-1500,D.ajuste-250);showRes()});
 $('ajMas').addEventListener('click',()=>{D.ajuste=Math.min(1500,D.ajuste+250);showRes()});
 $('obNext').addEventListener('click',async()=>{
@@ -684,7 +767,7 @@ busy($('obNext'),true);
 const {data,error}=await sb.from('perfiles').upsert(row).select().single();
 busy($('obNext'),false);
 if(error){$('obErr').textContent='No se pudo guardar. '+errEs(error);return}
-P=data;show('app');renderBev();render();check();syncPush();
+P=data;Wkey='';show('app');renderBev();render();check();syncPush();loadClima(P).then(ok=>{if(ok){render();check()}});
 });
 $('obBack').addEventListener('click',()=>{if(step>0)go(step-1);else if(P&&(P.form_v||1)>=FORM_V){show('app')}});
 
@@ -717,7 +800,7 @@ return 'No se pudieron activar los avisos. '+errEs(e);
 }
 
 function openSet(){
-$('setMeta').textContent=P?(P.limite_medico&&P.meta_medica?'Meta indicada por tu médico: '+fmt(P.meta_medica)+'.':'Base '+fmt(baseOf(P))+' por día. Hoy: '+fmt(metaFor(new Date()))+'.'):'';
+$('setMeta').textContent=P?(med(P)?'Meta indicada por tu médico: '+fmt(P.meta_medica)+'.':'Base '+fmt(baseOf(P))+' por día. Hoy: '+fmt(metaFor(new Date()))+'.'+(P.clima_modo==='auto'?' Clima automático'+(P.ciudad?' ('+P.ciudad+')':'')+'.':'')):'';
 $('setEmail').textContent=user?user.email:'';
 $('rOn').checked=rec.on;$('rCada').value=String(rec.cada);$('rDesde').value=String(rec.desde);$('rHasta').value=String(rec.hasta);
 $('pushTest').hidden=!rec.on;
@@ -770,8 +853,8 @@ $('bAdd').addEventListener('click',()=>add(250));
 $('bLater').addEventListener('click',()=>{setUltimo(Date.now());hideBanner()});
 
 let lastDay=today();
-setInterval(()=>{if(today()!==lastDay){lastDay=today();if(user)loadData().then(render).catch(()=>{})}else render();check()},60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&P)loadData().then(()=>{render();check()}).catch(()=>{})});
+setInterval(()=>{if(today()!==lastDay){lastDay=today();if(user)loadData().then(()=>loadClima()).then(render).catch(()=>{})}else render();check()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&P)loadData().then(()=>loadClima()).then(()=>{render();check()}).catch(()=>{})});
 
 let deferred=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone())$('installCard').hidden=false});
