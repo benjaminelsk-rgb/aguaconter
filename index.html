@@ -729,7 +729,7 @@ return '<tr><td>'+DAYS[d]+'<small>'+(m?'Entrenás '+dur(m)+' · '+(it?it.n.toLow
 }
 async function nombreDe(lat,lon){
 try{const r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=es');const j=await r.json();
-const n=j.city||j.locality||'',pr=j.principalSubdivision||'';return (n&&pr&&n!==pr?n+', '+pr:n||pr||'Tu ubicación').slice(0,80)}catch(e){return 'Tu ubicación'}
+const c=j.city||'',n=(!c||/^(Departamento|Partido|Municipio|Comuna|Distrito)\b/i.test(c))?(j.locality||c):c;return (n||'Tu ubicación').slice(0,80)}catch(e){return 'Tu ubicación'}
 }
 function setPlace(lat,lon,name){D.lat=Math.round(lat*100)/100;D.lon=Math.round(lon*100)/100;D.ciudad=name;$('cityRes').innerHTML='';$('obErr').textContent='';syncChips()}
 $('geoBtn').addEventListener('click',()=>{
