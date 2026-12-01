@@ -1,4 +1,4 @@
-const CACHE = 'aguaconter-v4';
+const CACHE = 'aguaconter-v5';
 const SHELL = [
   './',
   'index.html',
