@@ -9,6 +9,10 @@ App gratuita para contar el agua que tomás. Funciona en el navegador del celula
 - El logo funciona como medidor: primero se completa el anillo y después se llena la gota.
 - Otras bebidas (mate, té, café, jugo, leche, gaseosa y más), cada una con su porcentaje de hidratación.
 - Clima automático: según la sensación térmica máxima del día en tu ciudad (Open-Meteo), la meta sube o baja.
+- Pestañas Hoy, Historial, Logros y Ajustes.
+- Funciona sin conexión: guarda en el celular y sincroniza al volver internet.
+- La meta de cada día queda guardada, así el historial y las rachas no cambian si editás tus datos.
+- Sumar en otro horario (hasta 7 días atrás) y deshacer al borrar.
 - Rachas y logros: días seguidos cumpliendo la meta y 11 logros para desbloquear.
 - Festejo al cumplir la meta del día.
 - "Entrené hoy": sumar un entrenamiento fuera de la rutina, que sube la meta solo ese día.

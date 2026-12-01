@@ -35,7 +35,7 @@
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 [hidden]{display:none!important}
-.app{max-width:460px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+.app{max-width:460px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:10px;padding:4px 0 12px}
 header h1{font-size:22px;font-weight:800;margin:0;flex:1}
 .icon-btn{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);color:var(--ink);font-size:20px;display:grid;place-items:center;cursor:pointer;font-family:inherit}
@@ -89,7 +89,7 @@ li button{width:44px;height:44px;border:0;background:transparent;color:var(--sof
 .banner button.l{background:transparent;color:var(--acc-ink);border:2px solid var(--acc-ink)}
 .install{display:flex;align-items:center;gap:12px}
 .install p{margin:0;flex:1;font-size:14px;color:var(--soft)}.install b{color:var(--ink);display:block;font-size:16px}
-.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:var(--ink);color:var(--card);border-radius:16px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;transition:transform .3s;width:max-content;max-width:calc(100% - 32px);z-index:25;font-weight:700;min-height:52px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:var(--ink);color:var(--card);border-radius:16px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;transition:transform .3s;width:max-content;max-width:calc(100% - 32px);z-index:25;font-weight:700;min-height:52px}
 .toast{visibility:hidden;transition:transform .3s,visibility .3s}.toast.on{transform:translate(-50%,0);visibility:visible}
 .toast button{background:transparent;color:var(--card);border:2px solid var(--card);border-radius:10px;height:44px;padding:0 12px;font:inherit;font-weight:800;cursor:pointer}
 .over{position:fixed;inset:0;background:rgba(5,20,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
@@ -224,6 +224,23 @@ li .dot{margin-left:2px}
 @keyframes rain{to{transform:translateY(115vh) rotate(20deg)}}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .party svg.full{width:120px;height:120px}
+:root{--hero:light-dark(#0D2B4E,#0E4573);--tabacc:light-dark(#D6EEFB,#1E4A75)}
+header.top{display:flex;align-items:center;gap:10px;padding:4px 2px 14px}
+header.top h1{font-size:21px;font-weight:800;margin:0;flex:1}
+.net{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:6px 10px;border-radius:99px;background:light-dark(#FFF1E0,#3A2A10);color:light-dark(#B45309,#FFB74D)}
+.vt{font-size:30px;font-weight:800;margin:8px 2px 16px;line-height:1.1}
+.view{animation:in .25s ease}
+.hero{background:var(--hero);--ink:#FFFFFF;--soft:#A9C3DB;--track:#1E4A75;--acc:#4DD0E1;--acc-ink:#0B2440;--drop:#FFFFFF;--bg:rgba(255,255,255,.1);--line:rgba(255,255,255,.22);--ok:#6EE7B7;color:var(--ink)}
+.hero .chipbtn.hot{border-color:#FF9A5A;color:#FFB27F}
+.hero .pace.low{color:#D7E6F3}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(8px,calc(50% - 230px)) calc(6px + env(safe-area-inset-bottom))}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;border:0;background:transparent;color:var(--soft);font:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:2px 0}
+.tabbar button svg{padding:4px 18px;border-radius:99px;box-sizing:content-box;transition:background .2s}
+.tabbar button[aria-current=page]{color:var(--ink)}
+.tabbar button[aria-current=page] svg{background:var(--tabacc);color:var(--acc)}
+.otro{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 14px;border-radius:14px;border:0;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-align:left}
+.otro svg{flex:none;color:var(--acc)}
+li .pend{display:inline-flex;align-items:center;gap:4px;color:#E8642A;font-weight:700}
 .credit{text-align:center;color:var(--soft);font-size:13px;margin:4px 0 0}
 .credit b{color:var(--ink)}
 .splash small{display:block;color:#A9C3DB;font-weight:600;font-size:14px;margin-top:4px;animation:up .6s ease 1.8s both}
@@ -262,14 +279,15 @@ li .dot{margin-left:2px}
 </div>
 
 <div class="app" id="app" hidden>
-<header>
-<img src="icons/icon-192.png" width="40" height="40" alt="" style="border-radius:11px">
+<header class="top">
+<img src="icons/icon-192.png" width="36" height="36" alt="" style="border-radius:10px">
 <h1>AguaConter</h1>
-<button class="icon-btn" id="openSet" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+<span class="net" id="netBadge" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4.2-2.5M10.7 5.1A15 15 0 0 1 22 8.8M5 12.6a10 10 0 0 1 3.6-2.2M15 10.5a10 10 0 0 1 4 2.1M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg>Sin conexión</span>
 </header>
 
 <div class="banner" id="banner" role="status"><span>Hora de tomar agua</span><button id="bAdd">+250 ml</button><button class="l" id="bLater">Más tarde</button></div>
 
+<main class="view" id="vHoy">
 <section class="card hero">
 <p class="sub" id="hola">Hoy</p>
 <svg viewBox="-60 -60 120 120" role="img" aria-label="Progreso del día">
@@ -312,6 +330,7 @@ li .dot{margin-left:2px}
 <p class="err" id="rcErr"></p>
 <div class="row" style="margin-top:10px"><button class="btn ghost" type="button" id="rcCancel" style="flex:1">Cancelar</button><button class="btn acc" type="submit" style="flex:1">Guardar</button></div>
 </form>
+<button class="otro" id="otroBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>¿Te olvidaste de anotar algo? Sumalo en otro horario</button>
 </section>
 
 <section class="card">
@@ -319,50 +338,94 @@ li .dot{margin-left:2px}
 <ul id="list"></ul>
 </section>
 
-<section class="card">
-<h2>Últimos 7 días</h2>
-<div class="week" id="week"></div>
-<p class="legend" id="weekLegend"></p>
-<button class="btn ghost linkbtn" id="openHist" type="button">Ver historial completo</button>
-</section>
-
 <section class="card install" id="installCard" hidden>
 <p><b>Instalá AguaConter</b><span id="installTxt">Tenela en tu pantalla de inicio como cualquier app.</span></p>
 <button class="btn acc" id="installBtn">Instalar</button>
 </section>
+</main>
 
-<p class="foot">Tus datos se guardan en tu cuenta y solo los ves vos.</p>
-<p class="credit">AguaConter · Creada por <b>Benjamin Elaskar</b></p>
-</div>
+<main class="view" id="vHist" hidden>
+<h2 class="vt">Historial</h2>
+<section class="card">
+<h2>Últimos 7 días</h2>
+<div class="week" id="week"></div>
+<p class="legend" id="weekLegend"></p>
+</section>
+<section class="card">
+<div class="mnav"><button class="icon-btn" id="mPrev" aria-label="Mes anterior" style="background:var(--bg)">&#x2039;</button><b id="mTit"></b><button class="icon-btn" id="mNext" aria-label="Mes siguiente" style="background:var(--bg)">&#x203A;</button></div>
+<div class="calh"><span>lu</span><span>ma</span><span>mi</span><span>ju</span><span>vi</span><span>sá</span><span>do</span></div>
+<div class="cal" id="cal" style="margin-top:6px"></div>
+<p class="legend">El anillo muestra cuánto de la meta tomaste ese día. Lleno: meta cumplida. Tocá un día para ver el detalle.</p>
+</section>
+<section class="card" id="dayCard" hidden><h2 id="dayTit"></h2><p class="sub" id="daySub" style="margin:-6px 0 10px"></p><ul id="dayList"></ul><button class="btn ghost" id="dayAdd" type="button" style="width:100%;margin-top:12px" hidden>Sumar a este día</button></section>
+<div class="stats" id="stats"></div>
+<section class="card"><h2>Qué tomaste este mes</h2><div id="bevStats"></div></section>
+<p class="hint" id="hNote">La meta de cada día queda guardada como era ese día, aunque después cambies tus datos.</p>
+</main>
 
-<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="undo">Deshacer</button></div>
+<main class="view" id="vLogros" hidden>
+<h2 class="vt">Rachas y logros</h2>
+<section class="card"><div class="big-streak"><div class="fl"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.2 3.1 4.9 4.6 7.4A7 7 0 1 1 5 13c0-2.6 1.4-4.4 3-5.6-.1 1.9.5 3.3 1.8 4C9.7 7.8 10.6 4.6 12 2z"/></svg></div><div><b id="lCur">0</b><small id="lCurTxt">días seguidos cumpliendo tu meta</small></div></div>
+<p class="sub" id="lBest" style="margin:12px 0 0"></p></section>
+<h2 style="margin:6px 2px 12px" id="lCount">Logros</h2>
+<div class="badges" id="badges"></div>
+<p class="hint" style="margin-top:14px">La racha cuenta los días seguidos en que llegaste a tu meta. Hoy no la corta mientras el día no termine.</p>
+</main>
 
-<div class="over" id="over">
-<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
-<h2 id="setTitle"><span>Ajustes</span><button class="icon-btn" id="closeSet" aria-label="Cerrar">&#x2715;</button></h2>
-<div class="f"><span class="lab">Apariencia</span>
+<main class="view" id="vAjustes" hidden>
+<h2 class="vt">Ajustes</h2>
+<section class="card"><h2>Apariencia</h2>
 <div class="seg" id="tema" role="group" aria-label="Apariencia">
 <button type="button" data-t="auto" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Automático</button>
 <button type="button" data-t="light" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button>
 <button type="button" data-t="dark" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Oscuro</button>
 </div>
-<p class="hint" id="temaHint">Automático usa el mismo modo que tu celular.</p></div>
-<div class="f"><span class="lab">Tu meta</span>
-<p class="hint" id="setMeta" style="margin:0 0 10px"></p>
-<button class="btn ghost" id="editPerfil" style="width:100%">Editar mis datos y rutina</button></div>
-<div class="f"><label class="sw"><input type="checkbox" id="rOn"> Recordatorios para tomar agua</label>
-<div class="row"><label for="rCada" style="font-weight:700;white-space:nowrap">Cada</label>
+<p class="hint" id="temaHint">Automático usa el mismo modo que tu celular.</p></section>
+
+<section class="card"><h2>Tu meta</h2>
+<p class="hint" id="setMeta" style="margin:0 0 12px"></p>
+<button class="btn ghost" id="editPerfil" style="width:100%">Editar mis datos y rutina</button></section>
+
+<section class="card"><h2>Recordatorios</h2>
+<label class="sw"><input type="checkbox" id="rOn"> Avisarme para tomar agua</label>
+<div class="row" style="margin-top:6px"><label for="rCada" style="font-weight:700;white-space:nowrap">Cada</label>
 <select id="rCada"><option value="1">1 hora</option><option value="1.5">1 hora y media</option><option value="2">2 horas</option><option value="3">3 horas</option></select></div>
 <div class="row" style="margin-top:8px"><label for="rDesde" style="font-weight:700">De</label><select id="rDesde"></select><label for="rHasta" style="font-weight:700">a</label><select id="rHasta"></select></div>
 <p class="hint" id="pushHint">Te avisamos aunque tengas la app cerrada, solo si te falta agua para tu meta.</p>
-<button class="btn ghost" id="pushTest" type="button" style="width:100%;margin-top:10px" hidden>Probar un aviso</button>
-<p class="err" id="sErr"></p><p class="msg" id="sMsg"></p></div>
-<button class="btn acc wide" id="sSave">Guardar</button>
-<div class="f" style="margin:22px 0 0;border-top:1px solid var(--line);padding-top:16px"><span class="lab">Tu cuenta</span>
-<p class="hint" id="setEmail" style="margin:0 0 10px"></p>
-<button class="btn ghost" id="logout" style="width:100%">Cerrar sesión</button></div>
-<div class="f" style="margin:22px 0 0;border-top:1px solid var(--line);padding-top:16px"><span class="lab">Acerca de</span>
-<p class="hint" style="margin:0">AguaConter, versión 1.5. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p></div>
+<p class="err" id="sErr"></p><p class="msg" id="sMsg"></p>
+<button class="btn acc wide" id="sSave" style="margin-top:12px">Guardar recordatorios</button>
+<button class="btn ghost" id="pushTest" type="button" style="width:100%;margin-top:10px" hidden>Probar un aviso</button></section>
+
+<section class="card"><h2>Tu cuenta</h2>
+<p class="hint" id="setEmail" style="margin:0 0 12px"></p>
+<button class="btn ghost" id="logout" style="width:100%">Cerrar sesión</button></section>
+
+<section class="card"><h2>Acerca de</h2>
+<p class="hint" style="margin:0">AguaConter, versión 1.6. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p>
+<p class="hint">Tus datos se guardan en tu cuenta y solo los ves vos.</p></section>
+<p class="credit">AguaConter · Creada por <b>Benjamin Elaskar</b></p>
+</main>
+</div>
+
+<nav class="tabbar" id="tabbar" hidden aria-label="Secciones">
+<button type="button" data-tab="hoy" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11z"/></svg>Hoy</button>
+<button type="button" data-tab="historial"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Historial</button>
+<button type="button" data-tab="logros"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8.5 21h7l-1-4h-5z"/></svg>Logros</button>
+<button type="button" data-tab="ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ajustes</button>
+</nav>
+
+<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="undo">Deshacer</button></div>
+
+<div class="over" id="otroOver">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="otTit">
+<h2 id="otTit"><span>Sumar en otro horario</span><button class="icon-btn" id="otClose" aria-label="Cerrar">&#x2715;</button></h2>
+<p class="hint" style="margin:-4px 0 14px">Para algo que tomaste antes y no anotaste. Podés cargar hasta 7 días atrás.</p>
+<div class="two"><div class="f"><label for="otDia">Día</label><select id="otDia"></select></div>
+<div class="f"><label for="otHora">Hora</label><input id="otHora" type="time"></div></div>
+<div class="two"><div class="f"><label for="otBeb">Bebida</label><select id="otBeb"></select></div>
+<div class="f"><label for="otMl">Cantidad</label><div class="unit"><input id="otMl" type="number" inputmode="numeric" min="10" max="3000" step="10" value="250"><span>ml</span></div></div></div>
+<p class="err" id="otErr"></p>
+<button class="btn acc wide" id="otSave">Sumar</button>
 </div>
 </div>
 
@@ -496,17 +559,6 @@ li .dot{margin-left:2px}
 </div>
 </div>
 
-<div class="screen" id="logrosScr" role="dialog" aria-modal="true" aria-labelledby="lTit">
-<div class="ob-in">
-<div class="ob-top"><button class="icon-btn" id="lBack" aria-label="Volver">&#x2190;</button><h2 id="lTit" style="margin:0;flex:1;font-size:22px">Rachas y logros</h2></div>
-<section class="card"><div class="big-streak"><div class="fl"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.2 3.1 4.9 4.6 7.4A7 7 0 1 1 5 13c0-2.6 1.4-4.4 3-5.6-.1 1.9.5 3.3 1.8 4C9.7 7.8 10.6 4.6 12 2z"/></svg></div><div><b id="lCur">0</b><small id="lCurTxt">días seguidos cumpliendo tu meta</small></div></div>
-<p class="sub" id="lBest" style="margin:12px 0 0"></p></section>
-<h2 style="margin:6px 2px 12px" id="lCount">Logros</h2>
-<div class="badges" id="badges"></div>
-<p class="hint" style="margin-top:14px">La racha cuenta los días seguidos en que llegaste a tu meta. Hoy no la corta mientras el día no termine.</p>
-</div>
-</div>
-
 <div class="over" id="trainOver">
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="trTit">
 <h2 id="trTit"><span>Entrené hoy</span><button class="icon-btn" id="trClose" aria-label="Cerrar">&#x2715;</button></h2>
@@ -528,22 +580,6 @@ li .dot{margin-left:2px}
 <div class="stk" id="pStk" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.2 3.1 4.9 4.6 7.4A7 7 0 1 1 5 13c0-2.6 1.4-4.4 3-5.6-.1 1.9.5 3.3 1.8 4C9.7 7.8 10.6 4.6 12 2z"/></svg><span id="pStkTxt"></span></div>
 <p id="pLog" style="font-weight:700;color:var(--ink)" hidden></p>
 <button class="btn acc wide" id="pOk" style="margin-top:10px">Seguir</button>
-</div>
-</div>
-
-<div class="screen" id="hist" role="dialog" aria-modal="true" aria-labelledby="hTit">
-<div class="ob-in">
-<div class="ob-top"><button class="icon-btn" id="hBack" aria-label="Volver">&#x2190;</button><h2 id="hTit" style="margin:0;flex:1;font-size:22px">Historial</h2></div>
-<section class="card">
-<div class="mnav"><button class="icon-btn" id="mPrev" aria-label="Mes anterior" style="background:var(--bg)">&#x2039;</button><b id="mTit"></b><button class="icon-btn" id="mNext" aria-label="Mes siguiente" style="background:var(--bg)">&#x203A;</button></div>
-<div class="calh"><span>lu</span><span>ma</span><span>mi</span><span>ju</span><span>vi</span><span>sá</span><span>do</span></div>
-<div class="cal" id="cal" style="margin-top:6px"></div>
-<p class="legend">El anillo muestra cuánto de la meta tomaste ese día. Lleno: meta cumplida. Tocá un día para ver el detalle.</p>
-</section>
-<section class="card" id="dayCard" hidden><h2 id="dayTit"></h2><p class="sub" id="daySub" style="margin:-6px 0 10px"></p><ul id="dayList"></ul></section>
-<div class="stats" id="stats"></div>
-<section class="card"><h2>Qué tomaste este mes</h2><div id="bevStats"></div></section>
-<p class="hint" id="hNote">La meta de cada día se calcula con tus datos actuales y el clima de ese día.</p>
 </div>
 </div>
 
@@ -612,9 +648,9 @@ W=w;Wkey=key;lsSet('ac-clima',JSON.stringify({key:key,w:w}));return true;
 const isOn=p=>p&&(p.entrena===true||p.entrena==='si');
 const minsOn=(p,dow)=>isOn(p)&&!med(p)?(Number(p.rutina[dow])||0):0;
 const extraOn=(p,dow)=>Math.round(minsOn(p,dow)/30)*(Number(p.intensidad&&p.intensidad[dow])||350);
-let ENT={};
+let ENT={},MD={};
 const extraDia=(p,k)=>med(p)?0:(ENT[k]||[]).reduce((t,e)=>t+Math.round(e.min/30)*e.int,0);
-const metaFor=(d,p)=>{p=p||P;if(!p)return 2000;if(med(p))return baseOf(p);const k=keyOf(d);return Math.max(500,baseOf(p)+climaOf(p,k)+extraOn(p,d.getDay())+extraDia(p,k))};
+function metaFor(d,p){const fija=!p;p=p||P;if(!p)return 2000;const k=keyOf(d);if(fija&&MD[k]&&k<today())return MD[k];if(med(p))return baseOf(p);return Math.max(500,baseOf(p)+climaOf(p,k)+extraOn(p,d.getDay())+extraDia(p,k))}
 
 function errEs(e){
 const c=(e&&(e.code||''))+'',m=(e&&e.message||'')+'';
@@ -630,9 +666,10 @@ if(/fetch|network|Failed/i.test(m))return 'No hay conexión. Revisá internet y 
 return 'Algo salió mal. Probá de nuevo.';
 }
 const busy=(b,on)=>b.setAttribute('aria-busy',on?'true':'false');
-let tt=null,lastAdd=null;
-function toast(t,undo){$('toastTxt').textContent=t;$('undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
-function show(which){$('app').hidden=which!=='app';$('auth').classList.toggle('on',which==='auth');$('ob').classList.toggle('on',which==='ob');if(which!=='app'){$('hist').classList.remove('on');$('logrosScr').classList.remove('on')}}
+let tt=null;
+let undoFn=null;
+function toast(t,fn){$('toastTxt').textContent=t;undoFn=typeof fn==='function'?fn:null;$('undo').hidden=!undoFn;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+function show(which){$('app').hidden=which!=='app';$('tabbar').hidden=which!=='app';$('auth').classList.toggle('on',which==='auth');$('ob').classList.toggle('on',which==='ob')}
 
 let bev=lsGet('ac-bebida')||'agua';if(!BK[bev])bev='agua';
 function renderBev(){
@@ -668,11 +705,17 @@ if(!med(P)&&P.clima_modo==='auto'&&W[tk]!=null){const a=climaOf(P,tk);ct.hidden=
 const xs=ENT[tk]||[],xm=xs.reduce((t,e)=>t+e.min,0);
 $('dayTxt').textContent=med(P)?'Meta indicada por tu médico.':(m?'Hoy entrenás '+dur(m)+': tu meta sube '+fmt(extraOn(P,dow))+'.':(xm?'':'Hoy es día de descanso.'))+(xm?(m?' ':'')+'Sumaste '+dur(xm)+' de entrenamiento extra: +'+fmt(extraDia(P,tk))+'.':'');
 $('trainBtn').hidden=med(P);
-renderStreak();
+renderStreak();netUI();guardarMetaHoy();
+if(curTab==='historial')renderWeek();
 $('list').innerHTML=L.length?L.slice().sort((a,b)=>b.t-a.t).map(x=>{const t=new Date(x.t),b=BK[x.b]||BK.agua;
 const det=x.b==='agua'?'':'<small>'+b.n+(x.h!==x.ml?' · suma '+fmt(x.h):'')+'</small>';
-return '<li><span class="t">'+pad(t.getHours())+':'+pad(t.getMinutes())+'</span><span class="dot" style="background:'+b.c+'"></span><span class="ml">'+fmt(x.ml)+det+'</span><button data-del="'+esc(x.id)+'" aria-label="Borrar '+fmt(x.ml)+' de '+b.n+'">&#x2715;</button></li>'}).join('')
+const pd=x.p?'<small class="pend">Pendiente de sincronizar</small>':'';
+return '<li><span class="t">'+pad(t.getHours())+':'+pad(t.getMinutes())+'</span><span class="dot" style="background:'+b.c+'"></span><span class="ml">'+fmt(x.ml)+det+pd+'</span><button data-del="'+esc(x.id)+'" aria-label="Borrar '+fmt(x.ml)+' de '+b.n+'">&#x2715;</button></li>'}).join('')
 :'<li class="empty">Todavía no tomaste nada hoy. Empezá con un vaso.</li>';
+}
+
+function renderWeek(){
+if(!P)return;const now=new Date();
 const days=[];
 for(let i=6;i>=0;i--){const dd=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);days.push({d:dd,v:sum(logs[keyOf(dd)]),m:metaFor(dd)})}
 const max=Math.max(...days.map(x=>x.m*1.12),...days.map(x=>x.v));
@@ -689,56 +732,122 @@ const [pr,rg]=await Promise.all([
 sb.from('perfiles').select('*').eq('user_id',user.id).maybeSingle(),
 sb.from('registros').select('id,ml,hidrata,bebida,tomado_en').eq('user_id',user.id).gte('tomado_en',from.toISOString()).order('tomado_en')
 ]);
-if(pr.error||rg.error)throw (pr.error||rg.error);
+if(pr.error||rg.error){const er=pr.error||rg.error;er.offline=netErr(er);throw er}
 P=pr.data;logs={};
 (rg.data||[]).forEach(r=>{const t=new Date(r.tomado_en).getTime(),k=keyOf(new Date(t));(logs[k]=logs[k]||[]).push({id:r.id,ml:r.ml,h:r.hidrata,b:r.bebida,t:t})});
 if(P){rec=Object.assign({},DEF_REC,P.recordatorios||{});if(TZ&&P.tz!==TZ){P.tz=TZ;sb.from('perfiles').update({tz:TZ}).eq('user_id',user.id).then(()=>{})}}
 const desde=new Date(n.getFullYear(),n.getMonth(),n.getDate()-400);
-const [en,rs]=await Promise.all([
+const [en,rs,md]=await Promise.all([
 sb.from('entrenos').select('id,dia,minutos,intensidad').eq('user_id',user.id).gte('dia',keyOf(desde)),
-sb.rpc('resumen_diario',{p_tz:TZ||'America/Argentina/Buenos_Aires'})
+sb.rpc('resumen_diario',{p_tz:TZ||'America/Argentina/Buenos_Aires'}),
+sb.from('metas_dia').select('dia,meta').eq('user_id',user.id).gte('dia',keyOf(desde))
 ]);
+MD={};(md.data||[]).forEach(r=>{MD[r.dia]=r.meta});
 ENT={};(en.data||[]).forEach(e=>{(ENT[e.dia]=ENT[e.dia]||[]).push({id:e.id,min:e.minutos,int:e.intensidad})});
 if(!rs.error&&rs.data)RES=rs.data;
+mergeCola();saveCache();
 }
 
 async function enter(){
 show('none');
-try{await loadData()}catch(e){toast(errEs(e))}
+let offline=false;
+try{await loadData()}catch(e){
+if(loadCache()){offline=true}else{
+if(e&&e.offline){show('auth');authView('main');$('aNote').hidden=false;$('aNote').textContent='No hay conexión. Conectate a internet para cargar tus datos; después la app también funciona sin conexión.';started=false;return}
+toast(errEs(e))}}
 if(!P)openOb(0);
 else if((P.form_v||1)<FORM_V)openOb(0,true);
-else{show('app');renderBev();renderRec();render();check();syncPush();afterEnter();checkLogros(true);loadClima().then(ok=>{if(ok){render();check();checkLogros(true)}})}
+else{show('app');setTab(tabDeHash()||'hoy',true);renderBev();renderRec();render();check();if(!offline){syncPush();syncCola();completarMetas();checkLogros(true)}afterEnter();loadClima().then(ok=>{if(ok){render();check();checkLogros(true)}})}
 }
 
+// ---- Guardar registros (con cola sin conexión) ----
+const netErr=x=>!navigator.onLine||/fetch|network|Load failed|NetworkError|timed? ?out/i.test((x&&(x.message||x.details))||'');
+const colaKey=()=>'ac-cola-'+(user&&user.id);
+function getCola(){try{return JSON.parse(lsGet(colaKey())||'[]')}catch(e){return []}}
+function setCola(q){lsSet(colaKey(),JSON.stringify(q))}
+function encolar(e){e.p=true;const q=getCola();q.push({tmp:e.id,ml:e.ml,hidrata:e.h,bebida:e.b,tomado_en:new Date(e.t).toISOString()});setCola(q);saveCache()}
+function mergeCola(){getCola().forEach(c=>{const t=new Date(c.tomado_en).getTime(),k=keyOf(new Date(t));const L=(logs[k]=logs[k]||[]);if(!L.some(x=>x.id===c.tmp))L.push({id:c.tmp,ml:c.ml,h:c.hidrata,b:c.bebida,t:t,p:true})})}
+let sincronizando=false;
+async function syncCola(){
+if(sincronizando||!navigator.onLine||!user)return;const q=getCola();if(!q.length)return;
+sincronizando=true;let ok=0;const resto=[];
+for(const c of q){
+const {data,error}=await sb.from('registros').insert({ml:c.ml,hidrata:c.hidrata,bebida:c.bebida,tomado_en:c.tomado_en}).select('id').single();
+if(error){resto.push(c);if(netErr(error))break;continue}
+ok++;Object.values(logs).forEach(L=>L.forEach(x=>{if(x.id===c.tmp){x.id=data.id;x.p=false}}));
+}
+const pend=q.slice(ok+resto.length);setCola(resto.concat(pend));sincronizando=false;
+if(ok){HM={};render();refreshRes();saveCache();toast(ok===1?'Se sincronizó 1 registro guardado sin conexión':'Se sincronizaron '+ok+' registros guardados sin conexión')}
+}
+async function guardar(e){
+if(!navigator.onLine){encolar(e);return 'cola'}
+const {data,error}=await sb.from('registros').insert({ml:e.ml,hidrata:e.h,bebida:e.b,tomado_en:new Date(e.t).toISOString()}).select('id').single();
+if(error){if(netErr(error)){encolar(e);return 'cola'}return error}
+e.id=data.id;return 'ok';
+}
 async function add(ml,bk){
 bk=BK[bk]?bk:bev;
-const k=today(),b=BK[bk],h=Math.round(ml*b.p/100),tmp='tmp'+Date.now(),e={id:tmp,ml:ml,h:h,b:bk,t:Date.now()};
+const k=today(),b=BK[bk],h=Math.round(ml*b.p/100),e={id:'tmp'+Date.now()+Math.random().toString(36).slice(2,6),ml:ml,h:h,b:bk,t:Date.now()};
 const antes=sum(logs[k]),metaHoy=metaFor(new Date());
-(logs[k]=logs[k]||[]).push(e);setUltimo(Date.now());render();hideBanner();
+(logs[k]=logs[k]||[]).push(e);setUltimo(Date.now());render();hideBanner();HM={};
 const festeja=antes<metaHoy&&antes+h>=metaHoy&&lsGet('ac-fest-'+user.id+'-'+k)!=='1';
 try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
-toast('Sumaste '+fmt(ml)+(bk==='agua'?'':' de '+b.n.toLowerCase()),true);lastAdd={k:k,id:tmp};HM={};
-const {data,error}=await sb.from('registros').insert({ml:ml,hidrata:h,bebida:bk,tomado_en:new Date(e.t).toISOString()}).select('id').single();
-if(error){logs[k]=logs[k].filter(x=>x!==e);render();toast('No se pudo guardar. '+errEs(error));return}
-e.id=data.id;if(lastAdd&&lastAdd.id===tmp)lastAdd.id=data.id;
-if(e.del){del(k,data.id);return}
-const nuevos=checkLogros(false);refreshRes();
+toast('Sumaste '+fmt(ml)+(bk==='agua'?'':' de '+b.n.toLowerCase())+(navigator.onLine?'':' (sin conexión)'),()=>del(k,e.id,true));
+const r=await guardar(e);
+if(r!=='ok'&&r!=='cola'){logs[k]=logs[k].filter(x=>x!==e);render();toast('No se pudo guardar. '+errEs(r));return}
+if(r==='cola')render();
+if(e.del){del(k,e.id,true);return}
+saveCache();
+const nuevos=checkLogros(false);if(r==='ok')refreshRes();
 if(festeja){lsSet('ac-fest-'+user.id+'-'+k,'1');fiesta(nuevos)}else if(nuevos.length)toast('Nuevo logro: '+nuevos[0].t+(nuevos.length>1?' y '+(nuevos.length-1)+' más':''));
 }
-async function del(k,id){
+async function del(k,id,silencio){
 const e=(logs[k]||[]).find(x=>String(x.id)===String(id));if(!e)return;
-if(String(id).startsWith('tmp')){e.del=true;logs[k]=logs[k].filter(x=>x!==e);render();return}
+if(e.p){logs[k]=logs[k].filter(x=>x!==e);setCola(getCola().filter(c=>c.tmp!==e.id));render();saveCache();if(!silencio)toast('Borraste '+fmt(e.ml),()=>restaurar(k,e));return}
+if(String(e.id).startsWith('tmp')){e.del=true;logs[k]=logs[k].filter(x=>x!==e);render();return}
 logs[k]=logs[k].filter(x=>x!==e);render();HM={};
-const {error}=await sb.from('registros').delete().eq('id',id);if(!error)refreshRes();
-if(error){logs[k].push(e);render();toast('No se pudo borrar. '+errEs(error))}
+const {error}=await sb.from('registros').delete().eq('id',e.id);
+if(error){logs[k].push(e);render();toast(netErr(error)?'Necesitás conexión para borrar un registro ya guardado.':'No se pudo borrar. '+errEs(error));return}
+refreshRes();saveCache();
+if(!silencio)toast('Borraste '+fmt(e.ml)+(e.b==='agua'?'':' de '+(BK[e.b]||BK.agua).n.toLowerCase()),()=>restaurar(k,e));
 }
+async function restaurar(k,e){
+const n={id:'tmp'+Date.now(),ml:e.ml,h:e.h,b:e.b,t:e.t};(logs[k]=logs[k]||[]).push(n);render();HM={};
+const r=await guardar(n);if(r!=='ok'&&r!=='cola'){logs[k]=logs[k].filter(x=>x!==n);render();toast('No se pudo restaurar. '+errEs(r));return}
+render();saveCache();if(r==='ok')refreshRes();toast('Listo, lo volviste a sumar');
+}
+
+// ---- Copia local para abrir sin conexión ----
+const cacheKey=()=>'ac-cache-'+(user&&user.id);
+function saveCache(){if(!user||!P)return;try{const n=new Date(),lim=keyOf(new Date(n.getFullYear(),n.getMonth(),n.getDate()-6)),L={};Object.keys(logs).forEach(k=>{if(k>=lim)L[k]=logs[k].filter(x=>!x.p)});
+lsSet(cacheKey(),JSON.stringify({P:P,logs:L,RES:RES,ENT:ENT,MD:MD,t:Date.now()}))}catch(e){}}
+function loadCache(){try{const c=JSON.parse(lsGet(cacheKey())||'null');if(!c||!c.P)return false;P=c.P;logs=c.logs||{};RES=c.RES||RES;ENT=c.ENT||{};MD=c.MD||{};rec=Object.assign({},DEF_REC,P.recordatorios||{});mergeCola();return true}catch(e){return false}}
+function netUI(){$('netBadge').hidden=navigator.onLine}
+window.addEventListener('online',()=>{netUI();if(user&&P){syncCola().then(()=>loadData()).then(()=>{render();check()}).catch(()=>{})}});
+window.addEventListener('offline',netUI);
+
+// ---- Meta guardada por día ----
+let metaTimer=null;
+function guardarMetaHoy(){
+if(!P||!user||!navigator.onLine)return;const k=today(),m=metaFor(new Date(),P);
+if(MD[k]===m)return;clearTimeout(metaTimer);
+metaTimer=setTimeout(async()=>{const {error}=await sb.from('metas_dia').upsert({user_id:user.id,dia:k,meta:m,actualizado:new Date().toISOString()});if(!error){MD[k]=m;saveCache()}},1200);
+}
+async function completarMetas(){
+if(!P||!user||!navigator.onLine)return;const tk=today(),rows=[];
+Object.keys(RES.dias||{}).forEach(k=>{if(k<tk&&!MD[k]&&Number(RES.dias[k])>0){const [y,m,d]=k.split('-').map(Number);rows.push({user_id:user.id,dia:k,meta:metaFor(new Date(y,m-1,d),P)})}});
+if(!rows.length)return;
+const {error}=await sb.from('metas_dia').upsert(rows.slice(0,500),{onConflict:'user_id,dia',ignoreDuplicates:true});
+if(!error){rows.forEach(r=>{MD[r.dia]=r.meta});saveCache()}
+}
+
 document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',()=>add(Number(b.dataset.ml))));
 $('cForm').addEventListener('submit',e=>{e.preventDefault();const v=Number($('cMl').value);
 if(!v||v<10||v>3000){$('cErr').textContent='Ingresá una cantidad entre 10 y 3.000 ml.';return}
 $('cErr').textContent='';$('cMl').value='';$('cMl').blur();add(Math.round(v))});
 $('cMl').addEventListener('input',()=>$('cErr').textContent='');
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)del(today(),b.dataset.del)});
-$('undo').addEventListener('click',()=>{if(lastAdd){del(lastAdd.k,lastAdd.id);lastAdd=null}$('toast').classList.remove('on')});
+$('undo').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('on');if(f)f()});
 
 // ---- Mis recipientes ----
 let recEdit=false;
@@ -786,8 +895,21 @@ if(error)throw error;
 const d={};(data||[]).forEach(r=>{const t=new Date(r.tomado_en),kk=keyOf(t);(d[kk]=d[kk]||[]).push({ml:r.ml,h:r.hidrata,b:r.bebida,t:t.getTime()})});
 return HM[k]=d;
 }
-function openHist(){const n=new Date();hY=n.getFullYear();hM=n.getMonth();hSel=null;$('over').classList.remove('on');$('hist').classList.add('on');$('hist').scrollTop=0;if(location.hash!=='#historial')history.replaceState(null,'','#historial');renderHist()}
-function closeHist(){$('hist').classList.remove('on');if(location.hash==='#historial')history.replaceState(null,'',location.pathname)}
+let curTab='hoy';
+const TABS={hoy:'vHoy',historial:'vHist',logros:'vLogros',ajustes:'vAjustes'};
+function tabDeHash(){const h=location.hash.replace('#','');return TABS[h]?h:''}
+function setTab(t,init){
+if(!TABS[t])t='hoy';curTab=t;
+Object.entries(TABS).forEach(([k,v])=>{$(v).hidden=k!==t});
+document.querySelectorAll('#tabbar [data-tab]').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+const h=t==='hoy'?location.pathname:'#'+t;if((location.hash||'')!==(t==='hoy'?'':'#'+t))history.replaceState(null,'',h);
+document.querySelector('header.top').hidden=t!=='hoy';
+if(!init)window.scrollTo(0,0);
+if(t==='historial'){const n=new Date();if(!init||!hY){hY=n.getFullYear();hM=n.getMonth();hSel=null}renderWeek();renderHist()}
+if(t==='logros')renderLogros();
+if(t==='ajustes')fillSettings();
+}
+$('tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 async function renderHist(){
 const n=new Date(),first=new Date(hY,hM,1),last=new Date(hY,hM+1,0);
 const mt=first.toLocaleDateString('es-AR',{month:'long',year:'numeric'});$('mTit').textContent=mt.charAt(0).toUpperCase()+mt.slice(1);
@@ -823,6 +945,7 @@ showDay(d);
 function showDay(d){
 if(!hSel||!hSel.startsWith(hY+'-'+pad(hM+1))){$('dayCard').hidden=true;return}
 const [y,mo,da]=hSel.split('-').map(Number),dt=new Date(y,mo-1,da),L=(d[hSel]||[]).slice().sort((a,b)=>a.t-b.t),v=sum(L),m=metaFor(dt);
+const dif=Math.round((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-dt)/864e5);$('dayAdd').hidden=!(dif>=0&&dif<=6);$('dayAdd').dataset.dif=dif;
 $('dayCard').hidden=false;
 $('dayTit').textContent=dt.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
 $('daySub').textContent=fmt(v)+' de '+fmt(m)+(v>=m&&v>0?' · meta cumplida':'');
@@ -833,9 +956,7 @@ $('cal').addEventListener('click',async e=>{const b=e.target.closest('[data-k]')
 document.querySelectorAll('#cal button.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');showDay(await monthData(hY,hM));$('dayCard').scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('mPrev').addEventListener('click',()=>{hM--;if(hM<0){hM=11;hY--}hSel=null;renderHist()});
 $('mNext').addEventListener('click',()=>{hM++;if(hM>11){hM=0;hY++}hSel=null;renderHist()});
-$('openHist').addEventListener('click',openHist);
-$('hBack').addEventListener('click',closeHist);
-window.addEventListener('hashchange',()=>{if(location.hash==='#historial'&&P&&!$('hist').classList.contains('on'))openHist();else if(location.hash!=='#historial'&&$('hist').classList.contains('on'))$('hist').classList.remove('on')});
+window.addEventListener('hashchange',()=>{if(!P||$('app').hidden)return;const t=tabDeHash()||'hoy';if(t!==curTab)setTab(t)});
 
 // ---- Accesos rápidos (atajos del ícono) ----
 const QS=new URLSearchParams(location.search);
@@ -843,12 +964,44 @@ let pendAdd=Math.round(Number(QS.get('sumar'))||0);if(pendAdd<10||pendAdd>3000)p
 if(QS.has('sumar'))history.replaceState(null,'',location.pathname+location.hash);
 function afterEnter(){
 if(pendAdd){const ml=pendAdd;pendAdd=0;add(ml,'agua')}
-if(location.hash==='#historial')openHist();
 }
+
+// ---- Sumar en otro horario ----
+$('otBeb').innerHTML=BEB.map(b=>'<option value="'+b.k+'">'+b.n+'</option>').join('');
+function abrirOtro(dif){
+const n=new Date();$('otDia').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);
+const t=i===0?'Hoy':i===1?'Ayer':d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric'});return '<option value="'+i+'">'+t.charAt(0).toUpperCase()+t.slice(1)+'</option>'}).join('');
+$('otDia').value=String(dif||0);
+const h=new Date(Date.now()-3600000);$('otHora').value=pad(dif?13:h.getHours())+':'+pad(dif?0:h.getMinutes()-h.getMinutes()%5);
+$('otBeb').value=bev;$('otMl').value=250;$('otErr').textContent='';$('toast').classList.remove('on');$('otroOver').classList.add('on');
+}
+$('otroBtn').addEventListener('click',()=>abrirOtro(0));
+$('dayAdd').addEventListener('click',()=>abrirOtro(Number($('dayAdd').dataset.dif)||0));
+$('otClose').addEventListener('click',()=>$('otroOver').classList.remove('on'));
+$('otroOver').addEventListener('click',e=>{if(e.target===$('otroOver'))$('otroOver').classList.remove('on')});
+['otMl','otHora'].forEach(id=>$(id).addEventListener('input',()=>$('otErr').textContent=''));
+$('otSave').addEventListener('click',async()=>{
+const dif=Number($('otDia').value),hm=($('otHora').value||'').split(':').map(Number),ml=Math.round(Number($('otMl').value)),bk=$('otBeb').value;
+$('otErr').textContent='';
+if(hm.length<2||isNaN(hm[0])){$('otErr').textContent='Elegí la hora.';return}
+if(!ml||ml<10||ml>3000){$('otErr').textContent='La cantidad tiene que estar entre 10 y 3.000 ml.';return}
+const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-dif,hm[0],hm[1]);
+if(d>n){$('otErr').textContent='Esa hora todavía no pasó.';return}
+const b=BK[bk]||BK.agua,k=keyOf(d),e={id:'tmp'+Date.now(),ml:ml,h:Math.round(ml*b.p/100),b:b.k,t:d.getTime()};
+(logs[k]=logs[k]||[]).push(e);HM={};
+busy($('otSave'),true);const r=await guardar(e);busy($('otSave'),false);
+if(r!=='ok'&&r!=='cola'){logs[k]=logs[k].filter(x=>x!==e);$('otErr').textContent='No se pudo guardar. '+errEs(r);return}
+$('otroOver').classList.remove('on');render();saveCache();
+if(r==='ok')refreshRes();
+const nuevos=checkLogros(false);
+toast('Sumaste '+fmt(ml)+(b.k==='agua'?'':' de '+b.n.toLowerCase())+' '+(dif===0?'hoy':dif===1?'ayer':'el '+d.toLocaleDateString('es-AR',{weekday:'long'}))+' a las '+pad(hm[0])+':'+pad(hm[1]),()=>del(k,e.id,true));
+if(curTab==='historial')renderHist();
+if(nuevos.length)setTimeout(()=>toast('Nuevo logro: '+nuevos[0].t),2500);
+});
 
 // ---- Rachas y logros ----
 let RES={dias:{},bebidas:0,total:0};
-async function refreshRes(){const r=await sb.rpc('resumen_diario',{p_tz:TZ||'America/Argentina/Buenos_Aires'});if(!r.error&&r.data){RES=r.data;renderStreak();const n=checkLogros(false);if(n.length&&!$('party').classList.contains('on'))toast('Nuevo logro: '+n[0].t)}}
+async function refreshRes(){if(!navigator.onLine)return;const r=await sb.rpc('resumen_diario',{p_tz:TZ||'America/Argentina/Buenos_Aires'});if(!r.error&&r.data){RES=r.data;renderStreak();const n=checkLogros(false);if(n.length&&!$('party').classList.contains('on'))toast('Nuevo logro: '+n[0].t)}}
 function diasTot(){const d=Object.assign({},RES.dias||{});const k=today();d[k]=Math.max(Number(d[k]||0),sum(logs[k]));Object.keys(logs).forEach(x=>{if(x!==k)d[x]=sum(logs[x])});return d}
 function stats(){
 const d=diasTot(),keys=Object.keys(d).filter(k=>d[k]>0).sort();
@@ -897,7 +1050,7 @@ const firstRun=!Object.keys(have).length;
 LOG.forEach(l=>{if(!have[l.id]&&l.v(st)>=l.max){have[l.id]=today();nuevos.push(l)}});
 if(!nuevos.length)return [];
 P.logros=have;sb.from('perfiles').update({logros:have}).eq('user_id',user.id).then(()=>{});
-if($('logrosScr').classList.contains('on'))renderLogros();
+if(curTab==='logros')renderLogros();
 if(!silent)return nuevos;
 if(!firstRun)toast('Nuevo logro: '+nuevos[0].t+(nuevos.length>1?' y '+(nuevos.length-1)+' más':''));
 return [];
@@ -914,8 +1067,7 @@ const n=LOG.filter(l=>have[l.id]).length;$('lCount').textContent='Logros · '+n+
 $('badges').innerHTML=LOG.map(l=>{const on=!!have[l.id],v=Math.min(l.max,l.v(st));
 return '<div class="badge'+(on?'':' off')+'"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+IC[l.i]+'</svg></div><b>'+l.t+'</b><small>'+(on?'Desbloqueado':l.d)+'</small>'+(!on&&l.max>1?'<div class="pr" role="progressbar" aria-valuemin="0" aria-valuemax="'+l.max+'" aria-valuenow="'+v+'"><i style="width:'+Math.round(v/l.max*100)+'%"></i></div>':'')+'</div>'}).join('');
 }
-$('streakBtn').addEventListener('click',()=>{renderLogros();$('logrosScr').classList.add('on');$('logrosScr').scrollTop=0});
-$('lBack').addEventListener('click',()=>$('logrosScr').classList.remove('on'));
+$('streakBtn').addEventListener('click',()=>setTab('logros'));
 
 // ---- Festejo ----
 function fiesta(nuevos){
@@ -1028,7 +1180,7 @@ $('obUpd').hidden=!upd;
 $('oNombre').value=D.nombre;$('oEdad').value=D.edad||'';$('oPeso').value=D.peso||'';$('oMedica').value=D.medica||'';
 $('oDesp').value=String(D.despierta);$('oDuer').value=String(D.duerme);
 document.querySelectorAll('#rut select[data-d]').forEach(s=>s.value=String(D.rutina[s.dataset.d]||0));
-syncChips();syncRut();$('over').classList.remove('on');show('ob');go(s||0);
+syncChips();syncRut();show('ob');go(s||0);
 }
 function syncChips(){
 document.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k;c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(String(D[k])===b.dataset.v)))});
@@ -1133,12 +1285,13 @@ const first=!P||!P.recordatorios;
 if(first||(P.form_v||1)<FORM_V){rec=Object.assign({},rec,{desde:Math.min(row.despierta+1,23),hasta:row.duerme>row.despierta?row.duerme:23})}
 row.recordatorios=rec;row.actualizado=new Date().toISOString();
 busy($('obNext'),true);
+if(P)await completarMetas();
 const {data,error}=await sb.from('perfiles').upsert(row).select().single();
 busy($('obNext'),false);
 if(error){$('obErr').textContent='No se pudo guardar. '+errEs(error);return}
-P=data;Wkey='';HM={};show('app');renderBev();renderRec();render();check();syncPush();afterEnter();loadClima(P).then(ok=>{if(ok){render();check()}});
+P=data;Wkey='';HM={};show('app');setTab(curTab==='ajustes'?'hoy':curTab);renderBev();renderRec();render();check();syncPush();syncCola();completarMetas();checkLogros(true);afterEnter();loadClima(P).then(ok=>{if(ok){render();check()}});
 });
-$('obBack').addEventListener('click',()=>{if(step>0)go(step-1);else if(P&&(P.form_v||1)>=FORM_V){show('app')}});
+$('obBack').addEventListener('click',()=>{if(step>0)go(step-1);else if(P&&(P.form_v||1)>=FORM_V){show('app');setTab(curTab,true)}});
 
 const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1168,20 +1321,15 @@ if(m==='denegado')return 'Bloqueaste las notificaciones. Activalas en los permis
 return 'No se pudieron activar los avisos. '+errEs(e);
 }
 
-function openSet(){
+function fillSettings(){
 $('setMeta').textContent=P?(med(P)?'Meta indicada por tu médico: '+fmt(P.meta_medica)+'.':'Base '+fmt(baseOf(P))+' por día. Hoy: '+fmt(metaFor(new Date()))+'.'+(P.clima_modo==='auto'?' Clima automático'+(P.ciudad?' ('+P.ciudad+')':'')+'.':'')):'';
 $('setEmail').textContent=user?user.email:'';
 $('rOn').checked=rec.on;$('rCada').value=String(rec.cada);$('rDesde').value=String(rec.desde);$('rHasta').value=String(rec.hasta);
 $('pushTest').hidden=!rec.on;
 $('pushHint').textContent=isIOS&&!standalone()?'En iPhone, los avisos con la app cerrada funcionan si la instalás (Compartir → Agregar a inicio) y la abrís desde el ícono.':'Te avisamos aunque tengas la app cerrada, solo si te falta agua para tu meta.';
-$('sErr').textContent='';$('sMsg').textContent='';$('toast').classList.remove('on');$('over').classList.add('on');
+$('sErr').textContent='';$('sMsg').textContent='';
 }
-const closeSet=()=>$('over').classList.remove('on');
-$('openSet').addEventListener('click',openSet);
-$('closeSet').addEventListener('click',closeSet);
 $('editPerfil').addEventListener('click',()=>openOb(1));
-$('over').addEventListener('click',e=>{if(e.target===$('over'))closeSet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('over').classList.contains('on'))closeSet()});
 $('rOn').addEventListener('change',()=>{$('sErr').textContent='';$('sMsg').textContent=''});
 $('sSave').addEventListener('click',async()=>{
 const de=Number($('rDesde').value),ha=Number($('rHasta').value),on=$('rOn').checked;
@@ -1197,7 +1345,7 @@ busy($('sSave'),false);
 if(error){$('sErr').textContent='No se pudo guardar. '+errEs(error);return}
 P.recordatorios=rec;check();
 if(aviso){$('sErr').textContent=aviso;$('pushTest').hidden=true;return}
-closeSet();toast(on?'Recordatorios activados':'Ajustes guardados');
+$('pushTest').hidden=!on;toast(on?'Recordatorios activados':'Recordatorios guardados');
 });
 $('pushTest').addEventListener('click',async()=>{
 $('sErr').textContent='';$('sMsg').textContent='';busy($('pushTest'),true);
@@ -1206,7 +1354,7 @@ $('sMsg').textContent=data&&data.enviados?'Listo, te mandamos un aviso de prueba
 catch(e){$('sErr').textContent=pushMsg(e)}
 busy($('pushTest'),false);
 });
-$('logout').addEventListener('click',async()=>{busy($('logout'),true);await unsubscribe();await sb.auth.signOut();busy($('logout'),false);closeSet()});
+$('logout').addEventListener('click',async()=>{busy($('logout'),true);await unsubscribe();await sb.auth.signOut();busy($('logout'),false)});
 
 const ultimo=()=>Number(lsGet('ac-ultimo-'+(user&&user.id))||0);
 const setUltimo=v=>lsSet('ac-ultimo-'+(user&&user.id),String(v));
@@ -1223,7 +1371,7 @@ $('bLater').addEventListener('click',()=>{setUltimo(Date.now());hideBanner()});
 
 let lastDay=today();
 setInterval(()=>{if(today()!==lastDay){lastDay=today();if(user)loadData().then(()=>loadClima()).then(render).catch(()=>{})}else render();check()},60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&P)loadData().then(()=>loadClima()).then(()=>{render();check()}).catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&P&&navigator.onLine)syncCola().then(()=>loadData()).then(()=>loadClima()).then(()=>{render();check()}).catch(()=>{})});
 
 let deferred=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone())$('installCard').hidden=false});
@@ -1262,7 +1410,7 @@ function route(){
 if(!splashDone||!authReady)return;
 if(recovering){show('auth');authView('new');return}
 if(user){lsSet('ac-login','1');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(!started){started=true;enter()}}
-else{started=false;P=null;logs={};HM={};ENT={};RES={dias:{},bebidas:0,total:0};recEdit=false;$('logrosScr').classList.remove('on');$('party').classList.remove('on');show('auth');authView('main');setMode('in');authNote()}
+else{started=false;P=null;logs={};HM={};ENT={};RES={dias:{},bebidas:0,total:0};recEdit=false;$('party').classList.remove('on');MD={};curTab='hoy';show('auth');authView('main');setMode('in');authNote()}
 }
 sb.auth.onAuthStateChange((ev,session)=>{
 setTimeout(()=>{
