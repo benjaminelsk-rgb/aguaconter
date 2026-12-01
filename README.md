@@ -9,6 +9,9 @@ App gratuita para contar el agua que tomás. Funciona en el navegador del celula
 - El logo funciona como medidor: primero se completa el anillo y después se llena la gota.
 - Otras bebidas (mate, té, café, jugo, leche, gaseosa y más), cada una con su porcentaje de hidratación.
 - Clima automático: según la sensación térmica máxima del día en tu ciudad (Open-Meteo), la meta sube o baja.
+- Mis recipientes: tu termo, botella o taza con su tamaño y bebida, para sumarlos de un toque.
+- Historial completo: calendario mensual, promedio, días con la meta cumplida, mejor día y bebidas más tomadas.
+- Accesos rápidos desde el ícono (Android): sumar vaso, sumar botella, ver historial.
 - Recordatorios con la app cerrada (notificaciones push), enviados por la función `recordatorios` de Supabase cada 15 minutos.
 
 ## Estructura

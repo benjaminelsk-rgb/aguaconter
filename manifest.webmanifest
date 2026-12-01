@@ -1,8 +1,9 @@
 {
   "name": "AguaConter",
   "short_name": "AguaConter",
-  "description": "Contá el agua que tomás, gratis.",
+  "description": "Contá el agua que tomás, gratis. Creada por Benjamin Elaskar.",
   "lang": "es",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -13,5 +14,25 @@
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Sumar un vaso de agua (250 ml)",
+      "short_name": "+ Vaso",
+      "url": "./?sumar=250",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Sumar una botella de agua (500 ml)",
+      "short_name": "+ Botella",
+      "url": "./?sumar=500",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Ver mi historial",
+      "short_name": "Historial",
+      "url": "./#historial",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }

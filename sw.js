@@ -1,4 +1,4 @@
-const CACHE = 'aguaconter-v5';
+const CACHE = 'aguaconter-v6';
 const SHELL = [
   './',
   'index.html',
@@ -9,8 +9,11 @@ const SHELL = [
   'icons/apple-touch-icon.png'
 ];
 
+// Siempre baja los archivos nuevos, sin usar la caché del navegador (GitHub Pages guarda 10 minutos)
+const fresh = (url) => new Request(url, { cache: 'reload', credentials: 'same-origin' });
+
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map(fresh))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -26,9 +29,10 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
 
+  // Páginas: primero la red (versión más nueva), si no hay conexión la copia guardada
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }))
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put('index.html', copy));

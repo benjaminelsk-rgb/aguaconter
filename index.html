@@ -163,6 +163,38 @@ li .dot{margin-left:2px}
 .clima b{color:var(--ink)}
 .scale{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
 .scale td{padding:4px 0;border-top:1px solid var(--line)}.scale td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.recs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.recs>button{position:relative;min-height:52px;padding:6px 14px;border-radius:14px;border:2px dashed var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:800;cursor:pointer;text-align:left;line-height:1.2}
+.recs>button.rc{border-style:solid}
+.recs>button small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
+.recs .x{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--err);color:#fff;font-size:13px;display:grid;place-items:center;border:2px solid var(--card)}
+.rechead{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.rechead .lab{margin:0}
+.recform{background:var(--bg);border-radius:16px;padding:12px;margin-top:10px}
+.recform .two{margin-bottom:8px}
+.mnav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.mnav b{flex:1;text-align:center;font-size:18px}
+.calh,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.calh span{font-size:12px;font-weight:800;color:var(--soft)}
+.cal button{aspect-ratio:1;border:0;border-radius:50%;font:inherit;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;position:relative;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--track) 0)}
+.cal button span{width:76%;height:76%;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.cal button.ok{background:var(--acc)}.cal button.ok span{background:var(--acc);color:var(--acc-ink)}
+.cal button.today{outline:2px solid var(--ink);outline-offset:2px}
+.cal button.sel{outline:3px solid var(--acc);outline-offset:2px}
+.cal button:disabled{background:transparent;color:var(--soft);cursor:default;opacity:.55}
+.cal button:disabled span{background:transparent}
+.cal i{display:block}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:18px;padding:14px}
+.stat small{display:block;color:var(--soft);font-size:13px;font-weight:700}
+.stat b{display:block;font-size:22px;line-height:1.2;margin-top:2px}
+.stat em{display:block;font-style:normal;color:var(--soft);font-size:13px}
+.bvrow{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;align-items:center;gap:10px;padding:6px 0;font-size:14px}
+.bvrow .tr{height:10px;border-radius:6px;background:var(--track);overflow:hidden}
+.bvrow .tr i{display:block;height:100%;border-radius:6px}
+.bvrow b{text-align:right;white-space:nowrap}
+.bvrow span{display:flex;align-items:center;gap:6px;font-weight:700}
+.linkbtn{display:block;width:100%;margin-top:12px}
 .credit{text-align:center;color:var(--soft);font-size:13px;margin:4px 0 0}
 .credit b{color:var(--ink)}
 .splash small{display:block;color:#A9C3DB;font-weight:600;font-size:14px;margin-top:4px;animation:up .6s ease 1.8s both}
@@ -241,6 +273,15 @@ li .dot{margin-left:2px}
 <button class="btn" type="submit">Sumar</button>
 </form>
 <p class="err" id="cErr" aria-live="polite"></p>
+<div class="rechead"><span class="lab">Mis recipientes</span><button class="link" id="recEdit" type="button" hidden>Editar</button></div>
+<div class="recs" id="recs"></div>
+<form class="recform" id="recForm" novalidate hidden>
+<div class="two"><div><label class="hint" for="rcNom" style="display:block;margin:0 0 4px">Nombre</label><input id="rcNom" type="text" maxlength="20" placeholder="Termo"></div>
+<div><label class="hint" for="rcMl" style="display:block;margin:0 0 4px">Capacidad</label><div class="unit"><input id="rcMl" type="number" inputmode="numeric" min="10" max="3000" step="10"><span>ml</span></div></div></div>
+<label class="hint" for="rcBeb" style="display:block;margin:0 0 4px">Bebida</label><select id="rcBeb"></select>
+<p class="err" id="rcErr"></p>
+<div class="row" style="margin-top:10px"><button class="btn ghost" type="button" id="rcCancel" style="flex:1">Cancelar</button><button class="btn acc" type="submit" style="flex:1">Guardar</button></div>
+</form>
 </section>
 
 <section class="card">
@@ -252,6 +293,7 @@ li .dot{margin-left:2px}
 <h2>Últimos 7 días</h2>
 <div class="week" id="week"></div>
 <p class="legend" id="weekLegend"></p>
+<button class="btn ghost linkbtn" id="openHist" type="button">Ver historial completo</button>
 </section>
 
 <section class="card install" id="installCard" hidden>
@@ -290,7 +332,7 @@ li .dot{margin-left:2px}
 <p class="hint" id="setEmail" style="margin:0 0 10px"></p>
 <button class="btn ghost" id="logout" style="width:100%">Cerrar sesión</button></div>
 <div class="f" style="margin:22px 0 0;border-top:1px solid var(--line);padding-top:16px"><span class="lab">Acerca de</span>
-<p class="hint" style="margin:0">AguaConter, versión 1.3. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p></div>
+<p class="hint" style="margin:0">AguaConter, versión 1.4. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p></div>
 </div>
 </div>
 
@@ -424,6 +466,22 @@ li .dot{margin-left:2px}
 </div>
 </div>
 
+<div class="screen" id="hist" role="dialog" aria-modal="true" aria-labelledby="hTit">
+<div class="ob-in">
+<div class="ob-top"><button class="icon-btn" id="hBack" aria-label="Volver">&#x2190;</button><h2 id="hTit" style="margin:0;flex:1;font-size:22px">Historial</h2></div>
+<section class="card">
+<div class="mnav"><button class="icon-btn" id="mPrev" aria-label="Mes anterior" style="background:var(--bg)">&#x2039;</button><b id="mTit"></b><button class="icon-btn" id="mNext" aria-label="Mes siguiente" style="background:var(--bg)">&#x203A;</button></div>
+<div class="calh"><span>lu</span><span>ma</span><span>mi</span><span>ju</span><span>vi</span><span>sá</span><span>do</span></div>
+<div class="cal" id="cal" style="margin-top:6px"></div>
+<p class="legend">El anillo muestra cuánto de la meta tomaste ese día. Lleno: meta cumplida. Tocá un día para ver el detalle.</p>
+</section>
+<section class="card" id="dayCard" hidden><h2 id="dayTit"></h2><p class="sub" id="daySub" style="margin:-6px 0 10px"></p><ul id="dayList"></ul></section>
+<div class="stats" id="stats"></div>
+<section class="card"><h2>Qué tomaste este mes</h2><div id="bevStats"></div></section>
+<p class="hint" id="hNote">La meta de cada día se calcula con tus datos actuales y el clima de ese día.</p>
+</div>
+</div>
+
 <script src="vendor/supabase.js"></script>
 <script>
 {
@@ -480,7 +538,7 @@ if(!force&&Wkey===key)return false;
 const c=lsGet('ac-clima');
 if(!force&&c){try{const j=JSON.parse(c);if(j.key===key){W=j.w;Wkey=key;return true}}catch(e){}}
 try{
-const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lon+'&daily=apparent_temperature_max&timezone=auto&past_days=6&forecast_days=1');
+const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lon+'&daily=apparent_temperature_max&timezone=auto&past_days=92&forecast_days=1');
 const j=await r.json(),w={};
 (j.daily&&j.daily.time||[]).forEach((d,i)=>{const v=j.daily.apparent_temperature_max[i];if(typeof v==='number')w[d]=v});
 W=w;Wkey=key;lsSet('ac-clima',JSON.stringify({key:key,w:w}));return true;
@@ -507,7 +565,7 @@ return 'Algo salió mal. Probá de nuevo.';
 const busy=(b,on)=>b.setAttribute('aria-busy',on?'true':'false');
 let tt=null,lastAdd=null;
 function toast(t,undo){$('toastTxt').textContent=t;$('undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
-function show(which){$('app').hidden=which!=='app';$('auth').classList.toggle('on',which==='auth');$('ob').classList.toggle('on',which==='ob')}
+function show(which){$('app').hidden=which!=='app';$('auth').classList.toggle('on',which==='auth');$('ob').classList.toggle('on',which==='ob');if(which!=='app')$('hist').classList.remove('on')}
 
 let bev=lsGet('ac-bebida')||'agua';if(!BK[bev])bev='agua';
 function renderBev(){
@@ -572,15 +630,16 @@ show('none');
 try{await loadData()}catch(e){toast(errEs(e))}
 if(!P)openOb(0);
 else if((P.form_v||1)<FORM_V)openOb(0,true);
-else{show('app');renderBev();render();check();syncPush();loadClima().then(ok=>{if(ok){render();check()}})}
+else{show('app');renderBev();renderRec();render();check();syncPush();afterEnter();loadClima().then(ok=>{if(ok){render();check()}})}
 }
 
-async function add(ml){
-const k=today(),b=BK[bev],h=Math.round(ml*b.p/100),tmp='tmp'+Date.now(),e={id:tmp,ml:ml,h:h,b:bev,t:Date.now()};
+async function add(ml,bk){
+bk=BK[bk]?bk:bev;
+const k=today(),b=BK[bk],h=Math.round(ml*b.p/100),tmp='tmp'+Date.now(),e={id:tmp,ml:ml,h:h,b:bk,t:Date.now()};
 (logs[k]=logs[k]||[]).push(e);setUltimo(Date.now());render();hideBanner();
 try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
-toast('Sumaste '+fmt(ml)+(bev==='agua'?'':' de '+b.n.toLowerCase()),true);lastAdd={k:k,id:tmp};
-const {data,error}=await sb.from('registros').insert({ml:ml,hidrata:h,bebida:bev,tomado_en:new Date(e.t).toISOString()}).select('id').single();
+toast('Sumaste '+fmt(ml)+(bk==='agua'?'':' de '+b.n.toLowerCase()),true);lastAdd={k:k,id:tmp};HM={};
+const {data,error}=await sb.from('registros').insert({ml:ml,hidrata:h,bebida:bk,tomado_en:new Date(e.t).toISOString()}).select('id').single();
 if(error){logs[k]=logs[k].filter(x=>x!==e);render();toast('No se pudo guardar. '+errEs(error));return}
 e.id=data.id;if(lastAdd&&lastAdd.id===tmp)lastAdd.id=data.id;
 if(e.del)del(k,data.id);
@@ -588,7 +647,7 @@ if(e.del)del(k,data.id);
 async function del(k,id){
 const e=(logs[k]||[]).find(x=>String(x.id)===String(id));if(!e)return;
 if(String(id).startsWith('tmp')){e.del=true;logs[k]=logs[k].filter(x=>x!==e);render();return}
-logs[k]=logs[k].filter(x=>x!==e);render();
+logs[k]=logs[k].filter(x=>x!==e);render();HM={};
 const {error}=await sb.from('registros').delete().eq('id',id);
 if(error){logs[k].push(e);render();toast('No se pudo borrar. '+errEs(error))}
 }
@@ -599,6 +658,112 @@ $('cErr').textContent='';$('cMl').value='';$('cMl').blur();add(Math.round(v))});
 $('cMl').addEventListener('input',()=>$('cErr').textContent='');
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)del(today(),b.dataset.del)});
 $('undo').addEventListener('click',()=>{if(lastAdd){del(lastAdd.k,lastAdd.id);lastAdd=null}$('toast').classList.remove('on')});
+
+// ---- Mis recipientes ----
+let recEdit=false;
+$('rcBeb').innerHTML='<option value="">La bebida que tenga elegida</option>'+BEB.map(b=>'<option value="'+b.k+'">'+b.n+'</option>').join('');
+const recs=()=>(P&&Array.isArray(P.recipientes))?P.recipientes:[];
+function renderRec(){
+const L=recs();
+$('recEdit').hidden=!L.length;$('recEdit').textContent=recEdit?'Listo':'Editar';
+$('recs').innerHTML=L.map(r=>{const b=r.b&&BK[r.b];
+return '<button type="button" class="rc" data-r="'+esc(r.id)+'" aria-label="'+(recEdit?'Borrar ':'Sumar ')+esc(r.n)+'">'+(recEdit?'<span class="x" aria-hidden="true">&#x2715;</span>':'')+'+ '+esc(r.n)+'<small>'+fmt(r.ml)+(b?' · '+b.n:'')+'</small></button>'}).join('')
++(L.length<12&&!recEdit?'<button type="button" id="recNew">+ Agregar<small>tu termo, botella, taza…</small></button>':'');
+}
+async function saveRecs(L){
+const prev=P.recipientes;P.recipientes=L;renderRec();
+const {error}=await sb.from('perfiles').update({recipientes:L,actualizado:new Date().toISOString()}).eq('user_id',user.id);
+if(error){P.recipientes=prev;renderRec();toast('No se pudo guardar. '+errEs(error));return false}
+return true;
+}
+$('recs').addEventListener('click',async e=>{
+if(e.target.closest('#recNew')){$('recForm').hidden=false;$('rcNom').value='';$('rcMl').value='';$('rcBeb').value=bev==='agua'?'':bev;$('rcErr').textContent='';$('rcNom').focus();return}
+const b=e.target.closest('[data-r]');if(!b)return;
+const r=recs().find(x=>String(x.id)===b.dataset.r);if(!r)return;
+if(recEdit){await saveRecs(recs().filter(x=>x!==r));if(!recs().length){recEdit=false;renderRec()}return}
+add(Number(r.ml),r.b||bev);
+});
+$('recEdit').addEventListener('click',()=>{recEdit=!recEdit;$('recForm').hidden=true;renderRec()});
+$('rcCancel').addEventListener('click',()=>{$('recForm').hidden=true});
+['rcNom','rcMl'].forEach(id=>$(id).addEventListener('input',()=>$('rcErr').textContent=''));
+$('recForm').addEventListener('submit',async e=>{
+e.preventDefault();
+const n=$('rcNom').value.trim().slice(0,20),ml=Math.round(Number($('rcMl').value)),bb=$('rcBeb').value;
+if(!n){$('rcErr').textContent='Ponele un nombre, por ejemplo "Termo".';return}
+if(!ml||ml<10||ml>3000){$('rcErr').textContent='La capacidad tiene que estar entre 10 y 3.000 ml.';return}
+const ok=await saveRecs(recs().concat([{id:Date.now().toString(36),n:n,ml:ml,b:bb||null}]));
+if(ok){$('recForm').hidden=true;toast('Guardaste "'+n+'"')}
+});
+
+// ---- Historial ----
+let HM={},hY=0,hM=0,hSel=null;
+async function monthData(y,m){
+const k=y+'-'+m;if(HM[k])return HM[k];
+const a=new Date(y,m,1),b=new Date(y,m+1,1);
+const {data,error}=await sb.from('registros').select('ml,hidrata,bebida,tomado_en').eq('user_id',user.id).gte('tomado_en',a.toISOString()).lt('tomado_en',b.toISOString()).order('tomado_en');
+if(error)throw error;
+const d={};(data||[]).forEach(r=>{const t=new Date(r.tomado_en),kk=keyOf(t);(d[kk]=d[kk]||[]).push({ml:r.ml,h:r.hidrata,b:r.bebida,t:t.getTime()})});
+return HM[k]=d;
+}
+function openHist(){const n=new Date();hY=n.getFullYear();hM=n.getMonth();hSel=null;$('over').classList.remove('on');$('hist').classList.add('on');$('hist').scrollTop=0;if(location.hash!=='#historial')history.replaceState(null,'','#historial');renderHist()}
+function closeHist(){$('hist').classList.remove('on');if(location.hash==='#historial')history.replaceState(null,'',location.pathname)}
+async function renderHist(){
+const n=new Date(),first=new Date(hY,hM,1),last=new Date(hY,hM+1,0);
+const mt=first.toLocaleDateString('es-AR',{month:'long',year:'numeric'});$('mTit').textContent=mt.charAt(0).toUpperCase()+mt.slice(1);
+$('mNext').disabled=hY>n.getFullYear()||(hY===n.getFullYear()&&hM>=n.getMonth());
+$('mNext').style.visibility=$('mNext').disabled?'hidden':'visible';
+$('cal').innerHTML='<p class="hint" style="grid-column:1/-1">Cargando…</p>';
+let d;try{d=await monthData(hY,hM)}catch(e){$('cal').innerHTML='<p class="err" style="grid-column:1/-1">'+esc(errEs(e))+'</p>';return}
+const startPad=(first.getDay()+6)%7,cells=[];
+for(let i=0;i<startPad;i++)cells.push('<i></i>');
+const creado=user&&user.created_at?new Date(user.created_at):first;const c0=new Date(creado.getFullYear(),creado.getMonth(),creado.getDate());
+let tot=0,cnt=0,met=0,best=null;const byB={};
+for(let day=1;day<=last.getDate();day++){
+const dt=new Date(hY,hM,day),k=keyOf(dt),L=d[k]||[],v=sum(L),m=metaFor(dt),fut=dt>n,isT=k===today();
+const p=Math.min(100,Math.round(v/m*100));
+if(!fut&&dt>=c0){cnt++;tot+=v;if(v>=m)met++;if(!best||v>best.v)best={v:v,dt:dt}}
+L.forEach(x=>{byB[x.b]=(byB[x.b]||0)+x.ml});
+cells.push('<button type="button" data-k="'+k+'" style="--p:'+p+'" class="'+(v>=m&&v>0?'ok ':'')+(isT?'today ':'')+(hSel===k?'sel':'')+'"'+(fut?' disabled':'')+' aria-label="'+dt.toLocaleDateString('es-AR',{weekday:'long',day:'numeric'})+': '+fmt(v)+' de '+fmt(m)+'"><span>'+day+'</span></button>');
+}
+$('cal').innerHTML=cells.join('');
+const prom=cnt?tot/cnt:0;
+$('stats').innerHTML=[
+['Promedio por día',fmt(prom),cnt?'en '+cnt+' día'+(cnt>1?'s':''):'sin datos todavía'],
+['Meta cumplida',met+' de '+cnt,cnt?Math.round(met/cnt*100)+'% de los días':''],
+['Mejor día',best&&best.v?fmt(best.v):'—',best&&best.v?best.dt.toLocaleDateString('es-AR',{weekday:'long',day:'numeric'}):''],
+['Total del mes',tot>=1000?(tot/1000).toLocaleString('es-AR',{maximumFractionDigits:1})+' L':fmt(tot),'que cuentan como agua']
+].map(x=>'<div class="stat"><small>'+x[0]+'</small><b>'+x[1]+'</b><em>'+esc(x[2])+'</em></div>').join('');
+const tb=Object.values(byB).reduce((a,b)=>a+b,0);
+const rows=Object.entries(byB).sort((a,b)=>b[1]-a[1]);
+$('bevStats').innerHTML=rows.length?rows.map(([k,v])=>{const b=BK[k]||BK.agua,pc=Math.round(v/tb*100);
+return '<div class="bvrow"><span><i class="dot" style="background:'+b.c+'"></i>'+b.n+'</span><div class="tr"><i style="width:'+pc+'%;background:'+b.c+'"></i></div><b>'+pc+'%</b></div>'}).join(''):'<p class="empty" style="margin:0">Todavía no hay registros este mes.</p>';
+showDay(d);
+}
+function showDay(d){
+if(!hSel||!hSel.startsWith(hY+'-'+pad(hM+1))){$('dayCard').hidden=true;return}
+const [y,mo,da]=hSel.split('-').map(Number),dt=new Date(y,mo-1,da),L=(d[hSel]||[]).slice().sort((a,b)=>a.t-b.t),v=sum(L),m=metaFor(dt);
+$('dayCard').hidden=false;
+$('dayTit').textContent=dt.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+$('daySub').textContent=fmt(v)+' de '+fmt(m)+(v>=m&&v>0?' · meta cumplida':'');
+$('dayList').innerHTML=L.length?L.map(x=>{const t=new Date(x.t),b=BK[x.b]||BK.agua;
+return '<li><span class="t">'+pad(t.getHours())+':'+pad(t.getMinutes())+'</span><span class="dot" style="background:'+b.c+'"></span><span class="ml">'+fmt(x.ml)+(x.b==='agua'?'':'<small>'+b.n+(x.h!==x.ml?' · suma '+fmt(x.h):'')+'</small>')+'</span></li>'}).join(''):'<li class="empty">Ese día no registraste nada.</li>';
+}
+$('cal').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;hSel=b.dataset.k;
+document.querySelectorAll('#cal button.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');showDay(await monthData(hY,hM));$('dayCard').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('mPrev').addEventListener('click',()=>{hM--;if(hM<0){hM=11;hY--}hSel=null;renderHist()});
+$('mNext').addEventListener('click',()=>{hM++;if(hM>11){hM=0;hY++}hSel=null;renderHist()});
+$('openHist').addEventListener('click',openHist);
+$('hBack').addEventListener('click',closeHist);
+window.addEventListener('hashchange',()=>{if(location.hash==='#historial'&&P&&!$('hist').classList.contains('on'))openHist();else if(location.hash!=='#historial'&&$('hist').classList.contains('on'))$('hist').classList.remove('on')});
+
+// ---- Accesos rápidos (atajos del ícono) ----
+const QS=new URLSearchParams(location.search);
+let pendAdd=Math.round(Number(QS.get('sumar'))||0);if(pendAdd<10||pendAdd>3000)pendAdd=0;
+if(QS.has('sumar'))history.replaceState(null,'',location.pathname+location.hash);
+function afterEnter(){
+if(pendAdd){const ml=pendAdd;pendAdd=0;add(ml,'agua')}
+if(location.hash==='#historial')openHist();
+}
 
 let mode='in';
 function setMode(m){
@@ -781,7 +946,7 @@ busy($('obNext'),true);
 const {data,error}=await sb.from('perfiles').upsert(row).select().single();
 busy($('obNext'),false);
 if(error){$('obErr').textContent='No se pudo guardar. '+errEs(error);return}
-P=data;Wkey='';show('app');renderBev();render();check();syncPush();loadClima(P).then(ok=>{if(ok){render();check()}});
+P=data;Wkey='';HM={};show('app');renderBev();renderRec();render();check();syncPush();afterEnter();loadClima(P).then(ok=>{if(ok){render();check()}});
 });
 $('obBack').addEventListener('click',()=>{if(step>0)go(step-1);else if(P&&(P.form_v||1)>=FORM_V){show('app')}});
 
@@ -875,7 +1040,14 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
 if(isIOS&&!standalone()){$('installCard').hidden=false;$('installTxt').textContent='En Safari tocá Compartir y después "Agregar a inicio".';$('installBtn').hidden=true}
 $('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installCard').hidden=true});
 window.addEventListener('appinstalled',()=>$('installCard').hidden=true);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){
+const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
+navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
+}).catch(()=>{});
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||reloaded)return;reloaded=true;
+if($('ob').classList.contains('on')||$('recForm')&&!$('recForm').hidden)return;location.reload()});
+}
 
 const inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(navigator.userAgent);
 function authNote(){
@@ -900,7 +1072,7 @@ function route(){
 if(!splashDone||!authReady)return;
 if(recovering){show('auth');authView('new');return}
 if(user){lsSet('ac-login','1');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(!started){started=true;enter()}}
-else{started=false;P=null;logs={};show('auth');authView('main');setMode('in');authNote()}
+else{started=false;P=null;logs={};HM={};recEdit=false;show('auth');authView('main');setMode('in');authNote()}
 }
 sb.auth.onAuthStateChange((ev,session)=>{
 setTimeout(()=>{
