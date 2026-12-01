@@ -1,4 +1,4 @@
-const CACHE = 'aguaconter-v1';
+const CACHE = 'aguaconter-v2';
 const SHELL = [
   './',
   'index.html',
@@ -47,6 +47,21 @@ self.addEventListener('fetch', (e) => {
       }
       return res;
     }))
+  );
+});
+
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(
+    self.registration.showNotification(d.title || 'AguaConter', {
+      body: d.body || 'Hora de tomar agua',
+      icon: 'icons/icon-192.png',
+      badge: 'icons/icon-192.png',
+      tag: d.tag || 'agua',
+      renotify: true,
+      vibrate: [80, 40, 80]
+    })
   );
 });
 

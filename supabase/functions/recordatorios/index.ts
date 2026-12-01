@@ -1,0 +1,121 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import webpush from "npm:web-push@3.6.7";
+import { createClient } from "npm:@supabase/supabase-js@2.119.2";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (b: unknown, status = 200) =>
+  new Response(JSON.stringify(b), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+
+const r50 = (n: number) => Math.round(n / 50) * 50;
+const EMB: Record<string, number> = { no: 0, embarazo: 300, lactancia: 700 };
+
+// Misma fórmula que la app (index.html)
+function metaDelDia(p: any, dow: number): number {
+  if (p.limite_medico && p.meta_medica) return p.meta_medica;
+  const f = p.edad <= 30 ? 40 : p.edad <= 55 ? 35 : 30;
+  const ref = p.sexo === "mujer" ? 2000 : p.sexo === "hombre" ? 2500 : 2250;
+  const base = r50((Number(p.peso) * f + ref) / 2 + p.actividad + p.clima + (EMB[p.embarazo] || 0)) + (p.ajuste || 0);
+  const min = p.entrena ? Number(p.rutina?.[dow]) || 0 : 0;
+  const extra = Math.round(min / 30) * (Number(p.intensidad?.[dow]) || 350);
+  return Math.max(500, base + extra);
+}
+
+// Hora local, día de la semana y medianoche local (en UTC) para una zona horaria
+function local(tz: string, now: Date) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+    }).formatToParts(now).map((x) => [x.type, x.value]),
+  );
+  const asUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+  const offset = asUTC - Math.floor(now.getTime() / 1000) * 1000;
+  const midnight = Date.UTC(+parts.year, +parts.month - 1, +parts.day) - offset;
+  const dow = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day)).getUTCDay();
+  return { hour: +parts.hour + +parts.minute / 60, dow, midnight };
+}
+
+const fmt = (n: number) => Math.round(n).toLocaleString("es-AR");
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+
+  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+    auth: { persistSession: false },
+  });
+  const { data: cfg, error: cfgErr } = await sb.rpc("config_recordatorios");
+  if (cfgErr || !cfg?.vapid_private) return json({ error: "config" }, 500);
+  webpush.setVapidDetails("https://benjaminelsk-rgb.github.io/aguaconter/", cfg.vapid_public, cfg.vapid_private);
+
+  async function enviar(userId: string, payload: Record<string, unknown>) {
+    const { data: subs } = await sb.from("push_subs").select("id,endpoint,p256dh,auth").eq("user_id", userId);
+    let ok = 0;
+    for (const s of subs || []) {
+      try {
+        await webpush.sendNotification(
+          { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+          JSON.stringify(payload),
+          { TTL: 3600, urgency: "normal" },
+        );
+        ok++;
+      } catch (e: any) {
+        if (e?.statusCode === 404 || e?.statusCode === 410) await sb.from("push_subs").delete().eq("id", s.id);
+        else console.error("push error", e?.statusCode, e?.body || String(e));
+      }
+    }
+    return { dispositivos: (subs || []).length, enviados: ok };
+  }
+
+  // Modo prueba: lo pide la persona desde la app con su sesión
+  const cronOk = req.headers.get("x-cron-secret") === cfg.cron_secret;
+  if (!cronOk) {
+    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+    const { data: u } = await sb.auth.getUser(token);
+    if (!u?.user) return json({ error: "no autorizado" }, 401);
+    const r = await enviar(u.user.id, {
+      title: "AguaConter",
+      body: "Así se van a ver tus recordatorios para tomar agua.",
+      tag: "agua-prueba",
+    });
+    return json(r);
+  }
+
+  // Modo automático (cada 15 minutos)
+  const now = new Date();
+  const { data: perfiles, error } = await sb.from("perfiles").select("*").eq("recordatorios->>on", "true");
+  if (error) return json({ error: error.message }, 500);
+  let avisos = 0;
+  for (const p of perfiles || []) {
+    try {
+      const rec = p.recordatorios || {};
+      const L = local(p.tz || "America/Argentina/Buenos_Aires", now);
+      if (L.hour < (rec.desde ?? 8) || L.hour >= (rec.hasta ?? 22)) continue;
+      const { data: regs } = await sb.from("registros").select("hidrata,tomado_en")
+        .eq("user_id", p.user_id).gte("tomado_en", new Date(L.midnight).toISOString());
+      const total = (regs || []).reduce((t, r) => t + r.hidrata, 0);
+      const meta = metaDelDia(p, L.dow);
+      if (total >= meta) continue;
+      const ultimoTrago = Math.max(0, ...(regs || []).map((r) => new Date(r.tomado_en).getTime()));
+      const ultimoAviso = p.ultimo_aviso ? new Date(p.ultimo_aviso).getTime() : 0;
+      const inicio = L.midnight + (rec.desde ?? 8) * 3600000;
+      const base = Math.max(ultimoTrago, ultimoAviso, inicio);
+      if (now.getTime() - base < (rec.cada ?? 2) * 3600000 - 60000) continue;
+      const r = await enviar(p.user_id, {
+        title: "Hora de tomar agua",
+        body: `Llevás ${fmt(total)} de ${fmt(meta)} ml. Te faltan ${fmt(meta - total)} ml.`,
+        tag: "agua",
+      });
+      if (r.enviados > 0) {
+        avisos++;
+        await sb.from("perfiles").update({ ultimo_aviso: now.toISOString() }).eq("user_id", p.user_id);
+      }
+    } catch (e) {
+      console.error("perfil", p.user_id, String(e));
+    }
+  }
+  return json({ revisados: (perfiles || []).length, avisos });
+});

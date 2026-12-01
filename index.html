@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D2B4E">
 <meta name="description" content="AguaConter: contá el agua que tomás, gratis.">
+<meta name="author" content="Benjamin Elaskar">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AguaConter">
@@ -119,7 +120,7 @@ li button{width:44px;height:44px;border:0;background:transparent;color:var(--sof
 .res .big{font-size:clamp(40px,12vw,54px);font-weight:800;line-height:1;margin:4px 0}
 .res table{width:100%;border-collapse:collapse;margin-top:6px;text-align:left}
 .res td{padding:8px 0;border-top:1px solid var(--line)}
-.res td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.res td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:12px;vertical-align:middle}
 .res td small{color:var(--soft);display:block;font-size:13px}
 .ob-nav{display:flex;gap:10px;margin-top:18px}
 .auth .logo{display:flex;align-items:center;gap:10px;margin:8px 0 28px;font-weight:800;font-size:22px}
@@ -128,6 +129,27 @@ li button{width:44px;height:44px;border:0;background:transparent;color:var(--sof
 .tabs button[aria-selected=true]{background:var(--acc);color:var(--acc-ink)}
 .pw{position:relative}.pw input{padding-right:64px}
 .pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);height:40px;border:0;background:transparent;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;padding:0 10px}
+.bev{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px 12px;padding:2px 18px 6px;scrollbar-width:none}
+.bev::-webkit-scrollbar{display:none}
+.bev button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.bev button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--card)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.bevnote{font-size:13px;color:var(--soft);margin:-4px 0 12px;min-height:0}
+.bevnote:empty{display:none}
+li .ml small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
+li .dot{margin-left:2px}
+.pace{font-size:14px;margin:6px 0 0;font-weight:700}
+.pace.ok{color:var(--ok)}.pace.low{color:var(--soft)}
+.stepper{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.stepper button{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:24px;font-weight:800;cursor:pointer}
+.stepper span{min-width:110px;text-align:center;font-weight:800}
+.rut .r{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:10px 0!important}
+.rut .r b{grid-column:1/-1;width:auto!important}
+.rut .r .sel{display:contents}
+.note{background:var(--card);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--soft);margin:0 0 16px}
+.credit{text-align:center;color:var(--soft);font-size:13px;margin:4px 0 0}
+.credit b{color:var(--ink)}
+.splash small{display:block;color:#A9C3DB;font-weight:600;font-size:14px;margin-top:4px;animation:up .6s ease 1.8s both}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 .splash{position:fixed;inset:0;background:#0D2B4E;z-index:30;display:grid;place-items:center;transition:opacity .45s}
 .splash.out{opacity:0;pointer-events:none}
@@ -158,7 +180,7 @@ li button{width:44px;height:44px;border:0;background:transparent;color:var(--sof
 <g clip-path="url(#sc)"><path class="sp-water" d="M-24,0 Q-12,-5 0,0 Q12,5 24,0 L24,70 L-24,70 Z" fill="#4DD0E1"/></g>
 </g>
 </svg>
-<p>AguaConter</p>
+<p>AguaConter<small>por Benjamin Elaskar</small></p>
 </div>
 </div>
 
@@ -183,14 +205,19 @@ li button{width:44px;height:44px;border:0;background:transparent;color:var(--sof
 <p class="tot" id="tot">0 ml</p>
 <p class="sub" id="metaTxt">de 2.000 ml</p>
 <span class="pill" id="status">Completando el anillo</span>
+<p class="pace" id="pace"></p>
 <p class="day" id="dayTxt"></p>
 </section>
 
 <section class="card">
-<h2>Sumar agua</h2>
+<h2 id="addTit">Sumar agua</h2>
+<div class="bev" id="bev" role="group" aria-label="Elegí la bebida"></div>
+<p class="bevnote" id="bevNote"></p>
 <div class="quick">
 <button class="q main" data-ml="250">+ Vaso<small>250 ml</small></button>
 <button class="q" data-ml="500">+ Botella<small>500 ml</small></button>
+<button class="q" data-ml="700">+ Botella<small>700 ml</small></button>
+<button class="q" data-ml="1000">+ Litro<small>1.000 ml</small></button>
 </div>
 <form class="custom" id="cForm" novalidate>
 <div class="unit" style="flex:1"><input id="cMl" type="number" inputmode="numeric" min="10" max="3000" step="10" placeholder="Otra cantidad" aria-label="Otra cantidad en mililitros"><span>ml</span></div>
@@ -216,6 +243,7 @@ li button{width:44px;height:44px;border:0;background:transparent;color:var(--sof
 </section>
 
 <p class="foot">Tus datos se guardan en tu cuenta y solo los ves vos.</p>
+<p class="credit">AguaConter · Creada por <b>Benjamin Elaskar</b></p>
 </div>
 
 <div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="undo">Deshacer</button></div>
@@ -230,12 +258,15 @@ li button{width:44px;height:44px;border:0;background:transparent;color:var(--sof
 <div class="row"><label for="rCada" style="font-weight:700;white-space:nowrap">Cada</label>
 <select id="rCada"><option value="1">1 hora</option><option value="1.5">1 hora y media</option><option value="2">2 horas</option><option value="3">3 horas</option></select></div>
 <div class="row" style="margin-top:8px"><label for="rDesde" style="font-weight:700">De</label><select id="rDesde"></select><label for="rHasta" style="font-weight:700">a</label><select id="rHasta"></select></div>
-<p class="hint">Por ahora el aviso aparece mientras la app está abierta.</p>
-<p class="err" id="sErr"></p></div>
+<p class="hint" id="pushHint">Te avisamos aunque tengas la app cerrada, solo si te falta agua para tu meta.</p>
+<button class="btn ghost" id="pushTest" type="button" style="width:100%;margin-top:10px" hidden>Probar un aviso</button>
+<p class="err" id="sErr"></p><p class="msg" id="sMsg"></p></div>
 <button class="btn acc wide" id="sSave">Guardar</button>
 <div class="f" style="margin:22px 0 0;border-top:1px solid var(--line);padding-top:16px"><span class="lab">Tu cuenta</span>
 <p class="hint" id="setEmail" style="margin:0 0 10px"></p>
 <button class="btn ghost" id="logout" style="width:100%">Cerrar sesión</button></div>
+<div class="f" style="margin:22px 0 0;border-top:1px solid var(--line);padding-top:16px"><span class="lab">Acerca de</span>
+<p class="hint" style="margin:0">AguaConter, versión 1.1. Creada por <b style="color:var(--ink)">Benjamin Elaskar</b>. Gratis y sin publicidad.</p></div>
 </div>
 </div>
 
@@ -282,42 +313,70 @@ li button{width:44px;height:44px;border:0;background:transparent;color:var(--sof
 
 <div class="screen" id="ob" role="dialog" aria-modal="true" aria-label="Calcular tu meta de agua">
 <div class="ob-in">
-<div class="ob-top"><button class="icon-btn" id="obBack" aria-label="Volver">&#x2190;</button><div class="bars" id="obBars"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="ob-top"><button class="icon-btn" id="obBack" aria-label="Volver">&#x2190;</button><div class="bars" id="obBars" style="grid-template-columns:repeat(6,1fr)"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
 <section class="step" data-s="0">
 <h2>Calculemos cuánta agua necesitás</h2>
-<p>Son cuatro preguntas cortas. Con tus respuestas armamos una meta para cada día de la semana.</p>
-<div class="f"><label for="oNombre">¿Cómo te llamás? (opcional)</label><input id="oNombre" type="text" autocomplete="given-name" maxlength="30" placeholder="Vicki"></div>
+<p>Son cinco pasos cortos. Con tus respuestas armamos una meta para cada día de la semana.</p>
+<p class="note" id="obUpd" hidden>Agregamos preguntas nuevas para que tu meta sea más precisa. Revisá tus datos y completá lo que falta.</p>
+<div class="f"><label for="oNombre">¿Cómo te llamás? (opcional)</label><input id="oNombre" type="text" autocomplete="given-name" maxlength="30"></div>
 </section>
+
 <section class="step" data-s="1" hidden>
 <h2>Sobre vos</h2>
-<p>Tu peso y tu edad son lo que más influye en la cantidad de agua.</p>
+<p>Tu peso y tu edad son lo que más influye en la cantidad de agua que necesitás.</p>
 <div class="f"><span class="lab">Sexo</span><div class="chips" data-k="sexo"><button type="button" data-v="mujer">Mujer</button><button type="button" data-v="hombre">Hombre</button><button type="button" data-v="otro">Prefiero no decir</button></div></div>
 <div class="two">
-<div class="f"><label for="oEdad">Edad</label><div class="unit"><input id="oEdad" type="number" inputmode="numeric" min="12" max="100" placeholder="30"><span>años</span></div></div>
-<div class="f"><label for="oPeso">Peso</label><div class="unit"><input id="oPeso" type="number" inputmode="decimal" min="25" max="250" placeholder="65"><span>kg</span></div></div>
+<div class="f"><label for="oEdad">Edad</label><div class="unit"><input id="oEdad" type="number" inputmode="numeric" min="12" max="100"><span>años</span></div></div>
+<div class="f"><label for="oPeso">Peso</label><div class="unit"><input id="oPeso" type="number" inputmode="decimal" min="25" max="250" step="0.1"><span>kg</span></div></div>
 </div>
 </section>
+
 <section class="step" data-s="2" hidden>
+<h2>Tu salud</h2>
+<p>Algunas situaciones cambian cuánta agua conviene tomar.</p>
+<div class="f"><span class="lab">¿Algún médico te indicó limitar o controlar cuánto líquido tomás?</span><div class="chips" data-k="limite"><button type="button" data-v="no">No</button><button type="button" data-v="si">Sí</button></div>
+<p class="hint">Pasa, por ejemplo, con algunos problemas de riñón o de corazón.</p></div>
+<div class="f" id="medBox" hidden><label for="oMedica">¿Cuántos ml por día te indicó?</label><div class="unit"><input id="oMedica" type="number" inputmode="numeric" min="500" max="6000" step="50"><span>ml</span></div>
+<p class="hint">Vamos a usar exactamente esa cantidad como tu meta, sin sumarle nada.</p></div>
+<div class="f" id="embBox" hidden><span class="lab">¿Estás embarazada o dando el pecho?</span><div class="chips" data-k="embarazo"><button type="button" data-v="no">No</button><button type="button" data-v="embarazo">Embarazada</button><button type="button" data-v="lactancia">Dando el pecho</button></div></div>
+</section>
+
+<section class="step" data-s="3" hidden>
 <h2>Tu día a día</h2>
 <p>Sin contar el entrenamiento, ¿cómo es un día normal tuyo?</p>
 <div class="f"><span class="lab">Actividad diaria</span><div class="chips col1" data-k="actividad">
 <button type="button" data-v="0">Paso la mayor parte sentado/a<small>Oficina, estudio, casa</small></button>
 <button type="button" data-v="250">Me muevo bastante<small>Camino, estoy de pie, voy y vengo</small></button>
 <button type="button" data-v="500">Hago trabajo físico<small>Cargo peso, construcción, reparto</small></button></div></div>
-<div class="f"><span class="lab">¿Pasás mucho tiempo con calor o al sol?</span><div class="chips" data-k="calor"><button type="button" data-v="500">Sí</button><button type="button" data-v="0">No</button></div></div>
+<div class="f"><span class="lab">¿Cómo es el clima donde pasás el día?</span><div class="chips col1" data-k="clima">
+<button type="button" data-v="0">Templado o fresco<small>Con aire acondicionado o sin mucho calor</small></button>
+<button type="button" data-v="300">Caluroso<small>Verano, transpirás algo durante el día</small></button>
+<button type="button" data-v="600">Muy caluroso o al sol<small>Calor fuerte, humedad o trabajo al aire libre</small></button></div></div>
+<div class="f"><span class="lab">Tu horario</span>
+<div class="two"><div><label for="oDesp" class="hint" style="display:block;margin:0 0 4px">Me levanto a las</label><select id="oDesp"></select></div>
+<div><label for="oDuer" class="hint" style="display:block;margin:0 0 4px">Me acuesto a las</label><select id="oDuer"></select></div></div>
+<p class="hint">Con tu horario repartimos la meta durante el día y ajustamos los recordatorios.</p></div>
 </section>
-<section class="step" data-s="3" hidden>
-<h2>Tu entrenamiento</h2>
-<p>Los días que entrenás tu meta sube. Los días de descanso vuelve a la base.</p>
-<div class="f"><span class="lab">¿Entrenás o hacés deporte?</span><div class="chips" data-k="entrena"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button></div></div>
-<div id="rutBox" hidden><span class="lab">¿Cuánto entrenás cada día?</span><div class="rut" id="rut"></div></div>
-</section>
+
 <section class="step" data-s="4" hidden>
+<h2>Tu entrenamiento</h2>
+<p>Los días que entrenás tu meta sube según cuánto tiempo y qué tan fuerte. Los días de descanso vuelve a la base.</p>
+<div class="f"><span class="lab">¿Entrenás o hacés deporte?</span><div class="chips" data-k="entrena"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button></div></div>
+<div id="rutBox" hidden>
+<p class="note"><b style="color:var(--ink)">Suave:</b> caminar, yoga, estiramiento. <b style="color:var(--ink)">Moderado:</b> gimnasio, bici, trote. <b style="color:var(--ink)">Intenso:</b> fútbol, running fuerte, crossfit, entrenar con mucho calor.</p>
+<span class="lab">¿Cuánto entrenás cada día?</span><div class="rut" id="rut"></div></div>
+</section>
+
+<section class="step" data-s="5" hidden>
 <h2 id="resTit">Tu meta de agua</h2>
-<div class="res"><p class="sub" style="margin:0">Meta base por día</p><p class="big" id="resBase">2.200 ml</p><p class="sub" style="margin:0">Según tu peso, edad, sexo y actividad diaria.</p></div>
-<div class="res" style="text-align:left;padding:10px 18px"><table><tbody id="resDays"></tbody></table></div>
+<div class="res"><p class="sub" style="margin:0" id="resLab">Meta base por día</p><p class="big" id="resBase">2.200 ml</p><p class="sub" style="margin:0" id="resDesc">Según tus respuestas.</p>
+<div id="ajBox"><div class="stepper"><button type="button" id="ajMenos" aria-label="Bajar la meta 250 ml">&minus;</button><span id="ajTxt">Sin ajuste</span><button type="button" id="ajMas" aria-label="Subir la meta 250 ml">+</button></div>
+<p class="hint" style="margin-top:8px">Si sentís que es mucho o poco, ajustala de a 250 ml.</p></div></div>
+<div class="res" id="resDaysBox" style="text-align:left;padding:10px 18px"><table><tbody id="resDays"></tbody></table></div>
 <p class="hint">Es una estimación general a partir de tus datos y no reemplaza la indicación de un profesional de la salud. Podés cambiar tus datos cuando quieras desde Ajustes.</p>
 </section>
+
 <p class="err" id="obErr" aria-live="polite"></p>
 <div class="ob-nav"><button class="btn acc wide" id="obNext">Siguiente</button></div>
 </div>
@@ -328,10 +387,24 @@ li button{width:44px;height:44px;border:0;background:transparent;color:var(--sof
 {
 const SB_URL='https://nxmulcgcotfzukuevmjb.supabase.co';
 const SB_KEY='sb_publishable_vf2YNw2BFEmZVnx50z_2AA_8I2-IbiT';
+const VAPID='BDns0KZFkaQak2_0ZUoHqrHEaWQpN3VBteSr-_tFt7YiUP0lEhRpKgXJCoKX6-N0CtzdBYTYclSkFs4HAu9XEwI';
+const FORM_V=2;
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const C=289,$=id=>document.getElementById(id);
 const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],ORDER=[1,2,3,4,5,6,0];
 const DEF_REC={on:false,cada:2,desde:8,hasta:22};
+const BEB=[
+{k:'agua',n:'Agua',p:100,c:'#29B6F6'},
+{k:'mate',n:'Mate',p:90,c:'#7CB342'},
+{k:'te',n:'Té',p:90,c:'#C0A062'},
+{k:'cafe',n:'Café',p:80,c:'#8D6E63'},
+{k:'jugo',n:'Jugo',p:85,c:'#FFA726'},
+{k:'leche',n:'Leche',p:90,c:'#E0E0E0'},
+{k:'saborizada',n:'Agua saborizada',p:95,c:'#4DD0E1'},
+{k:'isotonica',n:'Bebida deportiva',p:100,c:'#5C6BC0'},
+{k:'gaseosa',n:'Gaseosa',p:80,c:'#EF5350'}];
+const BK=Object.fromEntries(BEB.map(b=>[b.k,b]));
+const INT=[{v:250,n:'Suave'},{v:350,n:'Moderado'},{v:500,n:'Intenso'}];
 let user=null,P=null,logs={},rec=Object.assign({},DEF_REC),recovering=false,started=false;
 
 const pad=n=>String(n).padStart(2,'0');
@@ -339,21 +412,25 @@ const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>keyOf(new Date());
 const nf=n=>Math.round(n).toLocaleString('es-AR');
 const fmt=n=>nf(n)+' ml';
-const sum=a=>(a||[]).reduce((t,x)=>t+x.ml,0);
+const sum=a=>(a||[]).reduce((t,x)=>t+x.h,0);
 const r50=n=>Math.round(n/50)*50;
 const dur=m=>m<60?m+' min':(m%60?Math.floor(m/60)+' h '+(m%60)+' min':(m/60)+' h');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return null}})();
 
+const EMB={no:0,embarazo:300,lactancia:700};
 function baseOf(p){
+if(p.limite_medico&&p.meta_medica)return Number(p.meta_medica);
 const f=p.edad<=30?40:p.edad<=55?35:30;
 const ref=p.sexo==='mujer'?2000:p.sexo==='hombre'?2500:2250;
-return r50((Number(p.peso)*f+ref)/2+Number(p.actividad)+Number(p.calor));
+return r50((Number(p.peso)*f+ref)/2+Number(p.actividad)+Number(p.clima)+(EMB[p.embarazo]||0))+Number(p.ajuste||0);
 }
-const extraOf=min=>Math.round(min/30)*350;
-const minsOn=(p,d)=>p&&(p.entrena===true||p.entrena==='si')?(Number(p.rutina[d.getDay()])||0):0;
-const metaFor=(d,p)=>{p=p||P;return p?baseOf(p)+extraOf(minsOn(p,d)):2000};
+const isOn=p=>p&&(p.entrena===true||p.entrena==='si');
+const minsOn=(p,dow)=>isOn(p)&&!(p.limite_medico&&p.meta_medica)?(Number(p.rutina[dow])||0):0;
+const extraOn=(p,dow)=>Math.round(minsOn(p,dow)/30)*(Number(p.intensidad&&p.intensidad[dow])||350);
+const metaFor=(d,p)=>{p=p||P;return p?Math.max(500,baseOf(p)+extraOn(p,d.getDay())):2000};
 
 function errEs(e){
 const c=(e&&(e.code||''))+'',m=(e&&e.message||'')+'';
@@ -371,12 +448,16 @@ return 'Algo salió mal. Probá de nuevo.';
 const busy=(b,on)=>b.setAttribute('aria-busy',on?'true':'false');
 let tt=null,lastAdd=null;
 function toast(t,undo){$('toastTxt').textContent=t;$('undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+function show(which){$('app').hidden=which!=='app';$('auth').classList.toggle('on',which==='auth');$('ob').classList.toggle('on',which==='ob')}
 
-function show(which){
-$('app').hidden=which!=='app';
-$('auth').classList.toggle('on',which==='auth');
-$('ob').classList.toggle('on',which==='ob');
+let bev=lsGet('ac-bebida')||'agua';if(!BK[bev])bev='agua';
+function renderBev(){
+$('bev').innerHTML=BEB.map(b=>'<button type="button" data-b="'+b.k+'" aria-pressed="'+(b.k===bev)+'"><span class="dot" style="background:'+b.c+'"></span>'+b.n+'</button>').join('');
+const b=BK[bev];
+$('addTit').textContent=bev==='agua'?'Sumar agua':'Sumar '+b.n.toLowerCase();
+$('bevNote').textContent=b.p<100?b.n+' cuenta como el '+b.p+'% de agua: 250 ml suman '+fmt(250*b.p/100)+'.':'';
 }
+$('bev').addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(!t)return;bev=t.dataset.b;lsSet('ac-bebida',bev);renderBev()});
 
 function render(){
 if(!P)return;
@@ -390,11 +471,19 @@ const st=$('status');
 if(tot>=meta){st.textContent='Meta cumplida'+(tot>meta?' · '+fmt(tot-meta)+' extra':'');st.classList.add('ok')}
 else{st.textContent=(tot<half?'Completando el anillo':'Llenando la gota')+' · faltan '+fmt(meta-tot);st.classList.remove('ok')}
 $('hola').textContent=(P.nombre?'Hola, '+P.nombre+' · ':'')+now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
-const m=minsOn(P,now);
-$('dayTxt').textContent=m?'Hoy entrenás '+dur(m)+': tu meta sube '+fmt(extraOf(m))+'.':'Hoy es día de descanso: meta base.';
-$('list').innerHTML=L.length?L.slice().sort((a,b)=>b.t-a.t).map(x=>{const t=new Date(x.t);
-return '<li><span class="t">'+pad(t.getHours())+':'+pad(t.getMinutes())+'</span><span class="ml">'+fmt(x.ml)+'</span><button data-del="'+esc(x.id)+'" aria-label="Borrar '+fmt(x.ml)+'">&#x2715;</button></li>'}).join('')
-:'<li class="empty">Todavía no sumaste agua hoy. Empezá con un vaso.</li>';
+const pc=$('pace');pc.className='pace';pc.textContent='';
+if(tot<meta){
+let a=Number(P.despierta??8),b=Number(P.duerme??23);if(b<=a)b+=24;
+let h=now.getHours()+now.getMinutes()/60;if(h<a&&b>24)h+=24;
+const f=Math.max(0,Math.min(1,(h-a)/(b-a))),esp=r50(meta*f);
+if(f>0&&f<1){if(tot>=esp-100){pc.textContent='Vas al día con tu meta';pc.classList.add('ok')}else{pc.textContent='A esta hora convendría llevar unos '+fmt(esp);pc.classList.add('low')}}
+}
+const dow=now.getDay(),m=minsOn(P,dow);
+$('dayTxt').textContent=P.limite_medico&&P.meta_medica?'Meta indicada por tu médico.':m?'Hoy entrenás '+dur(m)+': tu meta sube '+fmt(extraOn(P,dow))+'.':'Hoy es día de descanso: meta base.';
+$('list').innerHTML=L.length?L.slice().sort((a,b)=>b.t-a.t).map(x=>{const t=new Date(x.t),b=BK[x.b]||BK.agua;
+const det=x.b==='agua'?'':'<small>'+b.n+(x.h!==x.ml?' · suma '+fmt(x.h):'')+'</small>';
+return '<li><span class="t">'+pad(t.getHours())+':'+pad(t.getMinutes())+'</span><span class="dot" style="background:'+b.c+'"></span><span class="ml">'+fmt(x.ml)+det+'</span><button data-del="'+esc(x.id)+'" aria-label="Borrar '+fmt(x.ml)+' de '+b.n+'">&#x2715;</button></li>'}).join('')
+:'<li class="empty">Todavía no tomaste nada hoy. Empezá con un vaso.</li>';
 const days=[];
 for(let i=6;i>=0;i--){const dd=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);days.push({d:dd,v:sum(logs[keyOf(dd)]),m:metaFor(dd)})}
 const max=Math.max(...days.map(x=>x.m*1.12),...days.map(x=>x.v));
@@ -409,29 +498,31 @@ async function loadData(){
 const n=new Date(),from=new Date(n.getFullYear(),n.getMonth(),n.getDate()-6);
 const [pr,rg]=await Promise.all([
 sb.from('perfiles').select('*').eq('user_id',user.id).maybeSingle(),
-sb.from('registros').select('id,ml,tomado_en').eq('user_id',user.id).gte('tomado_en',from.toISOString()).order('tomado_en')
+sb.from('registros').select('id,ml,hidrata,bebida,tomado_en').eq('user_id',user.id).gte('tomado_en',from.toISOString()).order('tomado_en')
 ]);
 if(pr.error||rg.error)throw (pr.error||rg.error);
 P=pr.data;logs={};
-(rg.data||[]).forEach(r=>{const t=new Date(r.tomado_en).getTime(),k=keyOf(new Date(t));(logs[k]=logs[k]||[]).push({id:r.id,ml:r.ml,t:t})});
-if(P)rec=Object.assign({},DEF_REC,P.recordatorios||{});
+(rg.data||[]).forEach(r=>{const t=new Date(r.tomado_en).getTime(),k=keyOf(new Date(t));(logs[k]=logs[k]||[]).push({id:r.id,ml:r.ml,h:r.hidrata,b:r.bebida,t:t})});
+if(P){rec=Object.assign({},DEF_REC,P.recordatorios||{});if(TZ&&P.tz!==TZ){P.tz=TZ;sb.from('perfiles').update({tz:TZ}).eq('user_id',user.id).then(()=>{})}}
 }
 
 async function enter(){
 show('none');
-try{await loadData()}catch(e){toast(errEs(e));}
-if(!P){openOb(0)}else{show('app');render();check()}
+try{await loadData()}catch(e){toast(errEs(e))}
+if(!P)openOb(0);
+else if((P.form_v||1)<FORM_V)openOb(0,true);
+else{show('app');renderBev();render();check();syncPush()}
 }
 
 async function add(ml){
-const k=today(),tmp='tmp'+Date.now(),e={id:tmp,ml:ml,t:Date.now()};
+const k=today(),b=BK[bev],h=Math.round(ml*b.p/100),tmp='tmp'+Date.now(),e={id:tmp,ml:ml,h:h,b:bev,t:Date.now()};
 (logs[k]=logs[k]||[]).push(e);setUltimo(Date.now());render();hideBanner();
 try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}
-toast('Sumaste '+fmt(ml),true);lastAdd={k:k,id:tmp};
-const {data,error}=await sb.from('registros').insert({ml:ml,tomado_en:new Date(e.t).toISOString()}).select('id').single();
+toast('Sumaste '+fmt(ml)+(bev==='agua'?'':' de '+b.n.toLowerCase()),true);lastAdd={k:k,id:tmp};
+const {data,error}=await sb.from('registros').insert({ml:ml,hidrata:h,bebida:bev,tomado_en:new Date(e.t).toISOString()}).select('id').single();
 if(error){logs[k]=logs[k].filter(x=>x!==e);render();toast('No se pudo guardar. '+errEs(error));return}
 e.id=data.id;if(lastAdd&&lastAdd.id===tmp)lastAdd.id=data.id;
-if(e.del){del(k,data.id)}
+if(e.del)del(k,data.id);
 }
 async function del(k,id){
 const e=(logs[k]||[]).find(x=>String(x.id)===String(id));if(!e)return;
@@ -479,7 +570,7 @@ else{
 const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here()}});
 if(error)throw error;
 if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)throw {code:'user_already_exists'};
-if(!data.session){$('aMsg').textContent='¡Listo! Te mandamos un email para confirmar tu cuenta. Abrilo y después iniciá sesión.';setMode('in');$('aMsg').textContent='¡Listo! Te mandamos un email para confirmar tu cuenta. Abrilo y después iniciá sesión.'}
+if(!data.session){setMode('in');$('aMsg').textContent='¡Listo! Te mandamos un email para confirmar tu cuenta. Abrilo y después iniciá sesión.'}
 }
 }catch(x){$('aErr').textContent=errEs(x)}
 busy($('aBtn'),false);
@@ -505,29 +596,40 @@ if(error){$('nErr').textContent=errEs(error);return}
 recovering=false;history.replaceState(null,'',here());toast('Contraseña actualizada');enter();
 });
 
-let D=null,step=0;
+let D=null,step=0;const LAST=5;
 const opts=[0,30,45,60,90,120];
-$('rut').innerHTML=ORDER.map(d=>'<div class="r"><b>'+DAYS[d]+'</b><select data-d="'+d+'" aria-label="Entrenamiento del '+DAYS[d]+'">'+opts.map(o=>'<option value="'+o+'">'+(o?dur(o):'No entreno')+'</option>').join('')+'</select></div>').join('');
-function openOb(s){
-D=P?{nombre:P.nombre||'',sexo:P.sexo,edad:P.edad,peso:Number(P.peso),actividad:String(P.actividad),calor:String(P.calor),entrena:P.entrena?'si':'no',rutina:P.rutina.map(Number)}
-:{nombre:'',sexo:'',edad:'',peso:'',actividad:'',calor:'',entrena:'',rutina:[0,0,0,0,0,0,0]};
-$('oNombre').value=D.nombre;$('oEdad').value=D.edad||'';$('oPeso').value=D.peso||'';
-document.querySelectorAll('#rut select').forEach(s=>s.value=String(D.rutina[s.dataset.d]||0));
-syncChips();$('over').classList.remove('on');show('ob');go(s||0);
+const hrs=Array.from({length:24},(_,h)=>'<option value="'+h+'">'+pad(h)+':00</option>').join('');
+$('oDesp').innerHTML=hrs;$('oDuer').innerHTML=hrs;$('rDesde').innerHTML=hrs;$('rHasta').innerHTML=hrs;
+$('rut').innerHTML=ORDER.map(d=>'<div class="r"><b>'+DAYS[d]+'</b><div class="sel"><select data-d="'+d+'" aria-label="Tiempo de entrenamiento del '+DAYS[d]+'">'+opts.map(o=>'<option value="'+o+'">'+(o?dur(o):'No entreno')+'</option>').join('')+'</select><select data-i="'+d+'" aria-label="Intensidad del '+DAYS[d]+'">'+INT.map(x=>'<option value="'+x.v+'">'+x.n+'</option>').join('')+'</select></div></div>').join('');
+function syncRut(){document.querySelectorAll('#rut select[data-i]').forEach(s=>{const m=D.rutina[s.dataset.i]||0;s.hidden=!m;s.value=String(D.intensidad[s.dataset.i]||350)})}
+function openOb(s,upd){
+D=P?{nombre:P.nombre||'',sexo:P.sexo,edad:P.edad,peso:Number(P.peso),limite:P.limite_medico?'si':'no',medica:P.meta_medica||'',embarazo:P.embarazo||'no',actividad:String(P.actividad),clima:String(P.clima),despierta:P.despierta??8,duerme:P.duerme??23,entrena:P.entrena?'si':'no',rutina:P.rutina.map(Number),intensidad:(P.intensidad||[350,350,350,350,350,350,350]).map(Number),ajuste:Number(P.ajuste||0)}
+:{nombre:'',sexo:'',edad:'',peso:'',limite:'',medica:'',embarazo:'no',actividad:'',clima:'',despierta:8,duerme:23,entrena:'',rutina:[0,0,0,0,0,0,0],intensidad:[350,350,350,350,350,350,350],ajuste:0};
+if(upd&&(P.form_v||1)<FORM_V){D.limite='';D.clima='';}
+$('obUpd').hidden=!upd;
+$('oNombre').value=D.nombre;$('oEdad').value=D.edad||'';$('oPeso').value=D.peso||'';$('oMedica').value=D.medica||'';
+$('oDesp').value=String(D.despierta);$('oDuer').value=String(D.duerme);
+document.querySelectorAll('#rut select[data-d]').forEach(s=>s.value=String(D.rutina[s.dataset.d]||0));
+syncChips();syncRut();$('over').classList.remove('on');show('ob');go(s||0);
 }
 function syncChips(){
 document.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k;c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(String(D[k])===b.dataset.v)))});
 $('rutBox').hidden=D.entrena!=='si';
+$('medBox').hidden=D.limite!=='si';
+$('embBox').hidden=D.sexo!=='mujer';
 }
 document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D[c.dataset.k]=b.dataset.v;$('obErr').textContent='';syncChips()}));
-document.querySelectorAll('#rut select').forEach(s=>s.addEventListener('change',()=>{D.rutina[s.dataset.d]=Number(s.value);$('obErr').textContent=''}));
-['oNombre','oEdad','oPeso'].forEach(id=>$(id).addEventListener('input',()=>$('obErr').textContent=''));
+document.querySelectorAll('#rut select[data-d]').forEach(s=>s.addEventListener('change',()=>{D.rutina[s.dataset.d]=Number(s.value);$('obErr').textContent='';syncRut()}));
+document.querySelectorAll('#rut select[data-i]').forEach(s=>s.addEventListener('change',()=>{D.intensidad[s.dataset.i]=Number(s.value)}));
+['oNombre','oEdad','oPeso','oMedica'].forEach(id=>$(id).addEventListener('input',()=>$('obErr').textContent=''));
+$('oDesp').addEventListener('change',()=>D.despierta=Number($('oDesp').value));
+$('oDuer').addEventListener('change',()=>D.duerme=Number($('oDuer').value));
 function go(s){
 step=s;document.querySelectorAll('.step').forEach(x=>x.hidden=Number(x.dataset.s)!==s);
 document.querySelectorAll('#obBars i').forEach((b,i)=>b.classList.toggle('on',i<=s));
-$('obBack').style.visibility=s>0||P?'visible':'hidden';
-$('obNext').textContent=s===4?'Empezar':'Siguiente';$('obErr').textContent='';
-if(s===4)showRes();
+$('obBack').style.visibility=s>0||(P&&(P.form_v||1)>=FORM_V)?'visible':'hidden';
+$('obNext').textContent=s===LAST?'Empezar':'Siguiente';$('obErr').textContent='';
+if(s===LAST)showRes();
 $('ob').scrollTop=0;
 }
 function valid(){
@@ -537,37 +639,90 @@ D.edad=Number($('oEdad').value);D.peso=Number($('oPeso').value);
 if(!D.sexo)return 'Elegí una opción de sexo.';
 if(!D.edad||D.edad<12||D.edad>100)return 'Ingresá una edad entre 12 y 100 años.';
 if(!D.peso||D.peso<25||D.peso>250)return 'Ingresá un peso entre 25 y 250 kg.';
+if(D.sexo!=='mujer')D.embarazo='no';
 }
-if(step===2){if(D.actividad==='')return 'Elegí cómo es tu actividad diaria.';if(D.calor==='')return 'Contanos si pasás mucho tiempo con calor.'}
-if(step===3){if(!D.entrena)return 'Contanos si entrenás.';if(D.entrena==='si'&&!D.rutina.some(x=>x>0))return 'Elegí al menos un día de entrenamiento, o marcá que no entrenás.'}
+if(step===2){
+if(!D.limite)return 'Contanos si un médico te indicó limitar el líquido.';
+if(D.limite==='si'){D.medica=Number($('oMedica').value);if(!D.medica||D.medica<500||D.medica>6000)return 'Ingresá la cantidad que te indicó tu médico (entre 500 y 6.000 ml).'}
+}
+if(step===3){
+if(D.actividad==='')return 'Elegí cómo es tu actividad diaria.';
+if(D.clima==='')return 'Elegí cómo es el clima donde pasás el día.';
+D.despierta=Number($('oDesp').value);D.duerme=Number($('oDuer').value);
+if(D.despierta===D.duerme)return 'La hora de levantarte y la de acostarte no pueden ser iguales.';
+}
+if(step===4){if(!D.entrena)return 'Contanos si entrenás.';if(D.entrena==='si'&&!D.rutina.some(x=>x>0))return 'Elegí al menos un día de entrenamiento, o marcá que no entrenás.'}
 return '';
 }
-function showRes(){
-const b=baseOf(D);
-$('resTit').textContent=D.nombre?D.nombre+', esta es tu meta':'Tu meta de agua';
-$('resBase').textContent=fmt(b);
-$('resDays').innerHTML=ORDER.map(d=>{const m=D.entrena==='si'?(D.rutina[d]||0):0;
-return '<tr><td>'+DAYS[d]+'<small>'+(m?'Entrenás '+dur(m)+' · +'+fmt(extraOf(m)):'Descanso')+'</small></td><td>'+fmt(b+extraOf(m))+'</td></tr>'}).join('');
+function toRow(){
+const med=D.limite==='si';
+return {user_id:user.id,nombre:D.nombre||null,sexo:D.sexo,edad:Math.round(D.edad),peso:Math.round(D.peso*10)/10,actividad:Number(D.actividad),clima:Number(D.clima),
+embarazo:D.sexo==='mujer'?D.embarazo:'no',limite_medico:med,meta_medica:med?Math.round(D.medica):null,
+entrena:D.entrena==='si',rutina:D.rutina.map(Number),intensidad:D.intensidad.map(Number),despierta:D.despierta,duerme:D.duerme,ajuste:med?0:D.ajuste,tz:TZ,form_v:FORM_V};
 }
+function showRes(){
+const p=toRow(),med=p.limite_medico,b=baseOf(p);
+$('resTit').textContent=D.nombre?D.nombre+', esta es tu meta':'Tu meta de agua';
+$('resLab').textContent=med?'Tu meta diaria':'Meta base por día';
+$('resBase').textContent=fmt(b);
+$('resDesc').textContent=med?'Es la cantidad que te indicó tu médico.':'Según tu peso, edad, salud, actividad y clima.';
+$('ajBox').hidden=med;$('resDaysBox').hidden=med;
+$('ajTxt').textContent=D.ajuste?(D.ajuste>0?'+':'−')+fmt(Math.abs(D.ajuste)):'Sin ajuste';
+$('resDays').innerHTML=ORDER.map(d=>{const m=minsOn(p,d),x=extraOn(p,d),it=INT.find(i=>i.v===p.intensidad[d]);
+return '<tr><td>'+DAYS[d]+'<small>'+(m?'Entrenás '+dur(m)+' · '+(it?it.n.toLowerCase():'')+' · +'+fmt(x):'Descanso')+'</small></td><td>'+fmt(b+x)+'</td></tr>'}).join('');
+}
+$('ajMenos').addEventListener('click',()=>{D.ajuste=Math.max(-1500,D.ajuste-250);showRes()});
+$('ajMas').addEventListener('click',()=>{D.ajuste=Math.min(1500,D.ajuste+250);showRes()});
 $('obNext').addEventListener('click',async()=>{
 const er=valid();if(er){$('obErr').textContent=er;return}
-if(step<4){go(step+1);return}
-const row={user_id:user.id,nombre:D.nombre||null,sexo:D.sexo,edad:Math.round(D.edad),peso:Math.round(D.peso*10)/10,actividad:Number(D.actividad),calor:Number(D.calor),entrena:D.entrena==='si',rutina:D.rutina.map(Number),recordatorios:rec,actualizado:new Date().toISOString()};
+if(step<LAST){go(step+1);return}
+const row=toRow();
+const first=!P||!P.recordatorios;
+if(first||(P.form_v||1)<FORM_V){rec=Object.assign({},rec,{desde:Math.min(row.despierta+1,23),hasta:row.duerme>row.despierta?row.duerme:23})}
+row.recordatorios=rec;row.actualizado=new Date().toISOString();
 busy($('obNext'),true);
 const {data,error}=await sb.from('perfiles').upsert(row).select().single();
 busy($('obNext'),false);
 if(error){$('obErr').textContent='No se pudo guardar. '+errEs(error);return}
-P=data;show('app');render();check();
+P=data;show('app');renderBev();render();check();syncPush();
 });
-$('obBack').addEventListener('click',()=>{if(step>0)go(step-1);else if(P){show('app')}});
+$('obBack').addEventListener('click',()=>{if(step>0)go(step-1);else if(P&&(P.form_v||1)>=FORM_V){show('app')}});
 
-const hrs=Array.from({length:24},(_,h)=>'<option value="'+h+'">'+pad(h)+':00</option>').join('');
-$('rDesde').innerHTML=hrs;$('rHasta').innerHTML=hrs;
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function subscribe(){
+if(!pushOk())throw new Error(isIOS&&!standalone()?'ios':'nosoporta');
+let perm=Notification.permission;
+if(perm==='default')perm=await Notification.requestPermission();
+if(perm!=='granted')throw new Error('denegado');
+const reg=await navigator.serviceWorker.ready;
+let s=await reg.pushManager.getSubscription();
+if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+const j=s.toJSON();
+const {error}=await sb.from('push_subs').upsert({user_id:user.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint'});
+if(error)throw error;
+}
+async function unsubscribe(){
+try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s){await sb.from('push_subs').delete().eq('endpoint',s.endpoint);await s.unsubscribe()}}catch(e){}
+}
+async function syncPush(){if(rec.on&&pushOk()&&Notification.permission==='granted'){try{await subscribe()}catch(e){}}}
+function pushMsg(e){
+const m=e&&e.message;
+if(m==='ios')return 'En iPhone, primero instalá la app (Compartir → Agregar a inicio) y abrila desde el ícono para activar los avisos.';
+if(m==='nosoporta')return 'Este navegador no permite avisos con la app cerrada. Los vas a ver mientras la app esté abierta.';
+if(m==='denegado')return 'Bloqueaste las notificaciones. Activalas en los permisos del navegador para AguaConter.';
+return 'No se pudieron activar los avisos. '+errEs(e);
+}
+
 function openSet(){
-$('setMeta').textContent=P?'Base '+fmt(baseOf(P))+' por día. Hoy: '+fmt(metaFor(new Date()))+'.':'';
+$('setMeta').textContent=P?(P.limite_medico&&P.meta_medica?'Meta indicada por tu médico: '+fmt(P.meta_medica)+'.':'Base '+fmt(baseOf(P))+' por día. Hoy: '+fmt(metaFor(new Date()))+'.'):'';
 $('setEmail').textContent=user?user.email:'';
 $('rOn').checked=rec.on;$('rCada').value=String(rec.cada);$('rDesde').value=String(rec.desde);$('rHasta').value=String(rec.hasta);
-$('sErr').textContent='';$('over').classList.add('on');
+$('pushTest').hidden=!rec.on;
+$('pushHint').textContent=isIOS&&!standalone()?'En iPhone, los avisos con la app cerrada funcionan si la instalás (Compartir → Agregar a inicio) y la abrís desde el ícono.':'Te avisamos aunque tengas la app cerrada, solo si te falta agua para tu meta.';
+$('sErr').textContent='';$('sMsg').textContent='';$('over').classList.add('on');
 }
 const closeSet=()=>$('over').classList.remove('on');
 $('openSet').addEventListener('click',openSet);
@@ -575,19 +730,31 @@ $('closeSet').addEventListener('click',closeSet);
 $('editPerfil').addEventListener('click',()=>openOb(1));
 $('over').addEventListener('click',e=>{if(e.target===$('over'))closeSet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('over').classList.contains('on'))closeSet()});
-$('rOn').addEventListener('change',()=>{if($('rOn').checked){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}catch(e){}}});
+$('rOn').addEventListener('change',()=>{$('sErr').textContent='';$('sMsg').textContent=''});
 $('sSave').addEventListener('click',async()=>{
-const de=Number($('rDesde').value),ha=Number($('rHasta').value);
-if($('rOn').checked&&de>=ha){$('sErr').textContent='El horario de inicio tiene que ser anterior al de fin.';return}
-rec={on:$('rOn').checked,cada:Number($('rCada').value),desde:de,hasta:ha};
-if(rec.on&&!ultimo())setUltimo(Date.now());
+const de=Number($('rDesde').value),ha=Number($('rHasta').value),on=$('rOn').checked;
+$('sErr').textContent='';$('sMsg').textContent='';
+if(on&&de>=ha){$('sErr').textContent='El horario de inicio tiene que ser anterior al de fin.';return}
 busy($('sSave'),true);
-const {error}=await sb.from('perfiles').update({recordatorios:rec,actualizado:new Date().toISOString()}).eq('user_id',user.id);
+let aviso='';
+if(on){try{await subscribe()}catch(e){aviso=pushMsg(e)}}else await unsubscribe();
+rec={on:on,cada:Number($('rCada').value),desde:de,hasta:ha};
+if(rec.on&&!ultimo())setUltimo(Date.now());
+const {error}=await sb.from('perfiles').update({recordatorios:rec,tz:TZ,actualizado:new Date().toISOString()}).eq('user_id',user.id);
 busy($('sSave'),false);
 if(error){$('sErr').textContent='No se pudo guardar. '+errEs(error);return}
-P.recordatorios=rec;closeSet();check();toast('Ajustes guardados');
+P.recordatorios=rec;check();
+if(aviso){$('sErr').textContent=aviso;$('pushTest').hidden=true;return}
+closeSet();toast(on?'Recordatorios activados':'Ajustes guardados');
 });
-$('logout').addEventListener('click',async()=>{busy($('logout'),true);await sb.auth.signOut();busy($('logout'),false);closeSet()});
+$('pushTest').addEventListener('click',async()=>{
+$('sErr').textContent='';$('sMsg').textContent='';busy($('pushTest'),true);
+try{await subscribe();const {data,error}=await sb.functions.invoke('recordatorios',{body:{prueba:true}});if(error)throw error;
+$('sMsg').textContent=data&&data.enviados?'Listo, te mandamos un aviso de prueba.':'No encontramos este dispositivo. Guardá los ajustes y probá de nuevo.'}
+catch(e){$('sErr').textContent=pushMsg(e)}
+busy($('pushTest'),false);
+});
+$('logout').addEventListener('click',async()=>{busy($('logout'),true);await unsubscribe();await sb.auth.signOut();busy($('logout'),false);closeSet()});
 
 const ultimo=()=>Number(lsGet('ac-ultimo-'+(user&&user.id))||0);
 const setUltimo=v=>lsSet('ac-ultimo-'+(user&&user.id),String(v));
@@ -597,26 +764,21 @@ if(!P)return;
 const n=new Date(),h=n.getHours()+n.getMinutes()/60;
 if(!rec.on||h<rec.desde||h>=rec.hasta||sum(logs[today()])>=metaFor(n))return hideBanner();
 const desde=new Date(n.getFullYear(),n.getMonth(),n.getDate(),rec.desde).getTime();
-if(Date.now()-Math.max(ultimo(),desde)>=rec.cada*3600000&&!$('banner').classList.contains('on')){
-$('banner').classList.add('on');document.title='(1) Hora de tomar agua';
-try{if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('AguaConter',{body:'Hora de tomar agua',icon:'icons/icon-192.png',tag:'agua'}))}catch(e){}
-}
+if(Date.now()-Math.max(ultimo(),desde)>=rec.cada*3600000&&!$('banner').classList.contains('on')){$('banner').classList.add('on');document.title='(1) Hora de tomar agua'}
 }
 $('bAdd').addEventListener('click',()=>add(250));
 $('bLater').addEventListener('click',()=>{setUltimo(Date.now());hideBanner()});
 
 let lastDay=today();
-setInterval(()=>{if(today()!==lastDay){lastDay=today();if(user)loadData().then(render).catch(()=>{})}check()},30000);
+setInterval(()=>{if(today()!==lastDay){lastDay=today();if(user)loadData().then(render).catch(()=>{})}else render();check()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&P)loadData().then(()=>{render();check()}).catch(()=>{})});
 
 let deferred=null;
-const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone())$('installCard').hidden=false});
 if(isIOS&&!standalone()){$('installCard').hidden=false;$('installTxt').textContent='En Safari tocá Compartir y después "Agregar a inicio".';$('installBtn').hidden=true}
 $('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installCard').hidden=true});
 window.addEventListener('appinstalled',()=>$('installCard').hidden=true);
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 let splashDone=false,authReady=false;
 function route(){
@@ -636,7 +798,7 @@ if(ev==='INITIAL_SESSION'||ev==='SIGNED_IN'||ev==='SIGNED_OUT'||ev==='PASSWORD_R
 },0);
 });
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>{$('splash').remove();splashDone=true;route()},460)},reduce?500:2500);
+setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>{$('splash').remove();splashDone=true;route()},460)},reduce?500:2700);
 }
 </script>
 </body>
