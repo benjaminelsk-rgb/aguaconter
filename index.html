@@ -288,6 +288,7 @@ li .dot{margin-left:2px}
 <div id="aMain">
 <h2 id="aTit">Hola de nuevo</h2>
 <p class="lead" id="aLead">Entrá para ver tu progreso.</p>
+<p class="note" id="aNote" hidden></p>
 <div class="tabs" role="tablist"><button role="tab" id="tIn" aria-selected="true">Iniciar sesión</button><button role="tab" id="tUp" aria-selected="false">Crear cuenta</button></div>
 <form id="aForm" novalidate>
 <div class="f"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com"></div>
@@ -863,12 +864,19 @@ $('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.
 window.addEventListener('appinstalled',()=>$('installCard').hidden=true);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
+const inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(navigator.userAgent);
+function authNote(){
+const n=$('aNote');
+if(inApp){n.hidden=false;n.textContent='Estás usando el navegador de otra app, que puede borrar tu sesión al cerrarse. Para que quede guardada, abrí AguaConter en '+(isIOS?'Safari':'Chrome')+'.';return}
+if(standalone()&&!lsGet('ac-login')){n.hidden=false;n.textContent='Como instalaste AguaConter en la pantalla de inicio, '+(isIOS?'el iPhone':'el celular')+' te pide iniciar sesión una vez más acá. Después queda guardada.';return}
+n.hidden=true;
+}
 let splashDone=false,authReady=false;
 function route(){
 if(!splashDone||!authReady)return;
 if(recovering){show('auth');authView('new');return}
-if(user){if(!started){started=true;enter()}}
-else{started=false;P=null;logs={};show('auth');authView('main');setMode('in')}
+if(user){lsSet('ac-login','1');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(!started){started=true;enter()}}
+else{started=false;P=null;logs={};show('auth');authView('main');setMode('in');authNote()}
 }
 sb.auth.onAuthStateChange((ev,session)=>{
 setTimeout(()=>{
